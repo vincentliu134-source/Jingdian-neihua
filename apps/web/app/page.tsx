@@ -455,15 +455,22 @@ function getPageIndexForSentence(pages: ReadingPage[], sentenceId: string) {
   return index >= 0 ? index : 0;
 }
 
-function getChapterProgress(chapters: Chapter[], pages: ReadingPage[], currentPageIndex: number) {
+function getOverallProgress(pages: ReadingPage[], currentPageIndex: number, hasCurrentCycleActivity: boolean) {
+  if (!pages.length) return 0;
+  if (currentPageIndex <= 0) return hasCurrentCycleActivity ? 1 : 0;
+  return Math.min(99, Math.max(1, Math.round((currentPageIndex / pages.length) * 100)));
+}
+
+function getChapterProgress(chapters: Chapter[], pages: ReadingPage[], currentPageIndex: number, hasCurrentCycleActivity: boolean) {
   return chapters.map((chapter) => {
     const chapterPages = pages
       .map((page, index) => ({ page, index }))
       .filter((item) => item.page.chapterId === chapter.id);
     if (!chapterPages.length) return 0;
     const done = chapterPages.filter((item) => item.index < currentPageIndex).length;
-    const currentInChapter = chapterPages.some((item) => item.index === currentPageIndex) ? 0.55 : 0;
-    return Math.min(100, Math.round(((done + currentInChapter) / chapterPages.length) * 100));
+    const isCurrentChapter = chapterPages.some((item) => item.index === currentPageIndex);
+    const progress = Math.min(100, Math.round((done / chapterPages.length) * 100));
+    return isCurrentChapter && progress === 0 && hasCurrentCycleActivity ? 1 : progress;
   });
 }
 
@@ -496,9 +503,11 @@ export default function HomePage() {
   const currentPageIndex = getPageIndexForSentence(pages, state.currentSentenceId);
   const currentPage = pages[currentPageIndex] ?? pages[0]!;
   const currentChapter = currentDataset.chapters.find((chapter) => chapter.id === currentPage.chapterId) ?? currentDataset.chapters[0]!;
-  const hasReadingActivity = Boolean(state.lastReadAt || state.todayActiveSeconds > 0 || state.totalActiveSeconds > 0 || state.fullReadCount > 0);
-  const progressPercent = hasReadingActivity && pages.length ? Math.max(1, Math.round(((currentPageIndex + 1) / pages.length) * 100)) : 0;
   const currentCycle = state.cycles.find((cycle) => cycle.cycle_no === state.currentCycleNo) ?? state.cycles[0]!;
+  const hasCurrentCycleActivity = Boolean(
+    currentCycle.completed || currentCycle.active_duration_seconds > 0 || currentCycle.progress_percent > 0 || state.fullReadCount > 0
+  );
+  const progressPercent = getOverallProgress(pages, currentPageIndex, hasCurrentCycleActivity);
 
   useEffect(() => {
     setState(readStoredState());
@@ -798,7 +807,7 @@ export default function HomePage() {
             {activeTab === "classic" && (
               <ClassicView
                 activeClassics={activeClassics}
-                chapterProgress={getChapterProgress(currentDataset.chapters, pages, currentPageIndex)}
+                chapterProgress={getChapterProgress(currentDataset.chapters, pages, currentPageIndex, progressPercent > 0)}
                 chapters={currentDataset.chapters}
                 classic={currentDataset.classic}
                 currentChapter={currentChapter}
@@ -817,7 +826,7 @@ export default function HomePage() {
             )}
             {activeTab === "journey" && (
               <JourneyView
-                chapterProgress={getChapterProgress(currentDataset.chapters, pages, currentPageIndex)}
+                chapterProgress={getChapterProgress(currentDataset.chapters, pages, currentPageIndex, progressPercent > 0)}
                 chapters={currentDataset.chapters}
                 cycles={state.cycles}
                 currentCycleNo={state.currentCycleNo}
@@ -1052,7 +1061,7 @@ function ContinuousReader({
   const activeSentenceIndex = activeSentenceId
     ? currentPage.sentences.findIndex((sentence) => sentence.id === activeSentenceId)
     : -1;
-  const chapterProgress = getChapterProgress(chapters, pages, currentPageIndex);
+  const chapterProgress = getChapterProgress(chapters, pages, currentPageIndex, progressPercent > 0);
   const displayMode = getDisplayMode(preferences);
   const goalSeconds = preferences.daily_goal_minutes === "free" ? null : preferences.daily_goal_minutes * 60;
 
