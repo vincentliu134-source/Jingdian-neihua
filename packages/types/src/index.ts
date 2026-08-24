@@ -31,6 +31,7 @@ export interface Classic {
   title: string;
   author: string;
   dynasty: string;
+  intro: string;
   description: string;
   cover_url: string | null;
   total_chapters: number;

@@ -52,6 +52,7 @@ type ReaderTopPanel = "text" | "toc" | null;
 
 interface DailyReadingSession {
   id: string;
+  classicId: string;
   date: string;
   startedAt: string;
   endedAt: string;
@@ -60,11 +61,18 @@ interface DailyReadingSession {
 
 interface SavedRecording {
   id: string;
+  classicId: string;
   mode: RecordableReadingMode;
   createdAt: string;
   durationSeconds: number;
   pageLabel: string;
   audioDataUrl: string;
+}
+
+interface StoredReadingPosition {
+  sentenceId: string;
+  tokenIndex: number;
+  cycleNo: number;
 }
 
 interface ReadingPage {
@@ -91,10 +99,12 @@ interface LocalState {
   preferences: UserPreferences;
   streakDays: number;
   dailyActiveSeconds: Record<string, number>;
+  dailyActiveSecondsByClassic: Record<string, Record<string, number>>;
   dailyReadingSessions: DailyReadingSession[];
   savedRecordings: SavedRecording[];
   todayActiveSeconds: number;
   totalActiveSeconds: number;
+  readingPositionsByClassic: Record<string, StoredReadingPosition>;
 }
 
 const STORAGE_KEY = "jingdian-neihua-v3-personal";
@@ -150,10 +160,32 @@ function normalizeDailyActiveSeconds(value: unknown, fallbackTodaySeconds = 0): 
   return records;
 }
 
+function isKnownClassicId(classicId: unknown): classicId is string {
+  return typeof classicId === "string" && getClassicDataset(classicId).classic.id === classicId;
+}
+
+function normalizeDailyActiveSecondsByClassic(
+  value: unknown,
+  legacyRecords: Record<string, number>
+): Record<string, Record<string, number>> {
+  const records: Record<string, Record<string, number>> = {};
+  if (value && typeof value === "object") {
+    for (const [classicId, dailyRecords] of Object.entries(value as Record<string, unknown>)) {
+      if (!isKnownClassicId(classicId)) continue;
+      const normalized = normalizeDailyActiveSeconds(dailyRecords);
+      if (Object.keys(normalized).length) records[classicId] = normalized;
+    }
+  }
+  if (!records[defaultClassicId] && Object.keys(legacyRecords).length) {
+    records[defaultClassicId] = legacyRecords;
+  }
+  return records;
+}
+
 function normalizeDailyReadingSessions(value: unknown): DailyReadingSession[] {
   if (!Array.isArray(value)) return [];
   return value
-    .filter((item): item is DailyReadingSession => {
+    .filter((item): item is Omit<DailyReadingSession, "classicId"> & Partial<Pick<DailyReadingSession, "classicId">> => {
       if (!item || typeof item !== "object") return false;
       const candidate = item as Partial<DailyReadingSession>;
       return (
@@ -164,23 +196,32 @@ function normalizeDailyReadingSessions(value: unknown): DailyReadingSession[] {
         typeof candidate.durationSeconds === "number"
       );
     })
-    .map((item) => ({ ...item, durationSeconds: Math.max(1, Math.floor(item.durationSeconds)) }));
+    .map((item) => ({
+      ...item,
+      classicId: isKnownClassicId(item.classicId) ? item.classicId : defaultClassicId,
+      durationSeconds: Math.max(1, Math.floor(item.durationSeconds))
+    }));
 }
 
 function normalizeSavedRecordings(value: unknown): SavedRecording[] {
   if (!Array.isArray(value)) return [];
-  return value.filter((item): item is SavedRecording => {
-    if (!item || typeof item !== "object") return false;
-    const candidate = item as Partial<SavedRecording>;
-    return (
-      typeof candidate.id === "string" &&
-      (candidate.mode === "SELF_READ" || candidate.mode === "FOLLOW_READ") &&
-      typeof candidate.createdAt === "string" &&
-      typeof candidate.durationSeconds === "number" &&
-      typeof candidate.pageLabel === "string" &&
-      typeof candidate.audioDataUrl === "string"
-    );
-  });
+  return value
+    .filter((item): item is Omit<SavedRecording, "classicId"> & Partial<Pick<SavedRecording, "classicId">> => {
+      if (!item || typeof item !== "object") return false;
+      const candidate = item as Partial<SavedRecording>;
+      return (
+        typeof candidate.id === "string" &&
+        (candidate.mode === "SELF_READ" || candidate.mode === "FOLLOW_READ") &&
+        typeof candidate.createdAt === "string" &&
+        typeof candidate.durationSeconds === "number" &&
+        typeof candidate.pageLabel === "string" &&
+        typeof candidate.audioDataUrl === "string"
+      );
+    })
+    .map((item) => ({
+      ...item,
+      classicId: isKnownClassicId(item.classicId) ? item.classicId : defaultClassicId
+    }));
 }
 
 function calculateStreakDays(records: Record<string, number>) {
@@ -191,6 +232,38 @@ function calculateStreakDays(records: Record<string, number>) {
     cursor.setDate(cursor.getDate() - 1);
   }
   return streak;
+}
+
+function normalizeReadingPositions(value: unknown): Record<string, StoredReadingPosition> {
+  const positions: Record<string, StoredReadingPosition> = {};
+  if (!value || typeof value !== "object") return positions;
+  for (const [classicId, position] of Object.entries(value as Record<string, unknown>)) {
+    if (!isKnownClassicId(classicId) || !position || typeof position !== "object") continue;
+    const candidate = position as Partial<StoredReadingPosition>;
+    const dataset = getClassicDataset(classicId);
+    const sentenceId =
+      typeof candidate.sentenceId === "string" && dataset.sentences.some((sentence) => sentence.id === candidate.sentenceId)
+        ? candidate.sentenceId
+        : dataset.sentences[0]?.id;
+    if (!sentenceId) continue;
+    positions[classicId] = {
+      sentenceId,
+      tokenIndex: typeof candidate.tokenIndex === "number" ? Math.max(0, Math.floor(candidate.tokenIndex)) : 0,
+      cycleNo: typeof candidate.cycleNo === "number" && candidate.cycleNo > 0 ? Math.floor(candidate.cycleNo) : 1
+    };
+  }
+  return positions;
+}
+
+function sumDailyActiveSeconds(records: Record<string, number>) {
+  return Object.values(records).reduce((sum, seconds) => sum + seconds, 0);
+}
+
+function getClassicDailyActiveSeconds(
+  dailyActiveSecondsByClassic: Record<string, Record<string, number>>,
+  classicId: string
+) {
+  return dailyActiveSecondsByClassic[classicId] ?? {};
 }
 
 const defaultState: LocalState = {
@@ -221,10 +294,18 @@ const defaultState: LocalState = {
   preferences: defaultPreferences,
   streakDays: 0,
   dailyActiveSeconds: {},
+  dailyActiveSecondsByClassic: {},
   dailyReadingSessions: [],
   savedRecordings: [],
   todayActiveSeconds: 0,
-  totalActiveSeconds: 0
+  totalActiveSeconds: 0,
+  readingPositionsByClassic: {
+    [defaultClassicId]: {
+      sentenceId: firstSentenceId,
+      tokenIndex: 0,
+      cycleNo: 1
+    }
+  }
 };
 
 const ACTIVE_READING_WINDOW_MS = 90 * 1000;
@@ -276,10 +357,18 @@ function createClearedHistoryState(preferences: UserPreferences): LocalState {
     preferences,
     streakDays: 0,
     dailyActiveSeconds: {},
+    dailyActiveSecondsByClassic: {},
     dailyReadingSessions: [],
     savedRecordings: [],
     todayActiveSeconds: 0,
-    totalActiveSeconds: 0
+    totalActiveSeconds: 0,
+    readingPositionsByClassic: {
+      [defaultClassicId]: {
+        sentenceId: firstSentenceId,
+        tokenIndex: 0,
+        cycleNo: 1
+      }
+    }
   };
 }
 
@@ -298,34 +387,66 @@ function readStoredState(): LocalState {
       preferences.font_size = "large";
     }
     const dailyActiveSeconds = normalizeDailyActiveSeconds(parsed.dailyActiveSeconds, parsed.todayActiveSeconds);
+    const dailyActiveSecondsByClassic = normalizeDailyActiveSecondsByClassic(parsed.dailyActiveSecondsByClassic, dailyActiveSeconds);
     const dailyReadingSessions = normalizeDailyReadingSessions(parsed.dailyReadingSessions);
     const savedRecordings = normalizeSavedRecordings(parsed.savedRecordings);
-    const currentClassicId =
-      typeof parsed.currentClassicId === "string" && getClassicDataset(parsed.currentClassicId).classic.id === parsed.currentClassicId
-        ? parsed.currentClassicId
-        : defaultClassicId;
+    const readingPositionsByClassic = normalizeReadingPositions(parsed.readingPositionsByClassic);
+    const currentClassicId = isKnownClassicId(parsed.currentClassicId) ? parsed.currentClassicId : defaultClassicId;
     const currentDataset = getClassicDataset(currentClassicId);
+    const currentPosition = readingPositionsByClassic[currentClassicId];
+    const currentCycleNo = currentPosition?.cycleNo ?? parsed.currentCycleNo ?? 1;
     const currentSentenceId =
-      typeof parsed.currentSentenceId === "string" && currentDataset.sentences.some((sentence) => sentence.id === parsed.currentSentenceId)
+      currentPosition?.sentenceId ??
+      (typeof parsed.currentSentenceId === "string" && currentDataset.sentences.some((sentence) => sentence.id === parsed.currentSentenceId)
         ? parsed.currentSentenceId
-        : (currentDataset.sentences[0]?.id ?? firstSentenceId);
+        : (currentDataset.sentences[0]?.id ?? firstSentenceId));
+    const currentClassicDailyActiveSeconds = getClassicDailyActiveSeconds(dailyActiveSecondsByClassic, currentClassicId);
+    const parsedCycles = parsed.cycles?.length ? parsed.cycles : defaultState.cycles;
+    const hasCurrentClassicCycle = parsedCycles.some((cycle) => cycle.classic_id === currentClassicId && cycle.cycle_no === currentCycleNo);
+    const cycles = hasCurrentClassicCycle
+      ? parsedCycles
+      : [
+          ...parsedCycles,
+          {
+            id: `local-cycle-${currentClassicId}-${currentCycleNo}`,
+            classic_id: currentClassicId,
+            cycle_no: currentCycleNo,
+            started_at: new Date().toISOString(),
+            completed_at: null,
+            progress_percent: 0,
+            active_duration_seconds: 0,
+            completed: false
+          } satisfies ReadingCycle
+        ];
     return {
       ...defaultState,
       ...parsed,
       currentClassicId,
       currentSentenceId,
+      currentTokenIndex: currentPosition?.tokenIndex ?? parsed.currentTokenIndex ?? 0,
+      currentCycleNo,
       displayName: typeof parsed.displayName === "string" && parsed.displayName.trim() ? parsed.displayName.trim() : defaultState.displayName,
-      cycles: parsed.cycles?.length ? parsed.cycles : defaultState.cycles,
+      cycles,
       focusProgressBySection: {
         ...defaultState.focusProgressBySection,
         ...parsed.focusProgressBySection
       },
       preferences,
       dailyActiveSeconds,
+      dailyActiveSecondsByClassic,
       dailyReadingSessions,
       savedRecordings,
-      todayActiveSeconds: dailyActiveSeconds[getDateKey()] ?? 0,
-      streakDays: calculateStreakDays(dailyActiveSeconds)
+      readingPositionsByClassic: {
+        ...readingPositionsByClassic,
+        [currentClassicId]: {
+          sentenceId: currentSentenceId,
+          tokenIndex: currentPosition?.tokenIndex ?? parsed.currentTokenIndex ?? 0,
+          cycleNo: currentCycleNo
+        }
+      },
+      todayActiveSeconds: currentClassicDailyActiveSeconds[getDateKey()] ?? 0,
+      totalActiveSeconds: sumDailyActiveSeconds(currentClassicDailyActiveSeconds),
+      streakDays: calculateStreakDays(currentClassicDailyActiveSeconds)
     };
   } catch {
     return defaultState;
@@ -503,9 +624,18 @@ export default function HomePage() {
   const currentPageIndex = getPageIndexForSentence(pages, state.currentSentenceId);
   const currentPage = pages[currentPageIndex] ?? pages[0]!;
   const currentChapter = currentDataset.chapters.find((chapter) => chapter.id === currentPage.chapterId) ?? currentDataset.chapters[0]!;
-  const currentCycle = state.cycles.find((cycle) => cycle.cycle_no === state.currentCycleNo) ?? state.cycles[0]!;
+  const currentClassicCycles = state.cycles.filter((cycle) => cycle.classic_id === state.currentClassicId);
+  const currentCycle =
+    currentClassicCycles.find((cycle) => cycle.cycle_no === state.currentCycleNo) ?? currentClassicCycles.find((cycle) => !cycle.completed) ?? state.cycles[0]!;
+  const currentClassicDailyActiveSeconds = getClassicDailyActiveSeconds(state.dailyActiveSecondsByClassic, state.currentClassicId);
+  const currentClassicTodayActiveSeconds = currentClassicDailyActiveSeconds[getDateKey()] ?? 0;
+  const currentClassicTotalActiveSeconds = sumDailyActiveSeconds(currentClassicDailyActiveSeconds);
+  const currentClassicStreakDays = calculateStreakDays(currentClassicDailyActiveSeconds);
+  const currentClassicFullReadCount = currentClassicCycles.filter((cycle) => cycle.completed).length;
+  const currentClassicReadingSessions = state.dailyReadingSessions.filter((session) => session.classicId === state.currentClassicId);
+  const currentClassicSavedRecordings = state.savedRecordings.filter((recording) => recording.classicId === state.currentClassicId);
   const hasCurrentCycleActivity = Boolean(
-    currentCycle.completed || currentCycle.active_duration_seconds > 0 || currentCycle.progress_percent > 0 || state.fullReadCount > 0
+    currentCycle.completed || currentCycle.active_duration_seconds > 0 || currentCycle.progress_percent > 0 || currentClassicFullReadCount > 0
   );
   const progressPercent = getOverallProgress(pages, currentPageIndex, hasCurrentCycleActivity);
 
@@ -548,31 +678,64 @@ export default function HomePage() {
     setActiveSentenceId(null);
     setCycleJustCompleted(null);
     setSelectedFocusSectionId(firstSection.id);
-    setState((current) => ({
-      ...current,
-      currentClassicId: dataset.classic.id,
-      currentSentenceId: firstSentence.id,
-      currentTokenIndex: 0,
-      currentCycleNo: 1,
-      currentCycleFullReadEligible: true,
-      cycles: [
-        {
+    setState((current) => {
+      const outgoingPositions = {
+        ...current.readingPositionsByClassic,
+        [current.currentClassicId]: {
+          sentenceId: current.currentSentenceId,
+          tokenIndex: current.currentTokenIndex,
+          cycleNo: current.currentCycleNo
+        }
+      };
+      const storedPosition = outgoingPositions[dataset.classic.id];
+      const targetSentenceId =
+        storedPosition?.sentenceId && dataset.sentences.some((sentence) => sentence.id === storedPosition.sentenceId)
+          ? storedPosition.sentenceId
+          : firstSentence.id;
+      const classicCycles = current.cycles.filter((cycle) => cycle.classic_id === dataset.classic.id);
+      const existingOpenCycle =
+        classicCycles.find((cycle) => !cycle.completed && cycle.cycle_no === storedPosition?.cycleNo) ??
+        classicCycles.find((cycle) => !cycle.completed);
+      const targetCycleNo =
+        existingOpenCycle?.cycle_no ??
+        (storedPosition?.cycleNo && classicCycles.some((cycle) => cycle.cycle_no === storedPosition.cycleNo)
+          ? storedPosition.cycleNo
+          : Math.max(1, ...classicCycles.map((cycle) => cycle.cycle_no + (cycle.completed ? 1 : 0))));
+      const targetOpenCycle: ReadingCycle =
+        existingOpenCycle ??
+        ({
           id: `local-cycle-${dataset.classic.id}-${Date.now()}`,
           classic_id: dataset.classic.id,
-          cycle_no: 1,
+          cycle_no: targetCycleNo,
           started_at: now,
           completed_at: null,
           progress_percent: 0,
           active_duration_seconds: 0,
           completed: false
+        } satisfies ReadingCycle);
+      const hasTargetCycle = current.cycles.some((cycle) => cycle.id === targetOpenCycle.id);
+      return {
+        ...current,
+        currentClassicId: dataset.classic.id,
+        currentSentenceId: targetSentenceId,
+        currentTokenIndex: storedPosition?.tokenIndex ?? 0,
+        currentCycleNo: targetOpenCycle.cycle_no,
+        currentCycleFullReadEligible: targetSentenceId === firstSentence.id,
+        cycles: hasTargetCycle ? current.cycles : [...current.cycles, targetOpenCycle],
+        focusProgressBySection: {
+          ...current.focusProgressBySection,
+          [firstSection.id]: current.focusProgressBySection[firstSection.id] ?? createEmptySectionProgress(firstSection.id)
+        },
+        readingPositionsByClassic: {
+          ...outgoingPositions,
+          [dataset.classic.id]: {
+            sentenceId: targetSentenceId,
+            tokenIndex: storedPosition?.tokenIndex ?? 0,
+            cycleNo: targetOpenCycle.cycle_no
+          }
         }
-      ],
-      fullReadCount: 0,
-      focusProgressBySection: {
-        ...current.focusProgressBySection,
-        [firstSection.id]: current.focusProgressBySection[firstSection.id] ?? createEmptySectionProgress(firstSection.id)
-      }
-    }));
+      };
+    });
   }
 
   function savePosition(pageIndex: number) {
@@ -582,6 +745,14 @@ export default function HomePage() {
       ...current,
       currentSentenceId: sentence.id,
       currentTokenIndex: 0,
+      readingPositionsByClassic: {
+        ...current.readingPositionsByClassic,
+        [current.currentClassicId]: {
+          sentenceId: sentence.id,
+          tokenIndex: 0,
+          cycleNo: current.currentCycleNo
+        }
+      },
       lastReadAt: new Date().toISOString()
     }));
   }
@@ -594,6 +765,14 @@ export default function HomePage() {
       currentSentenceId: sentence.id,
       currentTokenIndex: 0,
       currentCycleFullReadEligible: pageIndex === 0,
+      readingPositionsByClassic: {
+        ...current.readingPositionsByClassic,
+        [current.currentClassicId]: {
+          sentenceId: sentence.id,
+          tokenIndex: 0,
+          cycleNo: current.currentCycleNo
+        }
+      },
       lastReadAt: new Date().toISOString()
     }));
   }
@@ -603,12 +782,23 @@ export default function HomePage() {
       const now = new Date();
       const nowIso = now.toISOString();
       const todayKey = getDateKey();
+      const classicId = current.currentClassicId;
       const dailyActiveSeconds = {
         ...current.dailyActiveSeconds,
         [todayKey]: (current.dailyActiveSeconds[todayKey] ?? 0) + 1
       };
+      const currentClassicDailyRecords = current.dailyActiveSecondsByClassic[classicId] ?? {};
+      const nextClassicDailyRecords = {
+        ...currentClassicDailyRecords,
+        [todayKey]: (currentClassicDailyRecords[todayKey] ?? 0) + 1
+      };
+      const dailyActiveSecondsByClassic = {
+        ...current.dailyActiveSecondsByClassic,
+        [classicId]: nextClassicDailyRecords
+      };
       const lastSession = current.dailyReadingSessions.at(-1);
       const shouldContinueLastSession =
+        lastSession?.classicId === classicId &&
         lastSession?.date === todayKey &&
         current.lastReadAt &&
         now.getTime() - new Date(current.lastReadAt).getTime() <= ACTIVE_READING_WINDOW_MS;
@@ -623,6 +813,7 @@ export default function HomePage() {
               ...current.dailyReadingSessions,
               {
                 id: `reading-${Date.now()}`,
+                classicId,
                 date: todayKey,
                 startedAt: nowIso,
                 endedAt: nowIso,
@@ -630,7 +821,7 @@ export default function HomePage() {
               }
             ];
       const nextCycles = current.cycles.map((cycle) =>
-        cycle.cycle_no === current.currentCycleNo
+        cycle.classic_id === classicId && cycle.cycle_no === current.currentCycleNo
           ? {
               ...cycle,
               active_duration_seconds: cycle.active_duration_seconds + 1,
@@ -642,22 +833,24 @@ export default function HomePage() {
         ...current,
         cycles: nextCycles,
         dailyActiveSeconds,
+        dailyActiveSecondsByClassic,
         dailyReadingSessions,
-        todayActiveSeconds: dailyActiveSeconds[todayKey] ?? 0,
+        todayActiveSeconds: nextClassicDailyRecords[todayKey] ?? 0,
         totalActiveSeconds: current.totalActiveSeconds + 1,
-        streakDays: calculateStreakDays(dailyActiveSeconds),
+        streakDays: calculateStreakDays(nextClassicDailyRecords),
         lastReadAt: nowIso
       };
     });
   }
 
-  function saveRecording(recording: Omit<SavedRecording, "id" | "createdAt">) {
+  function saveRecording(recording: Omit<SavedRecording, "id" | "createdAt" | "classicId">) {
     const createdAt = new Date().toISOString();
     setState((current) => ({
       ...current,
       savedRecordings: [
         {
           ...recording,
+          classicId: current.currentClassicId,
           id: `recording-${Date.now()}`,
           createdAt
         },
@@ -668,6 +861,7 @@ export default function HomePage() {
 
   function completeCycle() {
     const now = new Date().toISOString();
+    const classicId = state.currentClassicId;
     const completedCycle: ReadingCycle = {
       ...currentCycle,
       completed: true,
@@ -676,8 +870,8 @@ export default function HomePage() {
     };
     const nextCycleNo = state.currentCycleNo + 1;
     const nextCycle: ReadingCycle = {
-      id: `local-cycle-${nextCycleNo}`,
-      classic_id: state.currentClassicId,
+      id: `local-cycle-${classicId}-${nextCycleNo}-${Date.now()}`,
+      classic_id: classicId,
       cycle_no: nextCycleNo,
       started_at: now,
       completed_at: null,
@@ -694,7 +888,19 @@ export default function HomePage() {
       currentSentenceId: currentDataset.sentences[0]?.id ?? firstSentenceId,
       currentTokenIndex: 0,
       fullReadCount: current.fullReadCount + (current.currentCycleFullReadEligible ? 1 : 0),
-      cycles: [...current.cycles.filter((cycle) => cycle.cycle_no !== completedCycle.cycle_no), completedCycle, nextCycle],
+      cycles: [
+        ...current.cycles.filter((cycle) => !(cycle.classic_id === classicId && cycle.cycle_no === completedCycle.cycle_no)),
+        completedCycle,
+        nextCycle
+      ],
+      readingPositionsByClassic: {
+        ...current.readingPositionsByClassic,
+        [classicId]: {
+          sentenceId: currentDataset.sentences[0]?.id ?? firstSentenceId,
+          tokenIndex: 0,
+          cycleNo: nextCycleNo
+        }
+      },
       lastReadAt: now
     }));
     setScreen("cycle-complete");
@@ -730,7 +936,7 @@ export default function HomePage() {
   }
 
   function openLatestFocusPassage() {
-    const latest = state.focusPassages[0];
+    const latest = state.focusPassages.find((passage) => passage.classic_id === state.currentClassicId);
     if (!latest) return;
     const startSentence = currentDataset.sentences.find((sentence) => sentence.id === latest.start_sentence_id);
     setSelectedFocusSectionId(startSentence?.section_id ?? selectedFocusSectionId);
@@ -795,12 +1001,12 @@ export default function HomePage() {
                 currentChapter={currentChapter}
                 currentCycleNo={state.currentCycleNo}
                 currentSentenceText={currentPage.sentences[0]?.text ?? ""}
-                fullReadCount={state.fullReadCount}
+                fullReadCount={currentClassicFullReadCount}
                 onStart={() => setScreen("reader")}
                 preferences={state.preferences}
                 progressPercent={progressPercent}
-                streakDays={state.streakDays}
-                todayActiveSeconds={state.todayActiveSeconds}
+                streakDays={currentClassicStreakDays}
+                todayActiveSeconds={currentClassicTodayActiveSeconds}
                 updatePreferences={updatePreferences}
               />
             )}
@@ -813,7 +1019,7 @@ export default function HomePage() {
                 currentChapter={currentChapter}
                 currentChapterId={currentChapter.id}
                 currentCycleNo={state.currentCycleNo}
-                fullReadCount={state.fullReadCount}
+                fullReadCount={currentClassicFullReadCount}
                 onSwitchClassic={switchClassic}
                 onJumpChapter={(chapterId) => {
                   const targetPageIndex = pages.findIndex((page) => page.chapterId === chapterId);
@@ -828,28 +1034,30 @@ export default function HomePage() {
               <JourneyView
                 chapterProgress={getChapterProgress(currentDataset.chapters, pages, currentPageIndex, progressPercent > 0)}
                 chapters={currentDataset.chapters}
-                cycles={state.cycles}
+                classic={currentDataset.classic}
+                currentChapterId={currentChapter.id}
+                cycles={currentClassicCycles}
                 currentCycleNo={state.currentCycleNo}
-                dailyActiveSeconds={state.dailyActiveSeconds}
-                dailyReadingSessions={state.dailyReadingSessions}
+                dailyActiveSeconds={currentClassicDailyActiveSeconds}
+                dailyReadingSessions={currentClassicReadingSessions}
                 progressPercent={progressPercent}
-                fullReadCount={state.fullReadCount}
-                savedRecordings={state.savedRecordings}
-                streakDays={state.streakDays}
-                totalActiveSeconds={state.totalActiveSeconds}
+                fullReadCount={currentClassicFullReadCount}
+                savedRecordings={currentClassicSavedRecordings}
+                streakDays={currentClassicStreakDays}
+                totalActiveSeconds={currentClassicTotalActiveSeconds}
               />
             )}
             {activeTab === "mine" && (
               <MineView
                 classic={currentDataset.classic}
-                focusCount={state.focusPassages.length}
+                focusCount={state.focusPassages.filter((passage) => passage.classic_id === state.currentClassicId).length}
                 displayName={state.displayName}
                 onClearHistory={clearReadingHistory}
                 onOpenLatestFocus={openLatestFocusPassage}
                 onUpdateDisplayName={updateDisplayName}
                 preferences={state.preferences}
-                streakDays={state.streakDays}
-                totalActiveSeconds={state.totalActiveSeconds}
+                streakDays={currentClassicStreakDays}
+                totalActiveSeconds={currentClassicTotalActiveSeconds}
                 updatePreferences={updatePreferences}
               />
             )}
@@ -1015,7 +1223,7 @@ function ContinuousReader({
   onCompleteCycle: () => void;
   onJumpToPage: (pageIndex: number) => void;
   onSavePosition: (pageIndex: number) => void;
-  onSaveRecording: (recording: Omit<SavedRecording, "id" | "createdAt">) => void;
+  onSaveRecording: (recording: Omit<SavedRecording, "id" | "createdAt" | "classicId">) => void;
   pages: ReadingPage[];
   preferences: UserPreferences;
   progressPercent: number;
@@ -2056,7 +2264,8 @@ function ClassicView({
       <div className="rounded-lg border border-line bg-card p-5">
         <p className="text-sm text-muted">正在诵读</p>
         <h2 className="mt-2 text-2xl font-semibold">{classic.title}</h2>
-        <p className="mt-2 leading-7 text-muted">{classic.description}</p>
+        <p className="mt-3 leading-8 text-ink/85">{classic.intro}</p>
+        <p className="mt-3 border-l-2 border-moss/25 pl-3 text-sm leading-6 text-muted">{classic.description}</p>
         <div className="mt-5 grid grid-cols-2 gap-3 border-t border-line pt-5">
           <Metric label="当前" value={currentChapter.subtitle} />
           <Metric label={`第 ${currentCycleNo} 遍`} value={`${progressPercent}%`} />
@@ -2070,22 +2279,26 @@ function ClassicView({
       <div className="rounded-lg border border-line bg-card p-5">
         <p className="mb-3 text-sm text-muted">章节目录</p>
         <div className="space-y-2">
-          {chapters.map((chapter, index) => (
-            <button
-              className="flex h-12 w-full items-center justify-between rounded-lg border border-line px-4 text-left"
-              key={chapter.id}
-              onClick={() => onJumpChapter(chapter.id)}
-            >
-              <span>
-                {chapter.subtitle}
-                {chapter.id === currentChapterId ? <span className="ml-2 text-xs text-moss">当前</span> : null}
-              </span>
-              <span className="flex items-center gap-2 text-sm text-muted">
-                {chapterProgress[index] ?? 0}%
-                <ChevronRight size={17} />
-              </span>
-            </button>
-          ))}
+          {chapters.map((chapter, index) => {
+            const isCurrent = chapter.id === currentChapterId;
+            const displayProgress = isCurrent ? progressPercent : (chapterProgress[index] ?? 0);
+            return (
+              <button
+                className="flex h-12 w-full items-center justify-between rounded-lg border border-line px-4 text-left"
+                key={chapter.id}
+                onClick={() => onJumpChapter(chapter.id)}
+              >
+                <span>
+                  {chapter.subtitle}
+                  {isCurrent ? <span className="ml-2 text-xs text-moss">当前</span> : null}
+                </span>
+                <span className="flex items-center gap-2 text-sm text-muted">
+                  {displayProgress}%
+                  <ChevronRight size={17} />
+                </span>
+              </button>
+            );
+          })}
         </div>
         <p className="mt-3 text-xs leading-5 text-muted">从目录跳读不会计入完整整本遍数。</p>
       </div>
@@ -2107,6 +2320,8 @@ function ClassicView({
 function JourneyView({
   chapterProgress,
   chapters,
+  classic,
+  currentChapterId,
   cycles,
   currentCycleNo,
   dailyActiveSeconds,
@@ -2119,6 +2334,8 @@ function JourneyView({
 }: {
   chapterProgress: number[];
   chapters: Chapter[];
+  classic: Classic;
+  currentChapterId: string;
   cycles: ReadingCycle[];
   currentCycleNo: number;
   dailyActiveSeconds: Record<string, number>;
@@ -2136,7 +2353,7 @@ function JourneyView({
   return (
     <section className="space-y-4">
       <div className="rounded-lg border border-line bg-card p-5">
-        <p className="text-sm text-muted">当前这一遍</p>
+        <p className="text-sm text-muted">{classic.title} · 当前这一遍</p>
         <p className="mt-2 text-3xl font-semibold">第 {currentCycleNo} 遍 · {progressPercent}%</p>
         <div className="mt-4 h-1.5 rounded-full bg-[#e9e7df]">
           <div className="h-1.5 rounded-full bg-moss" style={{ width: `${progressPercent}%` }} />
@@ -2214,17 +2431,20 @@ function JourneyView({
       <div className="rounded-lg border border-line bg-card p-5">
         <h2 className="font-medium">章节进度</h2>
         <div className="mt-4 space-y-4">
-          {chapters.map((chapter, index) => (
-            <div key={chapter.id}>
-              <div className="mb-2 flex items-center justify-between text-sm">
-                <span>{chapter.subtitle}</span>
-                <span className="text-muted">{chapterProgress[index] ?? 0}%</span>
+          {chapters.map((chapter, index) => {
+            const displayProgress = chapter.id === currentChapterId ? progressPercent : (chapterProgress[index] ?? 0);
+            return (
+              <div key={chapter.id}>
+                <div className="mb-2 flex items-center justify-between text-sm">
+                  <span>{chapter.subtitle}</span>
+                  <span className="text-muted">{displayProgress}%</span>
+                </div>
+                <div className="h-2 rounded-full bg-[#e9e7df]">
+                  <div className="h-2 rounded-full bg-moss" style={{ width: `${displayProgress}%` }} />
+                </div>
               </div>
-              <div className="h-2 rounded-full bg-[#e9e7df]">
-                <div className="h-2 rounded-full bg-moss" style={{ width: `${chapterProgress[index] ?? 0}%` }} />
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 
