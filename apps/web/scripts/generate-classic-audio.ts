@@ -1,41 +1,50 @@
 import { execFile } from "node:child_process";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
-import type { Sentence } from "@jingdian/types";
-import overrides from "../../../data/classics/liaofan/pronunciation-overrides.json";
-import sentences from "../../../data/classics/liaofan/sentences.json";
+import type { Classic, PronunciationOverride, Sentence } from "@jingdian/types";
 import { OpenAITTSProvider } from "../services/speech/openai-provider";
 import { LocalAudioStorageProvider } from "../services/storage/local-storage-provider";
 
 const execFileAsync = promisify(execFile);
+const scriptDir = dirname(fileURLToPath(import.meta.url));
+const repoRoot = resolve(scriptDir, "../../..");
+const dataRoot = join(repoRoot, "data/classics");
+const publicRoot = join(repoRoot, "apps/web/public");
 
 interface CliOptions {
+  classicId: string | "all";
   dryRun: boolean;
   force: boolean;
   provider: "local" | "openai";
 }
 
 function parseOptions(): CliOptions {
-  const args = new Set(process.argv.slice(2));
+  const rawArgs = process.argv.slice(2);
+  const args = new Set(rawArgs);
+  const classicArg = rawArgs.find((arg) => arg.startsWith("--classic="));
   return {
+    classicId: classicArg?.split("=")[1] ?? "all",
     dryRun: args.has("--dry-run"),
     force: args.has("--force"),
     provider: args.has("--openai") ? "openai" : "local"
   };
 }
 
-function applyPronunciationOverrides(text: string) {
+function applyPronunciationOverrides(text: string, overrides: PronunciationOverride[]) {
   return overrides.reduce((current, item) => current.replaceAll(item.source_text, item.tts_text), text);
 }
 
 async function synthesizeWithMacVoice(text: string, aiffPath: string, rate: number) {
   const voices = ["Tingting", "Shelley (中文（中国大陆）)", "Flo (中文（中国大陆）)", "Meijia"];
+  const textPath = `${aiffPath}.txt`;
+  await writeFile(textPath, text);
   let lastError: unknown;
   for (const voice of voices) {
     try {
-      await execFileAsync("/usr/bin/say", ["-v", voice, "-r", String(rate), "-o", aiffPath, text], {
+      await execFileAsync("/usr/bin/say", ["-v", voice, "-r", String(rate), "-o", aiffPath, "-f", textPath], {
         timeout: 120000
       });
       return;
@@ -53,6 +62,28 @@ async function objectExists(path: string) {
   } catch {
     return false;
   }
+}
+
+async function readJson<T>(path: string) {
+  return JSON.parse(await readFile(path, "utf8")) as T;
+}
+
+async function getClassicIds(option: string | "all") {
+  if (option !== "all") return [option];
+  const ids = await readdir(dataRoot);
+  const activeIds: string[] = [];
+  for (const id of ids) {
+    try {
+      const classic = await readJson<Classic>(join(dataRoot, id, "classic.json"));
+      if (classic.status === "active") activeIds.push(id);
+    } catch {
+      // Ignore non-classic folders.
+    }
+  }
+  return activeIds.sort((a, b) => {
+    const order = ["liaofan", "xinjing", "daodejing", "jingangjing"];
+    return order.indexOf(a) - order.indexOf(b);
+  });
 }
 
 async function main() {
@@ -80,39 +111,43 @@ async function main() {
             }
           }
         };
-  const storage = new LocalAudioStorageProvider(join(process.cwd(), "public"));
-  const updatedSentences = [...(sentences as Sentence[])];
+  const storage = new LocalAudioStorageProvider(publicRoot);
   const extension = options.provider === "openai" ? "mp3" : "m4a";
+  const classicIds = await getClassicIds(options.classicId);
 
-  for (const sentence of updatedSentences) {
-    for (const speed of [1] as const) {
-      const key = `audio/generated/liaofan/${sentence.id}.${extension}`;
-      const targetPath = join(process.cwd(), "public", key);
+  for (const classicId of classicIds) {
+    const classicFolder = join(dataRoot, classicId);
+    const overrides = await readJson<PronunciationOverride[]>(join(classicFolder, "pronunciation-overrides.json"));
+    const updatedSentences = await readJson<Sentence[]>(join(classicFolder, "sentences.json"));
+    await mkdir(join(publicRoot, "audio/generated", classicId), { recursive: true });
 
-      if (!options.force && (await objectExists(targetPath))) {
-        sentence.audio_url = `/${key}`;
-        console.log(`skip existing ${key}`);
-        continue;
+    for (const sentence of updatedSentences) {
+      for (const speed of [1] as const) {
+        const key = `audio/generated/${classicId}/${sentence.id}.${extension}`;
+        const targetPath = join(publicRoot, key);
+
+        if (!options.force && (await objectExists(targetPath))) {
+          sentence.audio_url = `/${key}`;
+          console.log(`skip existing ${key}`);
+          continue;
+        }
+
+        const ttsText = applyPronunciationOverrides(sentence.text, overrides);
+        if (options.dryRun) {
+          console.log(`[dry-run] ${sentence.id} ${speed}x -> ${key}: ${ttsText}`);
+          continue;
+        }
+
+        const audio = await tts.synthesize({ text: ttsText, speed });
+        const stored = await storage.putObject({ key, body: audio.audioBuffer, contentType: audio.mimeType });
+        sentence.audio_url = stored.url;
+        console.log(`generated ${stored.url}`);
       }
-
-      const ttsText = applyPronunciationOverrides(sentence.text);
-      if (options.dryRun) {
-        console.log(`[dry-run] ${sentence.id} ${speed}x -> ${key}: ${ttsText}`);
-        continue;
-      }
-
-      const audio = await tts.synthesize({ text: ttsText, speed });
-      const stored = await storage.putObject({ key, body: audio.audioBuffer, contentType: audio.mimeType });
-      sentence.audio_url = stored.url;
-      console.log(`generated ${stored.url}`);
     }
-  }
 
-  if (!options.dryRun) {
-    await writeFile(
-      join(process.cwd(), "../../data/classics/liaofan/sentences.json"),
-      `${JSON.stringify(updatedSentences, null, 2)}\n`
-    );
+    if (!options.dryRun) {
+      await writeFile(join(classicFolder, "sentences.json"), `${JSON.stringify(updatedSentences, null, 2)}\n`);
+    }
   }
 }
 

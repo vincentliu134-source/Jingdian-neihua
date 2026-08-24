@@ -2,6 +2,8 @@
 
 import { getMastery } from "@jingdian/training";
 import type {
+  Chapter,
+  Classic,
   FocusPassage,
   PinyinMode,
   ReadingCycle,
@@ -31,12 +33,12 @@ import type { ReactNode } from "react";
 import { forwardRef, useEffect, useMemo, useRef, useState } from "react";
 import { PinyinText } from "../components/classic/PinyinText";
 import {
+  activeClassics,
   comingSoonClassics,
+  defaultClassicId,
+  getClassicDataset,
   getSectionBundle,
-  liaofanChapters,
-  liaofanClassic,
-  liaofanSections,
-  liaofanSentences
+  type ClassicDataset
 } from "../lib/classic-data";
 import { selectPreferredChineseVoice } from "../lib/speech-voice";
 import type { RecordingResult, RecordingSession } from "../services/recording/types";
@@ -76,6 +78,7 @@ interface ReadingPage {
 
 interface LocalState {
   displayName: string;
+  currentClassicId: string;
   currentSentenceId: string;
   currentTokenIndex: number;
   currentCycleNo: number;
@@ -108,7 +111,7 @@ const defaultPreferences: UserPreferences = {
 };
 
 const defaultSectionProgress: SectionProgress = {
-  section_id: "liaofan-section-1",
+  section_id: `${defaultClassicId}-section-1`,
   listen_count: 0,
   follow_read_count: 0,
   visual_read_count: 0,
@@ -121,7 +124,9 @@ const defaultSectionProgress: SectionProgress = {
   completed: false
 };
 
-const firstSentenceId = liaofanSentences[0]?.id ?? "liaofan-sentence-1-1";
+const defaultDataset = getClassicDataset(defaultClassicId);
+const firstSentenceId = defaultDataset.sentences[0]?.id ?? `${defaultClassicId}-sentence-1-1`;
+const firstSectionId = defaultDataset.sections[0]?.id ?? `${defaultClassicId}-section-1`;
 
 function getDateKey(date = new Date()) {
   const year = date.getFullYear();
@@ -190,13 +195,14 @@ function calculateStreakDays(records: Record<string, number>) {
 
 const defaultState: LocalState = {
   displayName: "静读者",
+  currentClassicId: defaultClassicId,
   currentSentenceId: firstSentenceId,
   currentTokenIndex: 0,
   currentCycleNo: 1,
   cycles: [
     {
       id: "local-cycle-1",
-      classic_id: "liaofan",
+      classic_id: defaultClassicId,
       cycle_no: 1,
       started_at: new Date().toISOString(),
       completed_at: null,
@@ -207,7 +213,7 @@ const defaultState: LocalState = {
   ],
   focusPassages: [],
   focusProgressBySection: {
-    "liaofan-section-1": defaultSectionProgress
+    [firstSectionId]: defaultSectionProgress
   },
   fullReadCount: 0,
   currentCycleFullReadEligible: true,
@@ -223,7 +229,7 @@ const defaultState: LocalState = {
 
 const ACTIVE_READING_WINDOW_MS = 90 * 1000;
 
-function createEmptySectionProgress(sectionId = "liaofan-section-1"): SectionProgress {
+function createEmptySectionProgress(sectionId = firstSectionId): SectionProgress {
   return {
     ...defaultSectionProgress,
     section_id: sectionId,
@@ -244,13 +250,14 @@ function createClearedHistoryState(preferences: UserPreferences): LocalState {
   const now = new Date().toISOString();
   return {
     displayName: "静读者",
+    currentClassicId: defaultClassicId,
     currentSentenceId: firstSentenceId,
     currentTokenIndex: 0,
     currentCycleNo: 1,
     cycles: [
       {
         id: "local-cycle-1",
-        classic_id: "liaofan",
+        classic_id: defaultClassicId,
         cycle_no: 1,
         started_at: now,
         completed_at: null,
@@ -261,7 +268,7 @@ function createClearedHistoryState(preferences: UserPreferences): LocalState {
     ],
     focusPassages: [],
     focusProgressBySection: {
-      "liaofan-section-1": createEmptySectionProgress()
+      [firstSectionId]: createEmptySectionProgress()
     },
     fullReadCount: 0,
     currentCycleFullReadEligible: true,
@@ -293,9 +300,20 @@ function readStoredState(): LocalState {
     const dailyActiveSeconds = normalizeDailyActiveSeconds(parsed.dailyActiveSeconds, parsed.todayActiveSeconds);
     const dailyReadingSessions = normalizeDailyReadingSessions(parsed.dailyReadingSessions);
     const savedRecordings = normalizeSavedRecordings(parsed.savedRecordings);
+    const currentClassicId =
+      typeof parsed.currentClassicId === "string" && getClassicDataset(parsed.currentClassicId).classic.id === parsed.currentClassicId
+        ? parsed.currentClassicId
+        : defaultClassicId;
+    const currentDataset = getClassicDataset(currentClassicId);
+    const currentSentenceId =
+      typeof parsed.currentSentenceId === "string" && currentDataset.sentences.some((sentence) => sentence.id === parsed.currentSentenceId)
+        ? parsed.currentSentenceId
+        : (currentDataset.sentences[0]?.id ?? firstSentenceId);
     return {
       ...defaultState,
       ...parsed,
+      currentClassicId,
+      currentSentenceId,
       displayName: typeof parsed.displayName === "string" && parsed.displayName.trim() ? parsed.displayName.trim() : defaultState.displayName,
       cycles: parsed.cycles?.length ? parsed.cycles : defaultState.cycles,
       focusProgressBySection: {
@@ -397,17 +415,17 @@ function getPageCapacity(preferences: UserPreferences, width: number, height: nu
   return Math.max(width < 520 ? 82 : 100, Math.min(width < 520 ? 160 : 260, rawCapacity));
 }
 
-function buildReadingPages(preferences: UserPreferences, width: number, height: number): ReadingPage[] {
+function buildReadingPages(dataset: ClassicDataset, preferences: UserPreferences, width: number, height: number): ReadingPage[] {
   const capacity = getPageCapacity(preferences, width, height);
   const pages: ReadingPage[] = [];
   let current: Sentence[] = [];
   let currentTokenCount = 0;
 
-  for (const sentence of liaofanSentences) {
+  for (const sentence of dataset.sentences) {
     const tokenCount = sentence.tokens.length;
     const shouldStartNewPage = current.length > 0 && currentTokenCount + tokenCount > capacity;
     if (shouldStartNewPage) {
-      pages.push(makeReadingPage(current));
+      pages.push(makeReadingPage(dataset, current));
       current = [];
       currentTokenCount = 0;
     }
@@ -415,13 +433,13 @@ function buildReadingPages(preferences: UserPreferences, width: number, height: 
     currentTokenCount += tokenCount;
   }
 
-  if (current.length) pages.push(makeReadingPage(current));
+  if (current.length) pages.push(makeReadingPage(dataset, current));
   return pages;
 }
 
-function makeReadingPage(sentences: Sentence[]): ReadingPage {
+function makeReadingPage(dataset: ClassicDataset, sentences: Sentence[]): ReadingPage {
   const first = sentences[0]!;
-  const section = liaofanSections.find((item) => item.id === first.section_id)!;
+  const section = dataset.sections.find((item) => item.id === first.section_id)!;
   return {
     id: sentences.map((sentence) => sentence.id).join("__"),
     chapterId: section.chapter_id,
@@ -437,8 +455,8 @@ function getPageIndexForSentence(pages: ReadingPage[], sentenceId: string) {
   return index >= 0 ? index : 0;
 }
 
-function getChapterProgress(pages: ReadingPage[], currentPageIndex: number) {
-  return liaofanChapters.map((chapter) => {
+function getChapterProgress(chapters: Chapter[], pages: ReadingPage[], currentPageIndex: number) {
+  return chapters.map((chapter) => {
     const chapterPages = pages
       .map((page, index) => ({ page, index }))
       .filter((item) => item.page.chapterId === chapter.id);
@@ -467,16 +485,17 @@ export default function HomePage() {
   const [hydrated, setHydrated] = useState(false);
   const [activeSentenceId, setActiveSentenceId] = useState<string | null>(null);
   const [cycleJustCompleted, setCycleJustCompleted] = useState<ReadingCycle | null>(null);
-  const [selectedFocusSectionId, setSelectedFocusSectionId] = useState("liaofan-section-1");
+  const [selectedFocusSectionId, setSelectedFocusSectionId] = useState(firstSectionId);
   const viewport = useViewportSize();
+  const currentDataset = getClassicDataset(state.currentClassicId);
 
   const pages = useMemo(
-    () => buildReadingPages(state.preferences, viewport.width, viewport.height),
-    [state.preferences, viewport.height, viewport.width]
+    () => buildReadingPages(currentDataset, state.preferences, viewport.width, viewport.height),
+    [currentDataset, state.preferences, viewport.height, viewport.width]
   );
   const currentPageIndex = getPageIndexForSentence(pages, state.currentSentenceId);
   const currentPage = pages[currentPageIndex] ?? pages[0]!;
-  const currentChapter = liaofanChapters.find((chapter) => chapter.id === currentPage.chapterId) ?? liaofanChapters[0]!;
+  const currentChapter = currentDataset.chapters.find((chapter) => chapter.id === currentPage.chapterId) ?? currentDataset.chapters[0]!;
   const hasReadingActivity = Boolean(state.lastReadAt || state.todayActiveSeconds > 0 || state.totalActiveSeconds > 0 || state.fullReadCount > 0);
   const progressPercent = hasReadingActivity && pages.length ? Math.max(1, Math.round(((currentPageIndex + 1) / pages.length) * 100)) : 0;
   const currentCycle = state.cycles.find((cycle) => cycle.cycle_no === state.currentCycleNo) ?? state.cycles[0]!;
@@ -507,8 +526,44 @@ export default function HomePage() {
   function clearReadingHistory() {
     setActiveSentenceId(null);
     setCycleJustCompleted(null);
-    setSelectedFocusSectionId("liaofan-section-1");
+    setSelectedFocusSectionId(firstSectionId);
     setState((current) => createClearedHistoryState(current.preferences));
+  }
+
+  function switchClassic(classicId: string) {
+    const dataset = getClassicDataset(classicId);
+    const firstSentence = dataset.sentences[0];
+    const firstSection = dataset.sections[0];
+    const now = new Date().toISOString();
+    if (!firstSentence || !firstSection) return;
+    setActiveSentenceId(null);
+    setCycleJustCompleted(null);
+    setSelectedFocusSectionId(firstSection.id);
+    setState((current) => ({
+      ...current,
+      currentClassicId: dataset.classic.id,
+      currentSentenceId: firstSentence.id,
+      currentTokenIndex: 0,
+      currentCycleNo: 1,
+      currentCycleFullReadEligible: true,
+      cycles: [
+        {
+          id: `local-cycle-${dataset.classic.id}-${Date.now()}`,
+          classic_id: dataset.classic.id,
+          cycle_no: 1,
+          started_at: now,
+          completed_at: null,
+          progress_percent: 0,
+          active_duration_seconds: 0,
+          completed: false
+        }
+      ],
+      fullReadCount: 0,
+      focusProgressBySection: {
+        ...current.focusProgressBySection,
+        [firstSection.id]: current.focusProgressBySection[firstSection.id] ?? createEmptySectionProgress(firstSection.id)
+      }
+    }));
   }
 
   function savePosition(pageIndex: number) {
@@ -613,7 +668,7 @@ export default function HomePage() {
     const nextCycleNo = state.currentCycleNo + 1;
     const nextCycle: ReadingCycle = {
       id: `local-cycle-${nextCycleNo}`,
-      classic_id: "liaofan",
+      classic_id: state.currentClassicId,
       cycle_no: nextCycleNo,
       started_at: now,
       completed_at: null,
@@ -627,7 +682,7 @@ export default function HomePage() {
       ...current,
       currentCycleNo: nextCycleNo,
       currentCycleFullReadEligible: true,
-      currentSentenceId: firstSentenceId,
+      currentSentenceId: currentDataset.sentences[0]?.id ?? firstSentenceId,
       currentTokenIndex: 0,
       fullReadCount: current.fullReadCount + (current.currentCycleFullReadEligible ? 1 : 0),
       cycles: [...current.cycles.filter((cycle) => cycle.cycle_no !== completedCycle.cycle_no), completedCycle, nextCycle],
@@ -668,7 +723,7 @@ export default function HomePage() {
   function openLatestFocusPassage() {
     const latest = state.focusPassages[0];
     if (!latest) return;
-    const startSentence = liaofanSentences.find((sentence) => sentence.id === latest.start_sentence_id);
+    const startSentence = currentDataset.sentences.find((sentence) => sentence.id === latest.start_sentence_id);
     setSelectedFocusSectionId(startSentence?.section_id ?? selectedFocusSectionId);
     setScreen("focus");
   }
@@ -685,6 +740,8 @@ export default function HomePage() {
           <ContinuousReader
             activeSentenceId={activeSentenceId}
             addActiveSecond={addActiveSecond}
+            chapters={currentDataset.chapters}
+            classic={currentDataset.classic}
             currentCycleNo={state.currentCycleNo}
             currentPageIndex={currentPageIndex}
             onBack={() => setScreen("main")}
@@ -701,12 +758,14 @@ export default function HomePage() {
           />
         ) : screen === "cycle-complete" && cycleJustCompleted ? (
           <CycleCompleteScreen
+            classic={currentDataset.classic}
             cycle={cycleJustCompleted}
             onContinue={() => setScreen("reader")}
             onExit={() => setScreen("main")}
           />
         ) : screen === "focus" ? (
           <FocusReadingView
+            classicId={state.currentClassicId}
             onBack={() => setScreen("reader")}
             onRepeat={() => repeatFocusSection(selectedFocusSectionId)}
             progress={state.focusProgressBySection[selectedFocusSectionId] ?? defaultSectionProgress}
@@ -723,6 +782,7 @@ export default function HomePage() {
 
             {activeTab === "today" && (
               <TodayView
+                classic={currentDataset.classic}
                 currentChapter={currentChapter}
                 currentCycleNo={state.currentCycleNo}
                 currentSentenceText={currentPage.sentences[0]?.text ?? ""}
@@ -737,11 +797,15 @@ export default function HomePage() {
             )}
             {activeTab === "classic" && (
               <ClassicView
-                chapterProgress={getChapterProgress(pages, currentPageIndex)}
+                activeClassics={activeClassics}
+                chapterProgress={getChapterProgress(currentDataset.chapters, pages, currentPageIndex)}
+                chapters={currentDataset.chapters}
+                classic={currentDataset.classic}
                 currentChapter={currentChapter}
                 currentChapterId={currentChapter.id}
                 currentCycleNo={state.currentCycleNo}
                 fullReadCount={state.fullReadCount}
+                onSwitchClassic={switchClassic}
                 onJumpChapter={(chapterId) => {
                   const targetPageIndex = pages.findIndex((page) => page.chapterId === chapterId);
                   jumpToPage(Math.max(0, targetPageIndex));
@@ -753,7 +817,8 @@ export default function HomePage() {
             )}
             {activeTab === "journey" && (
               <JourneyView
-                chapterProgress={getChapterProgress(pages, currentPageIndex)}
+                chapterProgress={getChapterProgress(currentDataset.chapters, pages, currentPageIndex)}
+                chapters={currentDataset.chapters}
                 cycles={state.cycles}
                 currentCycleNo={state.currentCycleNo}
                 dailyActiveSeconds={state.dailyActiveSeconds}
@@ -767,6 +832,7 @@ export default function HomePage() {
             )}
             {activeTab === "mine" && (
               <MineView
+                classic={currentDataset.classic}
                 focusCount={state.focusPassages.length}
                 displayName={state.displayName}
                 onClearHistory={clearReadingHistory}
@@ -788,6 +854,7 @@ export default function HomePage() {
 }
 
 function TodayView({
+  classic,
   currentChapter,
   currentCycleNo,
   currentSentenceText,
@@ -799,6 +866,7 @@ function TodayView({
   todayActiveSeconds,
   updatePreferences
 }: {
+  classic: Classic;
   currentChapter: { subtitle: string; title: string };
   currentCycleNo: number;
   currentSentenceText: string;
@@ -839,7 +907,7 @@ function TodayView({
     <section className="flex min-h-0 flex-1 flex-col gap-2">
       <div className="shrink-0 rounded-lg border border-line bg-card p-5 shadow-calm">
         <p className="text-sm text-muted">今日诵读</p>
-        <h2 className="mt-2 text-2xl font-semibold">{liaofanClassic.title}</h2>
+        <h2 className="mt-2 text-2xl font-semibold">{classic.title}</h2>
         <p className="mt-2 text-muted">
           当前：{currentChapter.title} · {currentChapter.subtitle}
         </p>
@@ -912,6 +980,8 @@ function TodayView({
 function ContinuousReader({
   activeSentenceId,
   addActiveSecond,
+  chapters,
+  classic,
   currentCycleNo,
   currentPageIndex,
   onBack,
@@ -928,6 +998,8 @@ function ContinuousReader({
 }: {
   activeSentenceId: string | null;
   addActiveSecond: () => void;
+  chapters: Chapter[];
+  classic: Classic;
   currentCycleNo: number;
   currentPageIndex: number;
   onBack: () => void;
@@ -976,11 +1048,11 @@ function ContinuousReader({
   const followFeedbackTimerRef = useRef<number | null>(null);
   const speechRunIdRef = useRef(0);
   const currentPage = pages[currentPageIndex] ?? pages[0]!;
-  const chapter = liaofanChapters.find((item) => item.id === currentPage.chapterId) ?? liaofanChapters[0]!;
+  const chapter = chapters.find((item) => item.id === currentPage.chapterId) ?? chapters[0]!;
   const activeSentenceIndex = activeSentenceId
     ? currentPage.sentences.findIndex((sentence) => sentence.id === activeSentenceId)
     : -1;
-  const chapterProgress = getChapterProgress(pages, currentPageIndex);
+  const chapterProgress = getChapterProgress(chapters, pages, currentPageIndex);
   const displayMode = getDisplayMode(preferences);
   const goalSeconds = preferences.daily_goal_minutes === "free" ? null : preferences.daily_goal_minutes * 60;
 
@@ -1546,7 +1618,7 @@ function ContinuousReader({
           退出
         </button>
         <div className="min-w-0 text-center">
-          <p className="truncate text-base font-medium text-ink">{liaofanClassic.title} · {chapter.subtitle}</p>
+          <p className="truncate text-base font-medium text-ink">{classic.title} · {chapter.subtitle}</p>
           <p className="mt-1 text-xs">第 {currentCycleNo} 遍 · {progressPercent}%</p>
         </div>
         <div className="flex justify-end gap-1">
@@ -1617,7 +1689,7 @@ function ContinuousReader({
               </div>
             ) : (
               <div className="space-y-2">
-                {liaofanChapters.map((item, index) => {
+                {chapters.map((item, index) => {
                   const targetPageIndex = pages.findIndex((page) => page.chapterId === item.id);
                   const isCurrent = item.id === chapter.id;
                   return (
@@ -1890,11 +1962,21 @@ function formatClock(seconds: number) {
   return `${minutes}:${rest}`;
 }
 
-function CycleCompleteScreen({ cycle, onContinue, onExit }: { cycle: ReadingCycle; onContinue: () => void; onExit: () => void }) {
+function CycleCompleteScreen({
+  classic,
+  cycle,
+  onContinue,
+  onExit
+}: {
+  classic: Classic;
+  cycle: ReadingCycle;
+  onContinue: () => void;
+  onExit: () => void;
+}) {
   return (
     <section className="flex min-h-screen flex-col justify-center">
       <div className="rounded-lg border border-line bg-card p-6 text-center shadow-calm">
-        <p className="text-sm text-muted">{liaofanClassic.title}</p>
+        <p className="text-sm text-muted">{classic.title}</p>
         <h2 className="mt-3 text-2xl font-semibold">这一轮 · 读到末尾</h2>
         <p className="mt-5 font-classic text-xl leading-9">读完不是结束，只是再次相遇的开始。</p>
         <div className="mt-6 grid grid-cols-2 gap-3">
@@ -1911,30 +1993,61 @@ function CycleCompleteScreen({ cycle, onContinue, onExit }: { cycle: ReadingCycl
 }
 
 function ClassicView({
+  activeClassics,
   chapterProgress,
+  chapters,
+  classic,
   currentChapter,
   currentChapterId,
   currentCycleNo,
   fullReadCount,
   onJumpChapter,
   onStart,
+  onSwitchClassic,
   progressPercent
 }: {
+  activeClassics: Classic[];
   chapterProgress: number[];
-  currentChapter: { subtitle: string; title: string };
+  chapters: Chapter[];
+  classic: Classic;
+  currentChapter: Chapter;
   currentChapterId: string;
   currentCycleNo: number;
   fullReadCount: number;
   onJumpChapter: (chapterId: string) => void;
   onStart: () => void;
+  onSwitchClassic: (classicId: string) => void;
   progressPercent: number;
 }) {
   return (
     <section className="space-y-4">
       <div className="rounded-lg border border-line bg-card p-5">
+        <p className="mb-3 text-sm text-muted">选择经典</p>
+        <div className="grid grid-cols-2 gap-3">
+          {activeClassics.map((item) => {
+            const isCurrent = item.id === classic.id;
+            return (
+              <button
+                className={clsx(
+                  "min-h-16 rounded-lg border px-4 py-3 text-left transition",
+                  isCurrent ? "border-moss bg-[#eef1ea] text-moss" : "border-line bg-[#fffdf8] text-ink"
+                )}
+                key={item.id}
+                onClick={() => onSwitchClassic(item.id)}
+                type="button"
+              >
+                <span className="block font-medium">{item.title}</span>
+                <span className="mt-1 block text-xs text-muted">{isCurrent ? "当前诵读" : `${item.dynasty} · ${item.author}`}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="rounded-lg border border-line bg-card p-5">
         <p className="text-sm text-muted">正在诵读</p>
-        <h2 className="mt-2 text-2xl font-semibold">{liaofanClassic.title}</h2>
-        <p className="mt-2 leading-7 text-muted">《了凡四训》共四训。从上次停下的地方继续，读完一遍，再从头相遇。</p>
+        <h2 className="mt-2 text-2xl font-semibold">{classic.title}</h2>
+        <p className="mt-2 leading-7 text-muted">{classic.description}</p>
         <div className="mt-5 grid grid-cols-2 gap-3 border-t border-line pt-5">
           <Metric label="当前" value={currentChapter.subtitle} />
           <Metric label={`第 ${currentCycleNo} 遍`} value={`${progressPercent}%`} />
@@ -1946,9 +2059,9 @@ function ClassicView({
       </div>
 
       <div className="rounded-lg border border-line bg-card p-5">
-        <p className="mb-3 text-sm text-muted">四训目录</p>
+        <p className="mb-3 text-sm text-muted">章节目录</p>
         <div className="space-y-2">
-          {liaofanChapters.map((chapter, index) => (
+          {chapters.map((chapter, index) => (
             <button
               className="flex h-12 w-full items-center justify-between rounded-lg border border-line px-4 text-left"
               key={chapter.id}
@@ -1984,6 +2097,7 @@ function ClassicView({
 
 function JourneyView({
   chapterProgress,
+  chapters,
   cycles,
   currentCycleNo,
   dailyActiveSeconds,
@@ -1995,6 +2109,7 @@ function JourneyView({
   totalActiveSeconds
 }: {
   chapterProgress: number[];
+  chapters: Chapter[];
   cycles: ReadingCycle[];
   currentCycleNo: number;
   dailyActiveSeconds: Record<string, number>;
@@ -2088,9 +2203,9 @@ function JourneyView({
       </div>
 
       <div className="rounded-lg border border-line bg-card p-5">
-        <h2 className="font-medium">四章进度</h2>
+        <h2 className="font-medium">章节进度</h2>
         <div className="mt-4 space-y-4">
-          {liaofanChapters.map((chapter, index) => (
+          {chapters.map((chapter, index) => (
             <div key={chapter.id}>
               <div className="mb-2 flex items-center justify-between text-sm">
                 <span>{chapter.subtitle}</span>
@@ -2125,17 +2240,19 @@ function JourneyView({
 }
 
 function FocusReadingView({
+  classicId,
   onBack,
   onRepeat,
   progress,
   sectionId
 }: {
+  classicId: string;
   onBack: () => void;
   onRepeat: () => void;
   progress: SectionProgress;
   sectionId: string;
 }) {
-  const bundle = getSectionBundle(sectionId);
+  const bundle = getSectionBundle(sectionId, classicId);
   return (
     <section className="min-h-screen pb-6">
       <button className="mb-4 flex h-11 items-center gap-1 text-muted" onClick={onBack}>
@@ -2160,6 +2277,7 @@ function FocusReadingView({
 }
 
 function MineView({
+  classic,
   displayName,
   focusCount,
   onClearHistory,
@@ -2170,6 +2288,7 @@ function MineView({
   totalActiveSeconds,
   updatePreferences
 }: {
+  classic: Classic;
   displayName: string;
   focusCount: number;
   onClearHistory: () => void;
@@ -2251,7 +2370,7 @@ function MineView({
       <div className="rounded-lg border border-line bg-card p-5">
         <h2 className="font-medium">我的诵读</h2>
         <div className="mt-4 grid grid-cols-2 gap-3">
-          <Metric label="当前经典" value="了凡四训" />
+          <Metric label="当前经典" value={classic.title} />
           <button
             className="rounded-lg border border-line bg-card p-4 text-left disabled:opacity-60"
             disabled={focusCount === 0}

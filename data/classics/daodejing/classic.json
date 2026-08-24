@@ -1,0 +1,12 @@
+{
+  "id": "daodejing",
+  "title": "道德经",
+  "author": "老子",
+  "dynasty": "先秦",
+  "description": "王弼本《道德经》正文，按八十一章诵读。",
+  "cover_url": null,
+  "total_chapters": 81,
+  "reading_type": "CONTINUOUS",
+  "status": "active",
+  "sort_order": 3
+}

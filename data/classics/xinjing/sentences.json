@@ -1,0 +1,1720 @@
+[
+  {
+    "id": "xinjing-sentence-1-1",
+    "section_id": "xinjing-section-1",
+    "sentence_no": 1,
+    "text": "观自在菩萨行深般若波罗蜜多时，照见五蕴皆空，度一切苦厄。",
+    "pinyin": "guān zì zài pú sà xíng shēn bō rě bō luó mì duō shí， zhào jiàn wǔ yùn jiē kōng， dù yí qiè kǔ è。",
+    "tokens": [
+      {
+        "id": "xinjing-sentence-1-1-t-1",
+        "hanzi": "观",
+        "pinyin": "guān"
+      },
+      {
+        "id": "xinjing-sentence-1-1-t-2",
+        "hanzi": "自",
+        "pinyin": "zì"
+      },
+      {
+        "id": "xinjing-sentence-1-1-t-3",
+        "hanzi": "在",
+        "pinyin": "zài"
+      },
+      {
+        "id": "xinjing-sentence-1-1-t-4",
+        "hanzi": "菩",
+        "pinyin": "pú",
+        "pronunciationNote": {
+          "title": "菩萨",
+          "pinyin": "pú sà",
+          "note": "佛教常用读音。"
+        }
+      },
+      {
+        "id": "xinjing-sentence-1-1-t-5",
+        "hanzi": "萨",
+        "pinyin": "sà"
+      },
+      {
+        "id": "xinjing-sentence-1-1-t-6",
+        "hanzi": "行",
+        "pinyin": "xíng"
+      },
+      {
+        "id": "xinjing-sentence-1-1-t-7",
+        "hanzi": "深",
+        "pinyin": "shēn"
+      },
+      {
+        "id": "xinjing-sentence-1-1-t-8",
+        "hanzi": "般",
+        "pinyin": "bō",
+        "pronunciationNote": {
+          "title": "般若",
+          "pinyin": "bō rě",
+          "note": "佛教音译，诵读时读 bō rě。"
+        }
+      },
+      {
+        "id": "xinjing-sentence-1-1-t-9",
+        "hanzi": "若",
+        "pinyin": "rě"
+      },
+      {
+        "id": "xinjing-sentence-1-1-t-10",
+        "hanzi": "波",
+        "pinyin": "bō",
+        "pronunciationNote": {
+          "title": "波罗蜜多",
+          "pinyin": "bō luó mì duō",
+          "note": "佛教音译。"
+        }
+      },
+      {
+        "id": "xinjing-sentence-1-1-t-11",
+        "hanzi": "罗",
+        "pinyin": "luó"
+      },
+      {
+        "id": "xinjing-sentence-1-1-t-12",
+        "hanzi": "蜜",
+        "pinyin": "mì"
+      },
+      {
+        "id": "xinjing-sentence-1-1-t-13",
+        "hanzi": "多",
+        "pinyin": "duō"
+      },
+      {
+        "id": "xinjing-sentence-1-1-t-14",
+        "hanzi": "时",
+        "pinyin": "shí",
+        "punctuation": "，"
+      },
+      {
+        "id": "xinjing-sentence-1-1-t-15",
+        "hanzi": "照",
+        "pinyin": "zhào"
+      },
+      {
+        "id": "xinjing-sentence-1-1-t-16",
+        "hanzi": "见",
+        "pinyin": "jiàn"
+      },
+      {
+        "id": "xinjing-sentence-1-1-t-17",
+        "hanzi": "五",
+        "pinyin": "wǔ"
+      },
+      {
+        "id": "xinjing-sentence-1-1-t-18",
+        "hanzi": "蕴",
+        "pinyin": "yùn"
+      },
+      {
+        "id": "xinjing-sentence-1-1-t-19",
+        "hanzi": "皆",
+        "pinyin": "jiē"
+      },
+      {
+        "id": "xinjing-sentence-1-1-t-20",
+        "hanzi": "空",
+        "pinyin": "kōng",
+        "punctuation": "，"
+      },
+      {
+        "id": "xinjing-sentence-1-1-t-21",
+        "hanzi": "度",
+        "pinyin": "dù"
+      },
+      {
+        "id": "xinjing-sentence-1-1-t-22",
+        "hanzi": "一",
+        "pinyin": "yí"
+      },
+      {
+        "id": "xinjing-sentence-1-1-t-23",
+        "hanzi": "切",
+        "pinyin": "qiè"
+      },
+      {
+        "id": "xinjing-sentence-1-1-t-24",
+        "hanzi": "苦",
+        "pinyin": "kǔ"
+      },
+      {
+        "id": "xinjing-sentence-1-1-t-25",
+        "hanzi": "厄",
+        "pinyin": "è",
+        "punctuation": "。"
+      }
+    ],
+    "pinyin_verified": false,
+    "pronunciation_note": "自动生成拼音初稿，正式发布前需人工校订。",
+    "pronunciation_notes": [],
+    "audio_url": "/audio/generated/xinjing/xinjing-sentence-1-1.m4a",
+    "audio_slow_url": null,
+    "duration_ms": 18000
+  },
+  {
+    "id": "xinjing-sentence-1-2",
+    "section_id": "xinjing-section-1",
+    "sentence_no": 2,
+    "text": "舍利子！",
+    "pinyin": "shè lì zǐ！",
+    "tokens": [
+      {
+        "id": "xinjing-sentence-1-2-t-1",
+        "hanzi": "舍",
+        "pinyin": "shè",
+        "pronunciationNote": {
+          "title": "舍利子",
+          "pinyin": "shè lì zǐ",
+          "note": "佛弟子名。"
+        }
+      },
+      {
+        "id": "xinjing-sentence-1-2-t-2",
+        "hanzi": "利",
+        "pinyin": "lì"
+      },
+      {
+        "id": "xinjing-sentence-1-2-t-3",
+        "hanzi": "子",
+        "pinyin": "zǐ",
+        "punctuation": "！"
+      }
+    ],
+    "pinyin_verified": false,
+    "pronunciation_note": "自动生成拼音初稿，正式发布前需人工校订。",
+    "pronunciation_notes": [],
+    "audio_url": "/audio/generated/xinjing/xinjing-sentence-1-2.m4a",
+    "audio_slow_url": null,
+    "duration_ms": 2500
+  },
+  {
+    "id": "xinjing-sentence-1-3",
+    "section_id": "xinjing-section-1",
+    "sentence_no": 3,
+    "text": "色不异空，空不异色，色即是空，空即是色；",
+    "pinyin": "sè bú yì kōng， kōng bú yì sè， sè jí shì kōng， kōng jí shì sè；",
+    "tokens": [
+      {
+        "id": "xinjing-sentence-1-3-t-1",
+        "hanzi": "色",
+        "pinyin": "sè"
+      },
+      {
+        "id": "xinjing-sentence-1-3-t-2",
+        "hanzi": "不",
+        "pinyin": "bú"
+      },
+      {
+        "id": "xinjing-sentence-1-3-t-3",
+        "hanzi": "异",
+        "pinyin": "yì"
+      },
+      {
+        "id": "xinjing-sentence-1-3-t-4",
+        "hanzi": "空",
+        "pinyin": "kōng",
+        "punctuation": "，"
+      },
+      {
+        "id": "xinjing-sentence-1-3-t-5",
+        "hanzi": "空",
+        "pinyin": "kōng"
+      },
+      {
+        "id": "xinjing-sentence-1-3-t-6",
+        "hanzi": "不",
+        "pinyin": "bú"
+      },
+      {
+        "id": "xinjing-sentence-1-3-t-7",
+        "hanzi": "异",
+        "pinyin": "yì"
+      },
+      {
+        "id": "xinjing-sentence-1-3-t-8",
+        "hanzi": "色",
+        "pinyin": "sè",
+        "punctuation": "，"
+      },
+      {
+        "id": "xinjing-sentence-1-3-t-9",
+        "hanzi": "色",
+        "pinyin": "sè"
+      },
+      {
+        "id": "xinjing-sentence-1-3-t-10",
+        "hanzi": "即",
+        "pinyin": "jí"
+      },
+      {
+        "id": "xinjing-sentence-1-3-t-11",
+        "hanzi": "是",
+        "pinyin": "shì"
+      },
+      {
+        "id": "xinjing-sentence-1-3-t-12",
+        "hanzi": "空",
+        "pinyin": "kōng",
+        "punctuation": "，"
+      },
+      {
+        "id": "xinjing-sentence-1-3-t-13",
+        "hanzi": "空",
+        "pinyin": "kōng"
+      },
+      {
+        "id": "xinjing-sentence-1-3-t-14",
+        "hanzi": "即",
+        "pinyin": "jí"
+      },
+      {
+        "id": "xinjing-sentence-1-3-t-15",
+        "hanzi": "是",
+        "pinyin": "shì"
+      },
+      {
+        "id": "xinjing-sentence-1-3-t-16",
+        "hanzi": "色",
+        "pinyin": "sè",
+        "punctuation": "；"
+      }
+    ],
+    "pinyin_verified": false,
+    "pronunciation_note": "自动生成拼音初稿，正式发布前需人工校订。",
+    "pronunciation_notes": [],
+    "audio_url": "/audio/generated/xinjing/xinjing-sentence-1-3.m4a",
+    "audio_slow_url": null,
+    "duration_ms": 11520
+  },
+  {
+    "id": "xinjing-sentence-1-4",
+    "section_id": "xinjing-section-1",
+    "sentence_no": 4,
+    "text": "受、想、行、识，亦复如是。",
+    "pinyin": "shòu、 xiǎng、 xíng、 shí， yì fù rú shì。",
+    "tokens": [
+      {
+        "id": "xinjing-sentence-1-4-t-1",
+        "hanzi": "受",
+        "pinyin": "shòu",
+        "punctuation": "、"
+      },
+      {
+        "id": "xinjing-sentence-1-4-t-2",
+        "hanzi": "想",
+        "pinyin": "xiǎng",
+        "punctuation": "、"
+      },
+      {
+        "id": "xinjing-sentence-1-4-t-3",
+        "hanzi": "行",
+        "pinyin": "xíng",
+        "punctuation": "、"
+      },
+      {
+        "id": "xinjing-sentence-1-4-t-4",
+        "hanzi": "识",
+        "pinyin": "shí",
+        "punctuation": "，"
+      },
+      {
+        "id": "xinjing-sentence-1-4-t-5",
+        "hanzi": "亦",
+        "pinyin": "yì"
+      },
+      {
+        "id": "xinjing-sentence-1-4-t-6",
+        "hanzi": "复",
+        "pinyin": "fù"
+      },
+      {
+        "id": "xinjing-sentence-1-4-t-7",
+        "hanzi": "如",
+        "pinyin": "rú"
+      },
+      {
+        "id": "xinjing-sentence-1-4-t-8",
+        "hanzi": "是",
+        "pinyin": "shì",
+        "punctuation": "。"
+      }
+    ],
+    "pinyin_verified": false,
+    "pronunciation_note": "自动生成拼音初稿，正式发布前需人工校订。",
+    "pronunciation_notes": [],
+    "audio_url": "/audio/generated/xinjing/xinjing-sentence-1-4.m4a",
+    "audio_slow_url": null,
+    "duration_ms": 5760
+  },
+  {
+    "id": "xinjing-sentence-1-5",
+    "section_id": "xinjing-section-1",
+    "sentence_no": 5,
+    "text": "舍利子！",
+    "pinyin": "shè lì zǐ！",
+    "tokens": [
+      {
+        "id": "xinjing-sentence-1-5-t-1",
+        "hanzi": "舍",
+        "pinyin": "shè",
+        "pronunciationNote": {
+          "title": "舍利子",
+          "pinyin": "shè lì zǐ",
+          "note": "佛弟子名。"
+        }
+      },
+      {
+        "id": "xinjing-sentence-1-5-t-2",
+        "hanzi": "利",
+        "pinyin": "lì"
+      },
+      {
+        "id": "xinjing-sentence-1-5-t-3",
+        "hanzi": "子",
+        "pinyin": "zǐ",
+        "punctuation": "！"
+      }
+    ],
+    "pinyin_verified": false,
+    "pronunciation_note": "自动生成拼音初稿，正式发布前需人工校订。",
+    "pronunciation_notes": [],
+    "audio_url": "/audio/generated/xinjing/xinjing-sentence-1-5.m4a",
+    "audio_slow_url": null,
+    "duration_ms": 2500
+  },
+  {
+    "id": "xinjing-sentence-1-6",
+    "section_id": "xinjing-section-1",
+    "sentence_no": 6,
+    "text": "是诸法空相，不生不灭，不垢不净，不增不减。",
+    "pinyin": "shì zhū fǎ kōng xiāng， bù shēng bú miè， bú gòu bú jìng， bù zēng bù jiǎn。",
+    "tokens": [
+      {
+        "id": "xinjing-sentence-1-6-t-1",
+        "hanzi": "是",
+        "pinyin": "shì"
+      },
+      {
+        "id": "xinjing-sentence-1-6-t-2",
+        "hanzi": "诸",
+        "pinyin": "zhū"
+      },
+      {
+        "id": "xinjing-sentence-1-6-t-3",
+        "hanzi": "法",
+        "pinyin": "fǎ"
+      },
+      {
+        "id": "xinjing-sentence-1-6-t-4",
+        "hanzi": "空",
+        "pinyin": "kōng"
+      },
+      {
+        "id": "xinjing-sentence-1-6-t-5",
+        "hanzi": "相",
+        "pinyin": "xiāng",
+        "punctuation": "，"
+      },
+      {
+        "id": "xinjing-sentence-1-6-t-6",
+        "hanzi": "不",
+        "pinyin": "bù"
+      },
+      {
+        "id": "xinjing-sentence-1-6-t-7",
+        "hanzi": "生",
+        "pinyin": "shēng"
+      },
+      {
+        "id": "xinjing-sentence-1-6-t-8",
+        "hanzi": "不",
+        "pinyin": "bú"
+      },
+      {
+        "id": "xinjing-sentence-1-6-t-9",
+        "hanzi": "灭",
+        "pinyin": "miè",
+        "punctuation": "，"
+      },
+      {
+        "id": "xinjing-sentence-1-6-t-10",
+        "hanzi": "不",
+        "pinyin": "bú"
+      },
+      {
+        "id": "xinjing-sentence-1-6-t-11",
+        "hanzi": "垢",
+        "pinyin": "gòu"
+      },
+      {
+        "id": "xinjing-sentence-1-6-t-12",
+        "hanzi": "不",
+        "pinyin": "bú"
+      },
+      {
+        "id": "xinjing-sentence-1-6-t-13",
+        "hanzi": "净",
+        "pinyin": "jìng",
+        "punctuation": "，"
+      },
+      {
+        "id": "xinjing-sentence-1-6-t-14",
+        "hanzi": "不",
+        "pinyin": "bù"
+      },
+      {
+        "id": "xinjing-sentence-1-6-t-15",
+        "hanzi": "增",
+        "pinyin": "zēng"
+      },
+      {
+        "id": "xinjing-sentence-1-6-t-16",
+        "hanzi": "不",
+        "pinyin": "bù"
+      },
+      {
+        "id": "xinjing-sentence-1-6-t-17",
+        "hanzi": "减",
+        "pinyin": "jiǎn",
+        "punctuation": "。"
+      }
+    ],
+    "pinyin_verified": false,
+    "pronunciation_note": "自动生成拼音初稿，正式发布前需人工校订。",
+    "pronunciation_notes": [],
+    "audio_url": "/audio/generated/xinjing/xinjing-sentence-1-6.m4a",
+    "audio_slow_url": null,
+    "duration_ms": 12240
+  },
+  {
+    "id": "xinjing-sentence-1-7",
+    "section_id": "xinjing-section-1",
+    "sentence_no": 7,
+    "text": "是故，空中无色，无受、想、行、识；",
+    "pinyin": "shì gù， kōng zhōng wú sè， wú shòu、 xiǎng、 xíng、 shí；",
+    "tokens": [
+      {
+        "id": "xinjing-sentence-1-7-t-1",
+        "hanzi": "是",
+        "pinyin": "shì"
+      },
+      {
+        "id": "xinjing-sentence-1-7-t-2",
+        "hanzi": "故",
+        "pinyin": "gù",
+        "punctuation": "，"
+      },
+      {
+        "id": "xinjing-sentence-1-7-t-3",
+        "hanzi": "空",
+        "pinyin": "kōng"
+      },
+      {
+        "id": "xinjing-sentence-1-7-t-4",
+        "hanzi": "中",
+        "pinyin": "zhōng"
+      },
+      {
+        "id": "xinjing-sentence-1-7-t-5",
+        "hanzi": "无",
+        "pinyin": "wú"
+      },
+      {
+        "id": "xinjing-sentence-1-7-t-6",
+        "hanzi": "色",
+        "pinyin": "sè",
+        "punctuation": "，"
+      },
+      {
+        "id": "xinjing-sentence-1-7-t-7",
+        "hanzi": "无",
+        "pinyin": "wú"
+      },
+      {
+        "id": "xinjing-sentence-1-7-t-8",
+        "hanzi": "受",
+        "pinyin": "shòu",
+        "punctuation": "、"
+      },
+      {
+        "id": "xinjing-sentence-1-7-t-9",
+        "hanzi": "想",
+        "pinyin": "xiǎng",
+        "punctuation": "、"
+      },
+      {
+        "id": "xinjing-sentence-1-7-t-10",
+        "hanzi": "行",
+        "pinyin": "xíng",
+        "punctuation": "、"
+      },
+      {
+        "id": "xinjing-sentence-1-7-t-11",
+        "hanzi": "识",
+        "pinyin": "shí",
+        "punctuation": "；"
+      }
+    ],
+    "pinyin_verified": false,
+    "pronunciation_note": "自动生成拼音初稿，正式发布前需人工校订。",
+    "pronunciation_notes": [],
+    "audio_url": "/audio/generated/xinjing/xinjing-sentence-1-7.m4a",
+    "audio_slow_url": null,
+    "duration_ms": 7920
+  },
+  {
+    "id": "xinjing-sentence-1-8",
+    "section_id": "xinjing-section-1",
+    "sentence_no": 8,
+    "text": "无眼、耳、鼻、舌、身、意；",
+    "pinyin": "wú yǎn、 ěr、 bí、 shé、 shēn、 yì；",
+    "tokens": [
+      {
+        "id": "xinjing-sentence-1-8-t-1",
+        "hanzi": "无",
+        "pinyin": "wú"
+      },
+      {
+        "id": "xinjing-sentence-1-8-t-2",
+        "hanzi": "眼",
+        "pinyin": "yǎn",
+        "punctuation": "、"
+      },
+      {
+        "id": "xinjing-sentence-1-8-t-3",
+        "hanzi": "耳",
+        "pinyin": "ěr",
+        "punctuation": "、"
+      },
+      {
+        "id": "xinjing-sentence-1-8-t-4",
+        "hanzi": "鼻",
+        "pinyin": "bí",
+        "punctuation": "、"
+      },
+      {
+        "id": "xinjing-sentence-1-8-t-5",
+        "hanzi": "舌",
+        "pinyin": "shé",
+        "punctuation": "、"
+      },
+      {
+        "id": "xinjing-sentence-1-8-t-6",
+        "hanzi": "身",
+        "pinyin": "shēn",
+        "punctuation": "、"
+      },
+      {
+        "id": "xinjing-sentence-1-8-t-7",
+        "hanzi": "意",
+        "pinyin": "yì",
+        "punctuation": "；"
+      }
+    ],
+    "pinyin_verified": false,
+    "pronunciation_note": "自动生成拼音初稿，正式发布前需人工校订。",
+    "pronunciation_notes": [],
+    "audio_url": "/audio/generated/xinjing/xinjing-sentence-1-8.m4a",
+    "audio_slow_url": null,
+    "duration_ms": 5040
+  },
+  {
+    "id": "xinjing-sentence-1-9",
+    "section_id": "xinjing-section-1",
+    "sentence_no": 9,
+    "text": "无色、声、香、味、触、法；",
+    "pinyin": "wú sè、 shēng、 xiāng、 wèi、 chù、 fǎ；",
+    "tokens": [
+      {
+        "id": "xinjing-sentence-1-9-t-1",
+        "hanzi": "无",
+        "pinyin": "wú"
+      },
+      {
+        "id": "xinjing-sentence-1-9-t-2",
+        "hanzi": "色",
+        "pinyin": "sè",
+        "punctuation": "、"
+      },
+      {
+        "id": "xinjing-sentence-1-9-t-3",
+        "hanzi": "声",
+        "pinyin": "shēng",
+        "punctuation": "、"
+      },
+      {
+        "id": "xinjing-sentence-1-9-t-4",
+        "hanzi": "香",
+        "pinyin": "xiāng",
+        "punctuation": "、"
+      },
+      {
+        "id": "xinjing-sentence-1-9-t-5",
+        "hanzi": "味",
+        "pinyin": "wèi",
+        "punctuation": "、"
+      },
+      {
+        "id": "xinjing-sentence-1-9-t-6",
+        "hanzi": "触",
+        "pinyin": "chù",
+        "punctuation": "、"
+      },
+      {
+        "id": "xinjing-sentence-1-9-t-7",
+        "hanzi": "法",
+        "pinyin": "fǎ",
+        "punctuation": "；"
+      }
+    ],
+    "pinyin_verified": false,
+    "pronunciation_note": "自动生成拼音初稿，正式发布前需人工校订。",
+    "pronunciation_notes": [],
+    "audio_url": "/audio/generated/xinjing/xinjing-sentence-1-9.m4a",
+    "audio_slow_url": null,
+    "duration_ms": 5040
+  },
+  {
+    "id": "xinjing-sentence-1-10",
+    "section_id": "xinjing-section-1",
+    "sentence_no": 10,
+    "text": "无眼界，乃至无意识界；",
+    "pinyin": "wú yǎn jiè， nǎi zhì wú yì shí jiè；",
+    "tokens": [
+      {
+        "id": "xinjing-sentence-1-10-t-1",
+        "hanzi": "无",
+        "pinyin": "wú"
+      },
+      {
+        "id": "xinjing-sentence-1-10-t-2",
+        "hanzi": "眼",
+        "pinyin": "yǎn"
+      },
+      {
+        "id": "xinjing-sentence-1-10-t-3",
+        "hanzi": "界",
+        "pinyin": "jiè",
+        "punctuation": "，"
+      },
+      {
+        "id": "xinjing-sentence-1-10-t-4",
+        "hanzi": "乃",
+        "pinyin": "nǎi"
+      },
+      {
+        "id": "xinjing-sentence-1-10-t-5",
+        "hanzi": "至",
+        "pinyin": "zhì"
+      },
+      {
+        "id": "xinjing-sentence-1-10-t-6",
+        "hanzi": "无",
+        "pinyin": "wú"
+      },
+      {
+        "id": "xinjing-sentence-1-10-t-7",
+        "hanzi": "意",
+        "pinyin": "yì"
+      },
+      {
+        "id": "xinjing-sentence-1-10-t-8",
+        "hanzi": "识",
+        "pinyin": "shí"
+      },
+      {
+        "id": "xinjing-sentence-1-10-t-9",
+        "hanzi": "界",
+        "pinyin": "jiè",
+        "punctuation": "；"
+      }
+    ],
+    "pinyin_verified": false,
+    "pronunciation_note": "自动生成拼音初稿，正式发布前需人工校订。",
+    "pronunciation_notes": [],
+    "audio_url": "/audio/generated/xinjing/xinjing-sentence-1-10.m4a",
+    "audio_slow_url": null,
+    "duration_ms": 6480
+  },
+  {
+    "id": "xinjing-sentence-1-11",
+    "section_id": "xinjing-section-1",
+    "sentence_no": 11,
+    "text": "无无明亦无无明尽，乃至无老死亦无老死尽；",
+    "pinyin": "wú wú míng yì wú wú míng jìn， nǎi zhì wú lǎo sǐ yì wú lǎo sǐ jìn；",
+    "tokens": [
+      {
+        "id": "xinjing-sentence-1-11-t-1",
+        "hanzi": "无",
+        "pinyin": "wú"
+      },
+      {
+        "id": "xinjing-sentence-1-11-t-2",
+        "hanzi": "无",
+        "pinyin": "wú"
+      },
+      {
+        "id": "xinjing-sentence-1-11-t-3",
+        "hanzi": "明",
+        "pinyin": "míng"
+      },
+      {
+        "id": "xinjing-sentence-1-11-t-4",
+        "hanzi": "亦",
+        "pinyin": "yì"
+      },
+      {
+        "id": "xinjing-sentence-1-11-t-5",
+        "hanzi": "无",
+        "pinyin": "wú"
+      },
+      {
+        "id": "xinjing-sentence-1-11-t-6",
+        "hanzi": "无",
+        "pinyin": "wú"
+      },
+      {
+        "id": "xinjing-sentence-1-11-t-7",
+        "hanzi": "明",
+        "pinyin": "míng"
+      },
+      {
+        "id": "xinjing-sentence-1-11-t-8",
+        "hanzi": "尽",
+        "pinyin": "jìn",
+        "punctuation": "，"
+      },
+      {
+        "id": "xinjing-sentence-1-11-t-9",
+        "hanzi": "乃",
+        "pinyin": "nǎi"
+      },
+      {
+        "id": "xinjing-sentence-1-11-t-10",
+        "hanzi": "至",
+        "pinyin": "zhì"
+      },
+      {
+        "id": "xinjing-sentence-1-11-t-11",
+        "hanzi": "无",
+        "pinyin": "wú"
+      },
+      {
+        "id": "xinjing-sentence-1-11-t-12",
+        "hanzi": "老",
+        "pinyin": "lǎo"
+      },
+      {
+        "id": "xinjing-sentence-1-11-t-13",
+        "hanzi": "死",
+        "pinyin": "sǐ"
+      },
+      {
+        "id": "xinjing-sentence-1-11-t-14",
+        "hanzi": "亦",
+        "pinyin": "yì"
+      },
+      {
+        "id": "xinjing-sentence-1-11-t-15",
+        "hanzi": "无",
+        "pinyin": "wú"
+      },
+      {
+        "id": "xinjing-sentence-1-11-t-16",
+        "hanzi": "老",
+        "pinyin": "lǎo"
+      },
+      {
+        "id": "xinjing-sentence-1-11-t-17",
+        "hanzi": "死",
+        "pinyin": "sǐ"
+      },
+      {
+        "id": "xinjing-sentence-1-11-t-18",
+        "hanzi": "尽",
+        "pinyin": "jìn",
+        "punctuation": "；"
+      }
+    ],
+    "pinyin_verified": false,
+    "pronunciation_note": "自动生成拼音初稿，正式发布前需人工校订。",
+    "pronunciation_notes": [],
+    "audio_url": "/audio/generated/xinjing/xinjing-sentence-1-11.m4a",
+    "audio_slow_url": null,
+    "duration_ms": 12960
+  },
+  {
+    "id": "xinjing-sentence-1-12",
+    "section_id": "xinjing-section-1",
+    "sentence_no": 12,
+    "text": "无苦、集、灭、道；",
+    "pinyin": "wú kǔ、 jí、 miè、 dào；",
+    "tokens": [
+      {
+        "id": "xinjing-sentence-1-12-t-1",
+        "hanzi": "无",
+        "pinyin": "wú"
+      },
+      {
+        "id": "xinjing-sentence-1-12-t-2",
+        "hanzi": "苦",
+        "pinyin": "kǔ",
+        "punctuation": "、"
+      },
+      {
+        "id": "xinjing-sentence-1-12-t-3",
+        "hanzi": "集",
+        "pinyin": "jí",
+        "punctuation": "、"
+      },
+      {
+        "id": "xinjing-sentence-1-12-t-4",
+        "hanzi": "灭",
+        "pinyin": "miè",
+        "punctuation": "、"
+      },
+      {
+        "id": "xinjing-sentence-1-12-t-5",
+        "hanzi": "道",
+        "pinyin": "dào",
+        "punctuation": "；"
+      }
+    ],
+    "pinyin_verified": false,
+    "pronunciation_note": "自动生成拼音初稿，正式发布前需人工校订。",
+    "pronunciation_notes": [],
+    "audio_url": "/audio/generated/xinjing/xinjing-sentence-1-12.m4a",
+    "audio_slow_url": null,
+    "duration_ms": 3600
+  },
+  {
+    "id": "xinjing-sentence-1-13",
+    "section_id": "xinjing-section-1",
+    "sentence_no": 13,
+    "text": "无智，亦无得。",
+    "pinyin": "wú zhì， yì wú dé。",
+    "tokens": [
+      {
+        "id": "xinjing-sentence-1-13-t-1",
+        "hanzi": "无",
+        "pinyin": "wú"
+      },
+      {
+        "id": "xinjing-sentence-1-13-t-2",
+        "hanzi": "智",
+        "pinyin": "zhì",
+        "punctuation": "，"
+      },
+      {
+        "id": "xinjing-sentence-1-13-t-3",
+        "hanzi": "亦",
+        "pinyin": "yì"
+      },
+      {
+        "id": "xinjing-sentence-1-13-t-4",
+        "hanzi": "无",
+        "pinyin": "wú"
+      },
+      {
+        "id": "xinjing-sentence-1-13-t-5",
+        "hanzi": "得",
+        "pinyin": "dé",
+        "punctuation": "。"
+      }
+    ],
+    "pinyin_verified": false,
+    "pronunciation_note": "自动生成拼音初稿，正式发布前需人工校订。",
+    "pronunciation_notes": [],
+    "audio_url": "/audio/generated/xinjing/xinjing-sentence-1-13.m4a",
+    "audio_slow_url": null,
+    "duration_ms": 3600
+  },
+  {
+    "id": "xinjing-sentence-1-14",
+    "section_id": "xinjing-section-1",
+    "sentence_no": 14,
+    "text": "以无所得故，菩提萨埵依般若波罗蜜多故，心无挂碍；",
+    "pinyin": "yǐ wú suǒ dé gù， pú tí sà duǒ yī bō rě bō luó mì duō gù， xīn wú guà ài；",
+    "tokens": [
+      {
+        "id": "xinjing-sentence-1-14-t-1",
+        "hanzi": "以",
+        "pinyin": "yǐ"
+      },
+      {
+        "id": "xinjing-sentence-1-14-t-2",
+        "hanzi": "无",
+        "pinyin": "wú"
+      },
+      {
+        "id": "xinjing-sentence-1-14-t-3",
+        "hanzi": "所",
+        "pinyin": "suǒ"
+      },
+      {
+        "id": "xinjing-sentence-1-14-t-4",
+        "hanzi": "得",
+        "pinyin": "dé"
+      },
+      {
+        "id": "xinjing-sentence-1-14-t-5",
+        "hanzi": "故",
+        "pinyin": "gù",
+        "punctuation": "，"
+      },
+      {
+        "id": "xinjing-sentence-1-14-t-6",
+        "hanzi": "菩",
+        "pinyin": "pú",
+        "pronunciationNote": {
+          "title": "菩提",
+          "pinyin": "pú tí",
+          "note": "佛教常用读音。"
+        }
+      },
+      {
+        "id": "xinjing-sentence-1-14-t-7",
+        "hanzi": "提",
+        "pinyin": "tí"
+      },
+      {
+        "id": "xinjing-sentence-1-14-t-8",
+        "hanzi": "萨",
+        "pinyin": "sà"
+      },
+      {
+        "id": "xinjing-sentence-1-14-t-9",
+        "hanzi": "埵",
+        "pinyin": "duǒ"
+      },
+      {
+        "id": "xinjing-sentence-1-14-t-10",
+        "hanzi": "依",
+        "pinyin": "yī"
+      },
+      {
+        "id": "xinjing-sentence-1-14-t-11",
+        "hanzi": "般",
+        "pinyin": "bō",
+        "pronunciationNote": {
+          "title": "般若",
+          "pinyin": "bō rě",
+          "note": "佛教音译，诵读时读 bō rě。"
+        }
+      },
+      {
+        "id": "xinjing-sentence-1-14-t-12",
+        "hanzi": "若",
+        "pinyin": "rě"
+      },
+      {
+        "id": "xinjing-sentence-1-14-t-13",
+        "hanzi": "波",
+        "pinyin": "bō",
+        "pronunciationNote": {
+          "title": "波罗蜜多",
+          "pinyin": "bō luó mì duō",
+          "note": "佛教音译。"
+        }
+      },
+      {
+        "id": "xinjing-sentence-1-14-t-14",
+        "hanzi": "罗",
+        "pinyin": "luó"
+      },
+      {
+        "id": "xinjing-sentence-1-14-t-15",
+        "hanzi": "蜜",
+        "pinyin": "mì"
+      },
+      {
+        "id": "xinjing-sentence-1-14-t-16",
+        "hanzi": "多",
+        "pinyin": "duō"
+      },
+      {
+        "id": "xinjing-sentence-1-14-t-17",
+        "hanzi": "故",
+        "pinyin": "gù",
+        "punctuation": "，"
+      },
+      {
+        "id": "xinjing-sentence-1-14-t-18",
+        "hanzi": "心",
+        "pinyin": "xīn"
+      },
+      {
+        "id": "xinjing-sentence-1-14-t-19",
+        "hanzi": "无",
+        "pinyin": "wú"
+      },
+      {
+        "id": "xinjing-sentence-1-14-t-20",
+        "hanzi": "挂",
+        "pinyin": "guà"
+      },
+      {
+        "id": "xinjing-sentence-1-14-t-21",
+        "hanzi": "碍",
+        "pinyin": "ài",
+        "punctuation": "；"
+      }
+    ],
+    "pinyin_verified": false,
+    "pronunciation_note": "自动生成拼音初稿，正式发布前需人工校订。",
+    "pronunciation_notes": [],
+    "audio_url": "/audio/generated/xinjing/xinjing-sentence-1-14.m4a",
+    "audio_slow_url": null,
+    "duration_ms": 15120
+  },
+  {
+    "id": "xinjing-sentence-1-15",
+    "section_id": "xinjing-section-1",
+    "sentence_no": 15,
+    "text": "无挂碍故，无有恐怖，远离颠倒梦想，究竟涅槃。",
+    "pinyin": "wú guà ài gù， wú yǒu kǒng bù， yuǎn lí diān dǎo mèng xiǎng， jiū jìng niè pán。",
+    "tokens": [
+      {
+        "id": "xinjing-sentence-1-15-t-1",
+        "hanzi": "无",
+        "pinyin": "wú"
+      },
+      {
+        "id": "xinjing-sentence-1-15-t-2",
+        "hanzi": "挂",
+        "pinyin": "guà"
+      },
+      {
+        "id": "xinjing-sentence-1-15-t-3",
+        "hanzi": "碍",
+        "pinyin": "ài"
+      },
+      {
+        "id": "xinjing-sentence-1-15-t-4",
+        "hanzi": "故",
+        "pinyin": "gù",
+        "punctuation": "，"
+      },
+      {
+        "id": "xinjing-sentence-1-15-t-5",
+        "hanzi": "无",
+        "pinyin": "wú"
+      },
+      {
+        "id": "xinjing-sentence-1-15-t-6",
+        "hanzi": "有",
+        "pinyin": "yǒu"
+      },
+      {
+        "id": "xinjing-sentence-1-15-t-7",
+        "hanzi": "恐",
+        "pinyin": "kǒng"
+      },
+      {
+        "id": "xinjing-sentence-1-15-t-8",
+        "hanzi": "怖",
+        "pinyin": "bù",
+        "punctuation": "，"
+      },
+      {
+        "id": "xinjing-sentence-1-15-t-9",
+        "hanzi": "远",
+        "pinyin": "yuǎn"
+      },
+      {
+        "id": "xinjing-sentence-1-15-t-10",
+        "hanzi": "离",
+        "pinyin": "lí"
+      },
+      {
+        "id": "xinjing-sentence-1-15-t-11",
+        "hanzi": "颠",
+        "pinyin": "diān"
+      },
+      {
+        "id": "xinjing-sentence-1-15-t-12",
+        "hanzi": "倒",
+        "pinyin": "dǎo"
+      },
+      {
+        "id": "xinjing-sentence-1-15-t-13",
+        "hanzi": "梦",
+        "pinyin": "mèng"
+      },
+      {
+        "id": "xinjing-sentence-1-15-t-14",
+        "hanzi": "想",
+        "pinyin": "xiǎng",
+        "punctuation": "，"
+      },
+      {
+        "id": "xinjing-sentence-1-15-t-15",
+        "hanzi": "究",
+        "pinyin": "jiū"
+      },
+      {
+        "id": "xinjing-sentence-1-15-t-16",
+        "hanzi": "竟",
+        "pinyin": "jìng"
+      },
+      {
+        "id": "xinjing-sentence-1-15-t-17",
+        "hanzi": "涅",
+        "pinyin": "niè"
+      },
+      {
+        "id": "xinjing-sentence-1-15-t-18",
+        "hanzi": "槃",
+        "pinyin": "pán",
+        "punctuation": "。"
+      }
+    ],
+    "pinyin_verified": false,
+    "pronunciation_note": "自动生成拼音初稿，正式发布前需人工校订。",
+    "pronunciation_notes": [],
+    "audio_url": "/audio/generated/xinjing/xinjing-sentence-1-15.m4a",
+    "audio_slow_url": null,
+    "duration_ms": 12960
+  },
+  {
+    "id": "xinjing-sentence-1-16",
+    "section_id": "xinjing-section-1",
+    "sentence_no": 16,
+    "text": "三世诸佛依般若波罗蜜多故，得阿耨多罗三藐三菩提。",
+    "pinyin": "sān shì zhū fó yī bō rě bō luó mì duō gù， dé ā nòu duō luó sān miǎo sān pú tí。",
+    "tokens": [
+      {
+        "id": "xinjing-sentence-1-16-t-1",
+        "hanzi": "三",
+        "pinyin": "sān"
+      },
+      {
+        "id": "xinjing-sentence-1-16-t-2",
+        "hanzi": "世",
+        "pinyin": "shì"
+      },
+      {
+        "id": "xinjing-sentence-1-16-t-3",
+        "hanzi": "诸",
+        "pinyin": "zhū"
+      },
+      {
+        "id": "xinjing-sentence-1-16-t-4",
+        "hanzi": "佛",
+        "pinyin": "fó"
+      },
+      {
+        "id": "xinjing-sentence-1-16-t-5",
+        "hanzi": "依",
+        "pinyin": "yī"
+      },
+      {
+        "id": "xinjing-sentence-1-16-t-6",
+        "hanzi": "般",
+        "pinyin": "bō",
+        "pronunciationNote": {
+          "title": "般若",
+          "pinyin": "bō rě",
+          "note": "佛教音译，诵读时读 bō rě。"
+        }
+      },
+      {
+        "id": "xinjing-sentence-1-16-t-7",
+        "hanzi": "若",
+        "pinyin": "rě"
+      },
+      {
+        "id": "xinjing-sentence-1-16-t-8",
+        "hanzi": "波",
+        "pinyin": "bō",
+        "pronunciationNote": {
+          "title": "波罗蜜多",
+          "pinyin": "bō luó mì duō",
+          "note": "佛教音译。"
+        }
+      },
+      {
+        "id": "xinjing-sentence-1-16-t-9",
+        "hanzi": "罗",
+        "pinyin": "luó"
+      },
+      {
+        "id": "xinjing-sentence-1-16-t-10",
+        "hanzi": "蜜",
+        "pinyin": "mì"
+      },
+      {
+        "id": "xinjing-sentence-1-16-t-11",
+        "hanzi": "多",
+        "pinyin": "duō"
+      },
+      {
+        "id": "xinjing-sentence-1-16-t-12",
+        "hanzi": "故",
+        "pinyin": "gù",
+        "punctuation": "，"
+      },
+      {
+        "id": "xinjing-sentence-1-16-t-13",
+        "hanzi": "得",
+        "pinyin": "dé"
+      },
+      {
+        "id": "xinjing-sentence-1-16-t-14",
+        "hanzi": "阿",
+        "pinyin": "ā",
+        "pronunciationNote": {
+          "title": "阿耨多罗三藐三菩提",
+          "pinyin": "ā nòu duō luó sān miǎo sān pú tí",
+          "note": "佛教音译。"
+        }
+      },
+      {
+        "id": "xinjing-sentence-1-16-t-15",
+        "hanzi": "耨",
+        "pinyin": "nòu"
+      },
+      {
+        "id": "xinjing-sentence-1-16-t-16",
+        "hanzi": "多",
+        "pinyin": "duō"
+      },
+      {
+        "id": "xinjing-sentence-1-16-t-17",
+        "hanzi": "罗",
+        "pinyin": "luó"
+      },
+      {
+        "id": "xinjing-sentence-1-16-t-18",
+        "hanzi": "三",
+        "pinyin": "sān"
+      },
+      {
+        "id": "xinjing-sentence-1-16-t-19",
+        "hanzi": "藐",
+        "pinyin": "miǎo"
+      },
+      {
+        "id": "xinjing-sentence-1-16-t-20",
+        "hanzi": "三",
+        "pinyin": "sān"
+      },
+      {
+        "id": "xinjing-sentence-1-16-t-21",
+        "hanzi": "菩",
+        "pinyin": "pú"
+      },
+      {
+        "id": "xinjing-sentence-1-16-t-22",
+        "hanzi": "提",
+        "pinyin": "tí",
+        "punctuation": "。"
+      }
+    ],
+    "pinyin_verified": false,
+    "pronunciation_note": "自动生成拼音初稿，正式发布前需人工校订。",
+    "pronunciation_notes": [],
+    "audio_url": "/audio/generated/xinjing/xinjing-sentence-1-16.m4a",
+    "audio_slow_url": null,
+    "duration_ms": 15840
+  },
+  {
+    "id": "xinjing-sentence-1-17",
+    "section_id": "xinjing-section-1",
+    "sentence_no": 17,
+    "text": "故知般若波罗蜜多是大神咒、是大明咒、是无上咒、是无等等咒，能除一切苦，真实不虚，故说般若波罗蜜多咒。",
+    "pinyin": "gù zhī bō rě bō luó mì duō shì dà shén zhòu、 shì dà míng zhòu、 shì wú shàng zhòu、 shì wú děng děng zhòu， néng chú yí qiè kǔ， zhēn shí bù xū， gù shuō bō rě bō luó mì duō zhòu。",
+    "tokens": [
+      {
+        "id": "xinjing-sentence-1-17-t-1",
+        "hanzi": "故",
+        "pinyin": "gù"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-2",
+        "hanzi": "知",
+        "pinyin": "zhī"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-3",
+        "hanzi": "般",
+        "pinyin": "bō",
+        "pronunciationNote": {
+          "title": "般若",
+          "pinyin": "bō rě",
+          "note": "佛教音译，诵读时读 bō rě。"
+        }
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-4",
+        "hanzi": "若",
+        "pinyin": "rě"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-5",
+        "hanzi": "波",
+        "pinyin": "bō",
+        "pronunciationNote": {
+          "title": "波罗蜜多",
+          "pinyin": "bō luó mì duō",
+          "note": "佛教音译。"
+        }
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-6",
+        "hanzi": "罗",
+        "pinyin": "luó"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-7",
+        "hanzi": "蜜",
+        "pinyin": "mì"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-8",
+        "hanzi": "多",
+        "pinyin": "duō"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-9",
+        "hanzi": "是",
+        "pinyin": "shì"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-10",
+        "hanzi": "大",
+        "pinyin": "dà"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-11",
+        "hanzi": "神",
+        "pinyin": "shén"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-12",
+        "hanzi": "咒",
+        "pinyin": "zhòu",
+        "punctuation": "、"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-13",
+        "hanzi": "是",
+        "pinyin": "shì"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-14",
+        "hanzi": "大",
+        "pinyin": "dà"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-15",
+        "hanzi": "明",
+        "pinyin": "míng"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-16",
+        "hanzi": "咒",
+        "pinyin": "zhòu",
+        "punctuation": "、"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-17",
+        "hanzi": "是",
+        "pinyin": "shì"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-18",
+        "hanzi": "无",
+        "pinyin": "wú"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-19",
+        "hanzi": "上",
+        "pinyin": "shàng"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-20",
+        "hanzi": "咒",
+        "pinyin": "zhòu",
+        "punctuation": "、"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-21",
+        "hanzi": "是",
+        "pinyin": "shì"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-22",
+        "hanzi": "无",
+        "pinyin": "wú"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-23",
+        "hanzi": "等",
+        "pinyin": "děng"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-24",
+        "hanzi": "等",
+        "pinyin": "děng"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-25",
+        "hanzi": "咒",
+        "pinyin": "zhòu",
+        "punctuation": "，"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-26",
+        "hanzi": "能",
+        "pinyin": "néng"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-27",
+        "hanzi": "除",
+        "pinyin": "chú"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-28",
+        "hanzi": "一",
+        "pinyin": "yí"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-29",
+        "hanzi": "切",
+        "pinyin": "qiè"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-30",
+        "hanzi": "苦",
+        "pinyin": "kǔ",
+        "punctuation": "，"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-31",
+        "hanzi": "真",
+        "pinyin": "zhēn"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-32",
+        "hanzi": "实",
+        "pinyin": "shí"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-33",
+        "hanzi": "不",
+        "pinyin": "bù"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-34",
+        "hanzi": "虚",
+        "pinyin": "xū",
+        "punctuation": "，"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-35",
+        "hanzi": "故",
+        "pinyin": "gù"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-36",
+        "hanzi": "说",
+        "pinyin": "shuō"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-37",
+        "hanzi": "般",
+        "pinyin": "bō",
+        "pronunciationNote": {
+          "title": "般若",
+          "pinyin": "bō rě",
+          "note": "佛教音译，诵读时读 bō rě。"
+        }
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-38",
+        "hanzi": "若",
+        "pinyin": "rě"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-39",
+        "hanzi": "波",
+        "pinyin": "bō",
+        "pronunciationNote": {
+          "title": "波罗蜜多",
+          "pinyin": "bō luó mì duō",
+          "note": "佛教音译。"
+        }
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-40",
+        "hanzi": "罗",
+        "pinyin": "luó"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-41",
+        "hanzi": "蜜",
+        "pinyin": "mì"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-42",
+        "hanzi": "多",
+        "pinyin": "duō"
+      },
+      {
+        "id": "xinjing-sentence-1-17-t-43",
+        "hanzi": "咒",
+        "pinyin": "zhòu",
+        "punctuation": "。"
+      }
+    ],
+    "pinyin_verified": false,
+    "pronunciation_note": "自动生成拼音初稿，正式发布前需人工校订。",
+    "pronunciation_notes": [],
+    "audio_url": "/audio/generated/xinjing/xinjing-sentence-1-17.m4a",
+    "audio_slow_url": null,
+    "duration_ms": 30960
+  },
+  {
+    "id": "xinjing-sentence-1-18",
+    "section_id": "xinjing-section-1",
+    "sentence_no": 18,
+    "text": "即说咒曰：揭帝揭帝般罗揭帝般罗僧揭帝菩提莎婆诃",
+    "pinyin": "jí shuō zhòu yuē： jiē dì jiē dì bān luó jiē dì bān luó sēng jiē dì pú tí suō pó hē",
+    "tokens": [
+      {
+        "id": "xinjing-sentence-1-18-t-1",
+        "hanzi": "即",
+        "pinyin": "jí"
+      },
+      {
+        "id": "xinjing-sentence-1-18-t-2",
+        "hanzi": "说",
+        "pinyin": "shuō"
+      },
+      {
+        "id": "xinjing-sentence-1-18-t-3",
+        "hanzi": "咒",
+        "pinyin": "zhòu"
+      },
+      {
+        "id": "xinjing-sentence-1-18-t-4",
+        "hanzi": "曰",
+        "pinyin": "yuē",
+        "punctuation": "："
+      },
+      {
+        "id": "xinjing-sentence-1-18-t-5",
+        "hanzi": "揭",
+        "pinyin": "jiē"
+      },
+      {
+        "id": "xinjing-sentence-1-18-t-6",
+        "hanzi": "帝",
+        "pinyin": "dì"
+      },
+      {
+        "id": "xinjing-sentence-1-18-t-7",
+        "hanzi": "揭",
+        "pinyin": "jiē"
+      },
+      {
+        "id": "xinjing-sentence-1-18-t-8",
+        "hanzi": "帝",
+        "pinyin": "dì"
+      },
+      {
+        "id": "xinjing-sentence-1-18-t-9",
+        "hanzi": "般",
+        "pinyin": "bān"
+      },
+      {
+        "id": "xinjing-sentence-1-18-t-10",
+        "hanzi": "罗",
+        "pinyin": "luó"
+      },
+      {
+        "id": "xinjing-sentence-1-18-t-11",
+        "hanzi": "揭",
+        "pinyin": "jiē"
+      },
+      {
+        "id": "xinjing-sentence-1-18-t-12",
+        "hanzi": "帝",
+        "pinyin": "dì"
+      },
+      {
+        "id": "xinjing-sentence-1-18-t-13",
+        "hanzi": "般",
+        "pinyin": "bān"
+      },
+      {
+        "id": "xinjing-sentence-1-18-t-14",
+        "hanzi": "罗",
+        "pinyin": "luó"
+      },
+      {
+        "id": "xinjing-sentence-1-18-t-15",
+        "hanzi": "僧",
+        "pinyin": "sēng"
+      },
+      {
+        "id": "xinjing-sentence-1-18-t-16",
+        "hanzi": "揭",
+        "pinyin": "jiē"
+      },
+      {
+        "id": "xinjing-sentence-1-18-t-17",
+        "hanzi": "帝",
+        "pinyin": "dì"
+      },
+      {
+        "id": "xinjing-sentence-1-18-t-18",
+        "hanzi": "菩",
+        "pinyin": "pú",
+        "pronunciationNote": {
+          "title": "菩提",
+          "pinyin": "pú tí",
+          "note": "佛教常用读音。"
+        }
+      },
+      {
+        "id": "xinjing-sentence-1-18-t-19",
+        "hanzi": "提",
+        "pinyin": "tí"
+      },
+      {
+        "id": "xinjing-sentence-1-18-t-20",
+        "hanzi": "莎",
+        "pinyin": "suō",
+        "pronunciationNote": {
+          "title": "莎婆诃",
+          "pinyin": "suō pó hē",
+          "note": "咒语音译。"
+        }
+      },
+      {
+        "id": "xinjing-sentence-1-18-t-21",
+        "hanzi": "婆",
+        "pinyin": "pó"
+      },
+      {
+        "id": "xinjing-sentence-1-18-t-22",
+        "hanzi": "诃",
+        "pinyin": "hē"
+      }
+    ],
+    "pinyin_verified": false,
+    "pronunciation_note": "自动生成拼音初稿，正式发布前需人工校订。",
+    "pronunciation_notes": [],
+    "audio_url": "/audio/generated/xinjing/xinjing-sentence-1-18.m4a",
+    "audio_slow_url": null,
+    "duration_ms": 15840
+  }
+]

@@ -1,0 +1,172 @@
+[
+  {
+    "id": "jingangjing-override-1",
+    "classic_id": "jingangjing",
+    "source_text": "般若",
+    "context": "经典正文",
+    "display_pinyin": "bō rě",
+    "tts_text": "般若",
+    "note": "佛教音译，诵读时读 bō rě。",
+    "verified": false
+  },
+  {
+    "id": "jingangjing-override-2",
+    "classic_id": "jingangjing",
+    "source_text": "波罗蜜多",
+    "context": "经典正文",
+    "display_pinyin": "bō luó mì duō",
+    "tts_text": "波罗蜜多",
+    "note": "佛教音译。",
+    "verified": false
+  },
+  {
+    "id": "jingangjing-override-3",
+    "classic_id": "jingangjing",
+    "source_text": "菩萨",
+    "context": "经典正文",
+    "display_pinyin": "pú sà",
+    "tts_text": "菩萨",
+    "note": "佛教常用读音。",
+    "verified": false
+  },
+  {
+    "id": "jingangjing-override-4",
+    "classic_id": "jingangjing",
+    "source_text": "菩提",
+    "context": "经典正文",
+    "display_pinyin": "pú tí",
+    "tts_text": "菩提",
+    "note": "佛教常用读音。",
+    "verified": false
+  },
+  {
+    "id": "jingangjing-override-5",
+    "classic_id": "jingangjing",
+    "source_text": "菩提萨埵",
+    "context": "经典正文",
+    "display_pinyin": "pú tí sà duǒ",
+    "tts_text": "菩提萨埵",
+    "note": "佛教音译。",
+    "verified": false
+  },
+  {
+    "id": "jingangjing-override-6",
+    "classic_id": "jingangjing",
+    "source_text": "阿耨多罗三藐三菩提",
+    "context": "经典正文",
+    "display_pinyin": "ā nòu duō luó sān miǎo sān pú tí",
+    "tts_text": "阿耨多罗三藐三菩提",
+    "note": "佛教音译。",
+    "verified": false
+  },
+  {
+    "id": "jingangjing-override-7",
+    "classic_id": "jingangjing",
+    "source_text": "须菩提",
+    "context": "经典正文",
+    "display_pinyin": "xū pú tí",
+    "tts_text": "须菩提",
+    "note": "佛弟子名。",
+    "verified": false
+  },
+  {
+    "id": "jingangjing-override-8",
+    "classic_id": "jingangjing",
+    "source_text": "舍利子",
+    "context": "经典正文",
+    "display_pinyin": "shè lì zǐ",
+    "tts_text": "舍利子",
+    "note": "佛弟子名。",
+    "verified": false
+  },
+  {
+    "id": "jingangjing-override-9",
+    "classic_id": "jingangjing",
+    "source_text": "摩诃",
+    "context": "经典正文",
+    "display_pinyin": "mó hē",
+    "tts_text": "摩诃",
+    "note": "佛教音译。",
+    "verified": false
+  },
+  {
+    "id": "jingangjing-override-10",
+    "classic_id": "jingangjing",
+    "source_text": "僧伽",
+    "context": "经典正文",
+    "display_pinyin": "sēng qié",
+    "tts_text": "僧伽",
+    "note": "佛教音译。",
+    "verified": false
+  },
+  {
+    "id": "jingangjing-override-11",
+    "classic_id": "jingangjing",
+    "source_text": "祇树",
+    "context": "经典正文",
+    "display_pinyin": "qí shù",
+    "tts_text": "祇树",
+    "note": "佛教地名。",
+    "verified": false
+  },
+  {
+    "id": "jingangjing-override-12",
+    "classic_id": "jingangjing",
+    "source_text": "给孤独",
+    "context": "经典正文",
+    "display_pinyin": "jǐ gū dú",
+    "tts_text": "给孤独",
+    "note": "佛教人名。",
+    "verified": false
+  },
+  {
+    "id": "jingangjing-override-13",
+    "classic_id": "jingangjing",
+    "source_text": "莎婆诃",
+    "context": "经典正文",
+    "display_pinyin": "suō pó hē",
+    "tts_text": "莎婆诃",
+    "note": "咒语音译。",
+    "verified": false
+  },
+  {
+    "id": "jingangjing-override-14",
+    "classic_id": "jingangjing",
+    "source_text": "筏喻",
+    "context": "经典正文",
+    "display_pinyin": "fá yù",
+    "tts_text": "筏喻",
+    "note": "佛典语境读音。",
+    "verified": false
+  },
+  {
+    "id": "jingangjing-override-15",
+    "classic_id": "jingangjing",
+    "source_text": "数取趣",
+    "context": "经典正文",
+    "display_pinyin": "shuò qǔ qù",
+    "tts_text": "数取趣",
+    "note": "佛典术语。",
+    "verified": false
+  },
+  {
+    "id": "jingangjing-override-16",
+    "classic_id": "jingangjing",
+    "source_text": "乐阿兰那行",
+    "context": "经典正文",
+    "display_pinyin": "yào ā lán nà xíng",
+    "tts_text": "乐阿兰那行",
+    "note": "佛典语境读音。",
+    "verified": false
+  },
+  {
+    "id": "jingangjing-override-17",
+    "classic_id": "jingangjing",
+    "source_text": "阿兰那",
+    "context": "经典正文",
+    "display_pinyin": "ā lán nà",
+    "tts_text": "阿兰那",
+    "note": "佛教音译。",
+    "verified": false
+  }
+]
