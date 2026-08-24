@@ -9,8 +9,11 @@ interface PinyinSentenceProps {
   mode: PinyinMode;
   onSelectSentence?: (sentence: Sentence) => void;
   onSelectToken?: (token: ClassicToken) => void;
+  onLongPressToken?: (sentence: Sentence, token: ClassicToken) => void;
+  onToggleToken?: (sentence: Sentence, token: ClassicToken) => void;
   selectable?: boolean;
   selected?: boolean;
+  selectedTokenIds?: string[];
   sentence: Sentence;
   variant?: "reading" | "preview" | "immersive";
 }
@@ -22,8 +25,11 @@ export function PinyinSentence({
   mode,
   onSelectSentence,
   onSelectToken,
+  onLongPressToken,
+  onToggleToken,
   selectable = false,
   selected = false,
+  selectedTokenIds = [],
   sentence,
   variant = "reading"
 }: PinyinSentenceProps) {
@@ -56,7 +62,23 @@ export function PinyinSentence({
         }}
       >
         {sentence.tokens.map((token) => (
-          <PinyinCharacter fontSize={fontSize} key={token.id} mode={mode} token={token} variant={variant} />
+          <PinyinCharacter
+            fontSize={fontSize}
+            key={token.id}
+            mode={mode}
+            onLongPress={(pressedToken) => onLongPressToken?.(sentence, pressedToken)}
+            onSelect={(pressedToken) => {
+              if (selectable) {
+                onToggleToken?.(sentence, pressedToken);
+                return;
+              }
+              onSelectToken?.(pressedToken);
+            }}
+            selectable={selectable}
+            selected={selectedTokenIds.includes(token.id)}
+            token={token}
+            variant={variant}
+          />
         ))}
       </p>
     );
@@ -78,7 +100,23 @@ export function PinyinSentence({
       }}
     >
       {sentence.tokens.map((token) => (
-        <PinyinCharacter fontSize={fontSize} key={token.id} mode={mode} onSelect={onSelectToken} token={token} variant={variant} />
+        <PinyinCharacter
+          fontSize={fontSize}
+          key={token.id}
+          mode={mode}
+          onLongPress={(pressedToken) => onLongPressToken?.(sentence, pressedToken)}
+          onSelect={(pressedToken) => {
+            if (selectable) {
+              onToggleToken?.(sentence, pressedToken);
+              return;
+            }
+            onSelectToken?.(pressedToken);
+          }}
+          selectable={selectable}
+          selected={selectedTokenIds.includes(token.id)}
+          token={token}
+          variant={variant}
+        />
       ))}
     </div>
   );

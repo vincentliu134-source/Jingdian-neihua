@@ -1,5 +1,6 @@
 export interface RecordingResult {
   id: string;
+  blob: Blob;
   durationSeconds: number;
   mimeType: string;
   localUrl: string;

@@ -11,10 +11,14 @@ interface PinyinTextProps {
   fontSize?: UserPreferences["font_size"];
   lineSpacing?: UserPreferences["line_spacing"];
   mode: PinyinMode;
+  onLongPressToken?: (sentence: Sentence, token: ClassicToken) => void;
   onSelectSentence?: (sentence: Sentence) => void;
   selectableSentenceIds?: string[];
   selectedSentenceIds?: string[];
+  selectedTokenIds?: string[];
   sentences: Sentence[];
+  tokenSelectionMode?: boolean;
+  onToggleToken?: (sentence: Sentence, token: ClassicToken) => void;
   variant?: "reading" | "preview" | "immersive";
 }
 
@@ -23,10 +27,14 @@ export function PinyinText({
   fontSize = "comfortable",
   lineSpacing = "comfortable",
   mode,
+  onLongPressToken,
   onSelectSentence,
+  onToggleToken,
   selectableSentenceIds = [],
   selectedSentenceIds = [],
+  selectedTokenIds = [],
   sentences,
+  tokenSelectionMode = false,
   variant = "reading"
 }: PinyinTextProps) {
   const [selectedToken, setSelectedToken] = useState<ClassicToken | null>(null);
@@ -61,8 +69,11 @@ export function PinyinText({
             setSelectedToken(token);
             playToken(token);
           }}
-          selectable={selectableSentenceIds.includes(sentence.id)}
+          onLongPressToken={onLongPressToken}
+          onToggleToken={onToggleToken}
+          selectable={tokenSelectionMode || selectableSentenceIds.includes(sentence.id)}
           selected={selectedSentenceIds.includes(sentence.id)}
+          selectedTokenIds={selectedTokenIds}
           sentence={sentence}
           variant={variant}
         />

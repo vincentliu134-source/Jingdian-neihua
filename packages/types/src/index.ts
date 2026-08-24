@@ -100,7 +100,7 @@ export interface UserPreferences {
   font_size: "small" | "comfortable" | "large" | "extra";
   line_spacing: "compact" | "comfortable" | "wide";
   default_read_mode: ReadingMode;
-  daily_goal_minutes: 5 | 10 | 15 | 20 | "free";
+  daily_goal_minutes: number | "free";
   playback_speed: 0.8 | 1 | 1.2;
   theme: "light" | "dark";
   reminder_enabled: boolean;

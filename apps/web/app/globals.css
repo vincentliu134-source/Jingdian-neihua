@@ -44,6 +44,60 @@ button {
 
 .dark-app {
   color-scheme: dark;
-  background: #1f2722;
+  background:
+    linear-gradient(180deg, rgba(24, 31, 27, 0.98), rgba(18, 25, 21, 1)),
+    #18201b;
   color: #f4f0e7;
+}
+
+.dark-app [class*="bg-paper"] {
+  background-color: #18201b !important;
+}
+
+.dark-app [class*="bg-card"],
+.dark-app [class*="bg-[#fffdf8]"],
+.dark-app [class*="bg-[#f5f2ea]"],
+.dark-app [class*="bg-[#eef1ea]"],
+.dark-app [class*="bg-[#fbfaf6]"] {
+  background-color: #263128 !important;
+}
+
+.dark-app [class*="bg-[#e9e7df]"] {
+  background-color: rgba(244, 240, 231, 0.12) !important;
+}
+
+.dark-app [class*="border-line"] {
+  border-color: rgba(244, 240, 231, 0.16) !important;
+}
+
+.dark-app [class*="shadow-calm"] {
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.22) !important;
+}
+
+.dark-app [class*="text-ink"] {
+  color: #f4f0e7 !important;
+}
+
+.dark-app [class*="text-muted"] {
+  color: #b6c0b8 !important;
+}
+
+.dark-app [class*="text-moss"] {
+  color: #b8cdbf !important;
+}
+
+.dark-app [class*="bg-moss"] {
+  background-color: #789284 !important;
+}
+
+.dark-app input,
+.dark-app select,
+.dark-app textarea {
+  background-color: #263128;
+  border-color: rgba(244, 240, 231, 0.18);
+  color: #f4f0e7;
+}
+
+.dark-app audio {
+  filter: invert(0.88) hue-rotate(160deg) saturate(0.65);
 }

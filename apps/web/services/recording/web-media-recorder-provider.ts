@@ -42,6 +42,7 @@ export class WebMediaRecorderProvider implements RecordingProvider {
             const blob = new Blob(chunks, { type: mimeType });
             resolve({
               id,
+              blob,
               durationSeconds: Math.max(1, Math.round((Date.now() - startedAt) / 1000)),
               mimeType,
               localUrl: URL.createObjectURL(blob),
