@@ -1,0 +1,29 @@
+[
+  {
+    "id": "liaofan-insight-1-10",
+    "section_id": "liaofan-section-1",
+    "unlock_repeat_count": 10,
+    "type": "question",
+    "content": "这一段先不急着解释，只看它如何从生活处境开始。",
+    "question": "你读到“夙心”时，会想到谁曾经替你设想过人生道路？",
+    "sort_order": 1
+  },
+  {
+    "id": "liaofan-insight-1-30",
+    "section_id": "liaofan-section-1",
+    "unlock_repeat_count": 30,
+    "type": "reminder",
+    "content": "熟悉之后，可以轻轻留意：命运常从家庭、时代、选择交织处显形。",
+    "question": "今天再读这一句，哪一个词比昨天更清楚？",
+    "sort_order": 2
+  },
+  {
+    "id": "liaofan-insight-1-50",
+    "section_id": "liaofan-section-1",
+    "unlock_repeat_count": 50,
+    "type": "reflection",
+    "content": "经典不急着替你下结论，它只是把人生开端摆到眼前。",
+    "question": "有哪些选择，是你曾以为被决定，后来发现仍可转身的？",
+    "sort_order": 3
+  }
+]

@@ -1,0 +1,2057 @@
+"use client";
+
+import { getMastery } from "@jingdian/training";
+import type {
+  FocusPassage,
+  PinyinMode,
+  ReadingCycle,
+  SectionProgress,
+  Sentence,
+  UserPreferences
+} from "@jingdian/types";
+import clsx from "clsx";
+import {
+  BookOpen,
+  ChevronLeft,
+  ChevronRight,
+  Check,
+  Headphones,
+  Home,
+  Library,
+  List,
+  Mic,
+  MoreHorizontal,
+  Pause,
+  Play,
+  Sparkles,
+  Star,
+  TrendingUp,
+  UserRound
+} from "lucide-react";
+import type { ReactNode } from "react";
+import { forwardRef, useEffect, useMemo, useRef, useState } from "react";
+import { PinyinText } from "../components/classic/PinyinText";
+import {
+  comingSoonClassics,
+  getSectionBundle,
+  liaofanChapters,
+  liaofanClassic,
+  liaofanSections,
+  liaofanSentences
+} from "../lib/classic-data";
+import type { RecordingResult, RecordingSession } from "../services/recording/types";
+import { WebMediaRecorderProvider } from "../services/recording/web-media-recorder-provider";
+
+type MainTab = "today" | "classic" | "journey" | "mine";
+type Screen = "main" | "reader" | "cycle-complete" | "focus";
+type ImmersiveReadingMode = "SELF_READ" | "FOLLOW_READ" | "LISTEN";
+type RecordableReadingMode = "SELF_READ" | "FOLLOW_READ";
+type ReaderTopPanel = "text" | "more" | "toc" | null;
+
+interface ReadingPage {
+  id: string;
+  chapterId: string;
+  sectionId: string;
+  sentenceIds: string[];
+  sentences: Sentence[];
+  tokenCount: number;
+}
+
+interface LocalState {
+  currentSentenceId: string;
+  currentTokenIndex: number;
+  currentCycleNo: number;
+  cycles: ReadingCycle[];
+  focusPassages: FocusPassage[];
+  focusProgressBySection: Record<string, SectionProgress>;
+  fullReadCount: number;
+  currentCycleFullReadEligible: boolean;
+  lastReadAt: string | null;
+  preferences: UserPreferences;
+  streakDays: number;
+  dailyActiveSeconds: Record<string, number>;
+  todayActiveSeconds: number;
+  totalActiveSeconds: number;
+}
+
+const STORAGE_KEY = "jingdian-neihua-v2-continuous";
+
+const defaultPreferences: UserPreferences = {
+  pinyin_mode: "pinyin",
+  font_size: "comfortable",
+  line_spacing: "comfortable",
+  default_read_mode: "VISUAL_READ",
+  daily_goal_minutes: 10,
+  playback_speed: 1,
+  theme: "light",
+  reminder_enabled: false
+};
+
+const defaultSectionProgress: SectionProgress = {
+  section_id: "liaofan-section-1",
+  listen_count: 5,
+  follow_read_count: 8,
+  visual_read_count: 8,
+  independent_read_count: 2,
+  total_repeat_count: 23,
+  days_practiced: 5,
+  mastery: "熟悉",
+  last_read_at: null,
+  next_review_at: null,
+  completed: false
+};
+
+const firstSentenceId = liaofanSentences[0]?.id ?? "liaofan-sentence-1-1";
+
+function getDateKey(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function normalizeDailyActiveSeconds(value: unknown, fallbackTodaySeconds = 0): Record<string, number> {
+  const records: Record<string, number> = {};
+  if (value && typeof value === "object") {
+    for (const [date, seconds] of Object.entries(value as Record<string, unknown>)) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+      if (typeof seconds !== "number" || seconds <= 0) continue;
+      records[date] = Math.floor(seconds);
+    }
+  }
+  if (!Object.keys(records).length && fallbackTodaySeconds > 0) {
+    records[getDateKey()] = Math.floor(fallbackTodaySeconds);
+  }
+  return records;
+}
+
+function calculateStreakDays(records: Record<string, number>) {
+  let streak = 0;
+  const cursor = new Date();
+  while ((records[getDateKey(cursor)] ?? 0) > 0) {
+    streak += 1;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return streak;
+}
+
+const defaultState: LocalState = {
+  currentSentenceId: firstSentenceId,
+  currentTokenIndex: 0,
+  currentCycleNo: 1,
+  cycles: [
+    {
+      id: "local-cycle-1",
+      classic_id: "liaofan",
+      cycle_no: 1,
+      started_at: new Date().toISOString(),
+      completed_at: null,
+      progress_percent: 0,
+      active_duration_seconds: 0,
+      completed: false
+    }
+  ],
+  focusPassages: [],
+  focusProgressBySection: {
+    "liaofan-section-1": defaultSectionProgress
+  },
+  fullReadCount: 0,
+  currentCycleFullReadEligible: true,
+  lastReadAt: null,
+  preferences: defaultPreferences,
+  streakDays: 12,
+  dailyActiveSeconds: {
+    [getDateKey()]: 8 * 60
+  },
+  todayActiveSeconds: 8 * 60,
+  totalActiveSeconds: 19 * 3600 + 42 * 60
+};
+
+const ACTIVE_READING_WINDOW_MS = 90 * 1000;
+
+function createEmptySectionProgress(sectionId = "liaofan-section-1"): SectionProgress {
+  return {
+    ...defaultSectionProgress,
+    section_id: sectionId,
+    listen_count: 0,
+    follow_read_count: 0,
+    visual_read_count: 0,
+    independent_read_count: 0,
+    total_repeat_count: 0,
+    days_practiced: 0,
+    mastery: "初见",
+    last_read_at: null,
+    next_review_at: null,
+    completed: false
+  };
+}
+
+function createClearedHistoryState(preferences: UserPreferences): LocalState {
+  const now = new Date().toISOString();
+  return {
+    currentSentenceId: firstSentenceId,
+    currentTokenIndex: 0,
+    currentCycleNo: 1,
+    cycles: [
+      {
+        id: "local-cycle-1",
+        classic_id: "liaofan",
+        cycle_no: 1,
+        started_at: now,
+        completed_at: null,
+        progress_percent: 0,
+        active_duration_seconds: 0,
+        completed: false
+      }
+    ],
+    focusPassages: [],
+    focusProgressBySection: {
+      "liaofan-section-1": createEmptySectionProgress()
+    },
+    fullReadCount: 0,
+    currentCycleFullReadEligible: true,
+    lastReadAt: null,
+    preferences,
+    streakDays: 0,
+    dailyActiveSeconds: {},
+    todayActiveSeconds: 0,
+    totalActiveSeconds: 0
+  };
+}
+
+function readStoredState(): LocalState {
+  if (typeof window === "undefined") return defaultState;
+  const raw = window.localStorage.getItem(STORAGE_KEY);
+  if (!raw) return defaultState;
+  try {
+    const parsed = JSON.parse(raw) as Partial<LocalState>;
+    const preferences = { ...defaultPreferences, ...parsed.preferences };
+    if (preferences.pinyin_mode === "large") {
+      preferences.pinyin_mode = "original";
+      preferences.font_size = "large";
+    }
+    if (preferences.font_size === "extra") {
+      preferences.font_size = "large";
+    }
+    const dailyActiveSeconds = normalizeDailyActiveSeconds(parsed.dailyActiveSeconds, parsed.todayActiveSeconds);
+    return {
+      ...defaultState,
+      ...parsed,
+      cycles: parsed.cycles?.length ? parsed.cycles : defaultState.cycles,
+      focusProgressBySection: {
+        ...defaultState.focusProgressBySection,
+        ...parsed.focusProgressBySection
+      },
+      preferences,
+      dailyActiveSeconds,
+      todayActiveSeconds: dailyActiveSeconds[getDateKey()] ?? 0,
+      streakDays: calculateStreakDays(dailyActiveSeconds)
+    };
+  } catch {
+    return defaultState;
+  }
+}
+
+function formatActiveDuration(totalSeconds: number) {
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  if (hours <= 0) return `${minutes}分钟`;
+  return `${hours}小时${minutes}分`;
+}
+
+function formatReadingMinutes(totalSeconds: number) {
+  if (totalSeconds <= 0) return "0分钟";
+  return `${Math.max(1, Math.round(totalSeconds / 60))}分钟`;
+}
+
+function formatDailyRecordDate(dateKey: string) {
+  const [, month = "", day = ""] = dateKey.split("-");
+  return `${Number(month)}月${Number(day)}日`;
+}
+
+function getDailyRecords(records: Record<string, number>) {
+  return Object.entries(records)
+    .filter(([, seconds]) => seconds > 0)
+    .sort(([a], [b]) => b.localeCompare(a))
+    .map(([date, seconds]) => ({ date, seconds }));
+}
+
+function excerpt(text: string, maxLength = 12) {
+  const compact = text.replace(/\s+/g, "");
+  if (compact.length <= maxLength) return compact;
+  return `${compact.slice(0, maxLength)}……`;
+}
+
+function getDisplayMode(preferences: UserPreferences): PinyinMode {
+  return preferences.pinyin_mode === "pinyin" ? "pinyin" : "original";
+}
+
+function getPageCapacity(preferences: UserPreferences, width: number, height: number) {
+  const mode = getDisplayMode(preferences);
+  const contentWidth = Math.min(640, Math.max(300, width - 48));
+  const reservedHeight = width < 520 ? 300 : 270;
+  const usableHeight = Math.max(320, height - reservedHeight);
+  const fontSize = preferences.font_size === "extra" ? "large" : preferences.font_size;
+  const sizeFactor = fontSize === "large" ? 1.16 : fontSize === "small" ? 0.9 : 1;
+  const spacingFactor = preferences.line_spacing === "wide" ? 1.16 : preferences.line_spacing === "compact" ? 0.92 : 1;
+  const averageTokenWidth = (mode === "pinyin" ? 43 : 27) * sizeFactor;
+  const rowHeight = (mode === "pinyin" ? 72 : 42) * sizeFactor * spacingFactor;
+  const tokensPerRow = Math.max(mode === "pinyin" ? 6 : 10, Math.floor(contentWidth / averageTokenWidth));
+  const rowsPerPage = Math.max(mode === "pinyin" ? 4 : 5, Math.floor(usableHeight / rowHeight));
+  const rawCapacity = tokensPerRow * rowsPerPage;
+  if (mode === "pinyin") return Math.max(width < 520 ? 42 : 54, Math.min(width < 520 ? 64 : 62, rawCapacity));
+  return Math.max(width < 520 ? 82 : 100, Math.min(width < 520 ? 160 : 260, rawCapacity));
+}
+
+function buildReadingPages(preferences: UserPreferences, width: number, height: number): ReadingPage[] {
+  const capacity = getPageCapacity(preferences, width, height);
+  const pages: ReadingPage[] = [];
+  let current: Sentence[] = [];
+  let currentTokenCount = 0;
+
+  for (const sentence of liaofanSentences) {
+    const tokenCount = sentence.tokens.length;
+    const shouldStartNewPage = current.length > 0 && currentTokenCount + tokenCount > capacity;
+    if (shouldStartNewPage) {
+      pages.push(makeReadingPage(current));
+      current = [];
+      currentTokenCount = 0;
+    }
+    current.push(sentence);
+    currentTokenCount += tokenCount;
+  }
+
+  if (current.length) pages.push(makeReadingPage(current));
+  return pages;
+}
+
+function makeReadingPage(sentences: Sentence[]): ReadingPage {
+  const first = sentences[0]!;
+  const section = liaofanSections.find((item) => item.id === first.section_id)!;
+  return {
+    id: sentences.map((sentence) => sentence.id).join("__"),
+    chapterId: section.chapter_id,
+    sectionId: section.id,
+    sentenceIds: sentences.map((sentence) => sentence.id),
+    sentences,
+    tokenCount: sentences.reduce((sum, sentence) => sum + sentence.tokens.length, 0)
+  };
+}
+
+function getPageIndexForSentence(pages: ReadingPage[], sentenceId: string) {
+  const index = pages.findIndex((page) => page.sentenceIds.includes(sentenceId));
+  return index >= 0 ? index : 0;
+}
+
+function getChapterProgress(pages: ReadingPage[], currentPageIndex: number) {
+  return liaofanChapters.map((chapter) => {
+    const chapterPages = pages
+      .map((page, index) => ({ page, index }))
+      .filter((item) => item.page.chapterId === chapter.id);
+    if (!chapterPages.length) return 0;
+    const done = chapterPages.filter((item) => item.index < currentPageIndex).length;
+    const currentInChapter = chapterPages.some((item) => item.index === currentPageIndex) ? 0.55 : 0;
+    return Math.min(100, Math.round(((done + currentInChapter) / chapterPages.length) * 100));
+  });
+}
+
+function useViewportSize() {
+  const [size, setSize] = useState({ width: 390, height: 844 });
+  useEffect(() => {
+    const update = () => setSize({ width: window.innerWidth, height: window.innerHeight });
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+  return size;
+}
+
+export default function HomePage() {
+  const [screen, setScreen] = useState<Screen>("main");
+  const [activeTab, setActiveTab] = useState<MainTab>("today");
+  const [state, setState] = useState<LocalState>(defaultState);
+  const [hydrated, setHydrated] = useState(false);
+  const [activeSentenceId, setActiveSentenceId] = useState<string | null>(null);
+  const [cycleJustCompleted, setCycleJustCompleted] = useState<ReadingCycle | null>(null);
+  const [selectedFocusSectionId, setSelectedFocusSectionId] = useState("liaofan-section-1");
+  const viewport = useViewportSize();
+
+  const pages = useMemo(
+    () => buildReadingPages(state.preferences, viewport.width, viewport.height),
+    [state.preferences, viewport.height, viewport.width]
+  );
+  const currentPageIndex = getPageIndexForSentence(pages, state.currentSentenceId);
+  const currentPage = pages[currentPageIndex] ?? pages[0]!;
+  const currentChapter = liaofanChapters.find((chapter) => chapter.id === currentPage.chapterId) ?? liaofanChapters[0]!;
+  const progressPercent = pages.length ? Math.max(1, Math.round(((currentPageIndex + 1) / pages.length) * 100)) : 0;
+  const currentCycle = state.cycles.find((cycle) => cycle.cycle_no === state.currentCycleNo) ?? state.cycles[0]!;
+
+  useEffect(() => {
+    setState(readStoredState());
+    setHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  }, [hydrated, state]);
+
+  function updatePreferences(next: Partial<UserPreferences>) {
+    setState((current) => ({
+      ...current,
+      preferences: { ...current.preferences, ...next }
+    }));
+  }
+
+  function clearReadingHistory() {
+    setActiveSentenceId(null);
+    setCycleJustCompleted(null);
+    setSelectedFocusSectionId("liaofan-section-1");
+    setState((current) => createClearedHistoryState(current.preferences));
+  }
+
+  function savePosition(pageIndex: number) {
+    const page = pages[pageIndex] ?? pages[0]!;
+    const sentence = page.sentences[0]!;
+    setState((current) => ({
+      ...current,
+      currentSentenceId: sentence.id,
+      currentTokenIndex: 0,
+      lastReadAt: new Date().toISOString()
+    }));
+  }
+
+  function jumpToPage(pageIndex: number) {
+    const page = pages[pageIndex] ?? pages[0]!;
+    const sentence = page.sentences[0]!;
+    setState((current) => ({
+      ...current,
+      currentSentenceId: sentence.id,
+      currentTokenIndex: 0,
+      currentCycleFullReadEligible: pageIndex === 0,
+      lastReadAt: new Date().toISOString()
+    }));
+  }
+
+  function addActiveSecond() {
+    setState((current) => {
+      const todayKey = getDateKey();
+      const dailyActiveSeconds = {
+        ...current.dailyActiveSeconds,
+        [todayKey]: (current.dailyActiveSeconds[todayKey] ?? 0) + 1
+      };
+      const nextCycles = current.cycles.map((cycle) =>
+        cycle.cycle_no === current.currentCycleNo
+          ? {
+              ...cycle,
+              active_duration_seconds: cycle.active_duration_seconds + 1,
+              progress_percent: progressPercent
+            }
+          : cycle
+      );
+      return {
+        ...current,
+        cycles: nextCycles,
+        dailyActiveSeconds,
+        todayActiveSeconds: dailyActiveSeconds[todayKey] ?? 0,
+        totalActiveSeconds: current.totalActiveSeconds + 1,
+        streakDays: calculateStreakDays(dailyActiveSeconds),
+        lastReadAt: new Date().toISOString()
+      };
+    });
+  }
+
+  function completeCycle() {
+    const now = new Date().toISOString();
+    const completedCycle: ReadingCycle = {
+      ...currentCycle,
+      completed: true,
+      completed_at: now,
+      progress_percent: 100
+    };
+    const nextCycleNo = state.currentCycleNo + 1;
+    const nextCycle: ReadingCycle = {
+      id: `local-cycle-${nextCycleNo}`,
+      classic_id: "liaofan",
+      cycle_no: nextCycleNo,
+      started_at: now,
+      completed_at: null,
+      progress_percent: 0,
+      active_duration_seconds: 0,
+      completed: false
+    };
+
+    setCycleJustCompleted(completedCycle);
+    setState((current) => ({
+      ...current,
+      currentCycleNo: nextCycleNo,
+      currentCycleFullReadEligible: true,
+      currentSentenceId: firstSentenceId,
+      currentTokenIndex: 0,
+      fullReadCount: current.fullReadCount + (current.currentCycleFullReadEligible ? 1 : 0),
+      cycles: [...current.cycles.filter((cycle) => cycle.cycle_no !== completedCycle.cycle_no), completedCycle, nextCycle],
+      lastReadAt: now
+    }));
+    setScreen("cycle-complete");
+  }
+
+  function addFocusSentences(sentences: Sentence[]) {
+    const selected = sentences.length ? sentences : currentPage.sentences;
+    const sentenceOrder = new Map(liaofanSentences.map((sentence, index) => [sentence.id, index]));
+    const sortedSentences = selected
+      .filter((sentence, index, all) => all.findIndex((item) => item.id === sentence.id) === index)
+      .slice()
+      .sort((a, b) => (sentenceOrder.get(a.id) ?? 0) - (sentenceOrder.get(b.id) ?? 0));
+    const firstSentence = sortedSentences[0];
+    const lastSentence = sortedSentences.at(-1);
+    if (!firstSentence || !lastSentence) return;
+
+    const now = new Date().toISOString();
+    const alreadySaved = state.focusPassages.some(
+      (item) => item.start_sentence_id === firstSentence.id && item.end_sentence_id === lastSentence.id
+    );
+    const focus: FocusPassage = {
+      id: `focus-${Date.now()}`,
+      classic_id: "liaofan",
+      start_sentence_id: firstSentence.id,
+      end_sentence_id: lastSentence.id,
+      created_at: now
+    };
+    setSelectedFocusSectionId(firstSentence.section_id);
+    setState((current) => ({
+      ...current,
+      focusPassages: alreadySaved ? current.focusPassages : [focus, ...current.focusPassages],
+      focusProgressBySection: {
+        ...current.focusProgressBySection,
+        [firstSentence.section_id]: current.focusProgressBySection[firstSentence.section_id] ?? {
+          ...defaultSectionProgress,
+          section_id: firstSentence.section_id,
+          total_repeat_count: 0,
+          days_practiced: 0,
+          mastery: "初见"
+        }
+      }
+    }));
+  }
+
+  function repeatFocusSection(sectionId: string) {
+    const now = new Date().toISOString();
+    setState((current) => {
+      const existing =
+        current.focusProgressBySection[sectionId] ??
+        ({
+          ...defaultSectionProgress,
+          section_id: sectionId,
+          total_repeat_count: 0,
+          days_practiced: 0,
+          mastery: "初见"
+        } satisfies SectionProgress);
+      const repeatCount = existing.total_repeat_count + 1;
+      return {
+        ...current,
+        focusProgressBySection: {
+          ...current.focusProgressBySection,
+          [sectionId]: {
+            ...existing,
+            independent_read_count: existing.independent_read_count + 1,
+            total_repeat_count: repeatCount,
+            mastery: getMastery(repeatCount, existing.days_practiced),
+            last_read_at: now
+          }
+        }
+      };
+    });
+  }
+
+  function openLatestFocusPassage() {
+    const latest = state.focusPassages[0];
+    if (!latest) return;
+    const startSentence = liaofanSentences.find((sentence) => sentence.id === latest.start_sentence_id);
+    setSelectedFocusSectionId(startSentence?.section_id ?? selectedFocusSectionId);
+    setScreen("focus");
+  }
+
+  const appClassName = clsx(
+    "min-h-screen",
+    state.preferences.theme === "dark" && "dark-app bg-[#1f2722] text-[#f4f0e7]"
+  );
+
+  return (
+    <main className={appClassName}>
+      <div className="mx-auto flex min-h-screen w-full max-w-[720px] flex-col px-4 pb-24 pt-5 sm:px-6">
+        {screen === "reader" ? (
+          <ContinuousReader
+            activeSentenceId={activeSentenceId}
+            addActiveSecond={addActiveSecond}
+            currentCycleNo={state.currentCycleNo}
+            currentPageIndex={currentPageIndex}
+            onAddFocus={addFocusSentences}
+            onBack={() => setScreen("main")}
+            onCompleteCycle={completeCycle}
+            onJumpToPage={jumpToPage}
+            onSavePosition={savePosition}
+            pages={pages}
+            preferences={state.preferences}
+            progressPercent={progressPercent}
+            todayActiveSeconds={state.todayActiveSeconds}
+            updatePreferences={updatePreferences}
+            setActiveSentenceId={setActiveSentenceId}
+          />
+        ) : screen === "cycle-complete" && cycleJustCompleted ? (
+          <CycleCompleteScreen
+            cycle={cycleJustCompleted}
+            onContinue={() => setScreen("reader")}
+            onExit={() => setScreen("main")}
+          />
+        ) : screen === "focus" ? (
+          <FocusReadingView
+            onBack={() => setScreen("reader")}
+            onRepeat={() => repeatFocusSection(selectedFocusSectionId)}
+            progress={state.focusProgressBySection[selectedFocusSectionId] ?? defaultSectionProgress}
+            sectionId={selectedFocusSectionId}
+          />
+        ) : (
+          <>
+            <header className="mb-5 flex items-center justify-between">
+              <div>
+                <p className="text-sm text-muted">经典内化</p>
+                <h1 className="mt-1 text-2xl font-semibold tracking-[0]">熟读经典，让理解自然发生</h1>
+              </div>
+            </header>
+
+            {activeTab === "today" && (
+              <TodayView
+                currentChapter={currentChapter}
+                currentCycleNo={state.currentCycleNo}
+                currentSentenceText={currentPage.sentences[0]?.text ?? ""}
+                fullReadCount={state.fullReadCount}
+                onStart={() => setScreen("reader")}
+                progressPercent={progressPercent}
+                streakDays={state.streakDays}
+                todayActiveSeconds={state.todayActiveSeconds}
+              />
+            )}
+            {activeTab === "classic" && (
+              <ClassicView
+                chapterProgress={getChapterProgress(pages, currentPageIndex)}
+                currentChapter={currentChapter}
+                currentChapterId={currentChapter.id}
+                currentCycleNo={state.currentCycleNo}
+                fullReadCount={state.fullReadCount}
+                onJumpChapter={(chapterId) => {
+                  const targetPageIndex = pages.findIndex((page) => page.chapterId === chapterId);
+                  jumpToPage(Math.max(0, targetPageIndex));
+                  setScreen("reader");
+                }}
+                onStart={() => setScreen("reader")}
+                progressPercent={progressPercent}
+              />
+            )}
+            {activeTab === "journey" && (
+              <JourneyView
+                chapterProgress={getChapterProgress(pages, currentPageIndex)}
+                cycles={state.cycles}
+                currentCycleNo={state.currentCycleNo}
+                dailyActiveSeconds={state.dailyActiveSeconds}
+                progressPercent={progressPercent}
+                fullReadCount={state.fullReadCount}
+                streakDays={state.streakDays}
+                totalActiveSeconds={state.totalActiveSeconds}
+              />
+            )}
+            {activeTab === "mine" && (
+              <MineView
+                focusCount={state.focusPassages.length}
+                onClearHistory={clearReadingHistory}
+                onOpenLatestFocus={openLatestFocusPassage}
+                preferences={state.preferences}
+                streakDays={state.streakDays}
+                totalActiveSeconds={state.totalActiveSeconds}
+                updatePreferences={updatePreferences}
+              />
+            )}
+
+            <BottomNav activeTab={activeTab} setActiveTab={setActiveTab} />
+          </>
+        )}
+      </div>
+    </main>
+  );
+}
+
+function TodayView({
+  currentChapter,
+  currentCycleNo,
+  currentSentenceText,
+  fullReadCount,
+  onStart,
+  progressPercent,
+  streakDays,
+  todayActiveSeconds
+}: {
+  currentChapter: { subtitle: string; title: string };
+  currentCycleNo: number;
+  currentSentenceText: string;
+  fullReadCount: number;
+  onStart: () => void;
+  progressPercent: number;
+  streakDays: number;
+  todayActiveSeconds: number;
+}) {
+  const cycleLabel = fullReadCount > 0 ? `第 ${currentCycleNo} 遍` : `第 ${currentCycleNo} 遍进行中`;
+  return (
+    <section className="space-y-3 pb-6">
+      <div className="rounded-lg border border-line bg-card p-5 shadow-calm">
+        <p className="text-sm text-muted">今日诵读</p>
+        <h2 className="mt-2 text-2xl font-semibold">{liaofanClassic.title}</h2>
+        <p className="mt-2 text-muted">
+          当前：{currentChapter.title} · {currentChapter.subtitle}
+        </p>
+        <p className="mt-1 text-muted">继续：{currentChapter.subtitle} ·「{excerpt(currentSentenceText)}」</p>
+        <div className="mt-5 grid grid-cols-3 gap-3 border-t border-line pt-5">
+          <Metric label="今日相伴" value={todayActiveSeconds > 0 ? formatActiveDuration(todayActiveSeconds) : "还未开始"} />
+          <Metric label={cycleLabel} value={`${progressPercent}%`} />
+          <Metric label="同行" value={`${streakDays}天`} />
+        </div>
+        <button
+          className="mt-6 flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-moss/90 px-4 text-base font-medium text-white shadow-sm transition hover:bg-[#526459]"
+          onClick={onStart}
+        >
+          <BookOpen size={19} />
+          继续诵读
+        </button>
+        {fullReadCount > 0 ? <p className="mt-4 text-center text-sm text-muted">已完整诵读 {fullReadCount} 遍</p> : null}
+      </div>
+
+      <div className="min-h-[176px] rounded-lg border border-line bg-card/80 p-6">
+        <p className="flex items-center gap-2 text-sm font-medium text-moss">
+          <Sparkles size={16} />
+          今天只需要继续
+        </p>
+        <p className="mt-3 max-w-[560px] leading-8 text-muted">
+          不必赶进度，也不必完成几遍。读到哪里，就与经典相伴到哪里。
+        </p>
+      </div>
+    </section>
+  );
+}
+
+function ContinuousReader({
+  activeSentenceId,
+  addActiveSecond,
+  currentCycleNo,
+  currentPageIndex,
+  onAddFocus,
+  onBack,
+  onCompleteCycle,
+  onJumpToPage,
+  onSavePosition,
+  pages,
+  preferences,
+  progressPercent,
+  setActiveSentenceId,
+  todayActiveSeconds,
+  updatePreferences
+}: {
+  activeSentenceId: string | null;
+  addActiveSecond: () => void;
+  currentCycleNo: number;
+  currentPageIndex: number;
+  onAddFocus: (sentences: Sentence[]) => void;
+  onBack: () => void;
+  onCompleteCycle: () => void;
+  onJumpToPage: (pageIndex: number) => void;
+  onSavePosition: (pageIndex: number) => void;
+  pages: ReadingPage[];
+  preferences: UserPreferences;
+  progressPercent: number;
+  setActiveSentenceId: (sentenceId: string | null) => void;
+  todayActiveSeconds: number;
+  updatePreferences: (next: Partial<UserPreferences>) => void;
+}) {
+  const [activeReadingMode, setActiveReadingMode] = useState<ImmersiveReadingMode>("SELF_READ");
+  const [modePanelOpen, setModePanelOpen] = useState(false);
+  const [topPanel, setTopPanel] = useState<ReaderTopPanel>(null);
+  const [selectionMode, setSelectionMode] = useState(false);
+  const [selectedSentenceIds, setSelectedSentenceIds] = useState<string[]>([]);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [readerNotice, setReaderNotice] = useState<string | null>(null);
+  const [speechMessage, setSpeechMessage] = useState<string | null>(null);
+  const [followAutoNext, setFollowAutoNext] = useState(false);
+  const [followCursor, setFollowCursor] = useState({ pageIndex: currentPageIndex, sentenceIndex: 0 });
+  const [recordingMessage, setRecordingMessage] = useState<string | null>(null);
+  const [recordingMode, setRecordingMode] = useState<RecordableReadingMode | null>(null);
+  const [recordingResult, setRecordingResult] = useState<RecordingResult | null>(null);
+  const [recordingSeconds, setRecordingSeconds] = useState(0);
+  const [recordingStartedAt, setRecordingStartedAt] = useState<number | null>(null);
+  const [touchStartX, setTouchStartX] = useState<number | null>(null);
+  const followAutoNextRef = useRef(followAutoNext);
+  const followCursorRef = useRef(followCursor);
+  const lastActivityRef = useRef(Date.now());
+  const modePanelRef = useRef<HTMLDivElement | null>(null);
+  const noticeTimerRef = useRef<number | null>(null);
+  const recordingProviderRef = useRef(new WebMediaRecorderProvider());
+  const recordingSessionRef = useRef<RecordingSession | null>(null);
+  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
+  const followPauseTimerRef = useRef<number | null>(null);
+  const speechStartTimerRef = useRef<number | null>(null);
+  const currentPage = pages[currentPageIndex] ?? pages[0]!;
+  const chapter = liaofanChapters.find((item) => item.id === currentPage.chapterId) ?? liaofanChapters[0]!;
+  const activeSentenceIndex = activeSentenceId
+    ? currentPage.sentences.findIndex((sentence) => sentence.id === activeSentenceId)
+    : -1;
+  const chapterProgress = getChapterProgress(pages, currentPageIndex);
+  const displayMode = getDisplayMode(preferences);
+  const selectedSentences = currentPage.sentences.filter((sentence) => selectedSentenceIds.includes(sentence.id));
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      if (document.visibilityState !== "visible") return;
+      if (Date.now() - lastActivityRef.current > ACTIVE_READING_WINDOW_MS) return;
+      addActiveSecond();
+    }, 1000);
+
+    const saveOnVisibilityChange = () => {
+      if (document.visibilityState === "hidden") onSavePosition(currentPageIndex);
+    };
+    document.addEventListener("visibilitychange", saveOnVisibilityChange);
+    return () => {
+      window.clearInterval(interval);
+      document.removeEventListener("visibilitychange", saveOnVisibilityChange);
+    };
+  }, [addActiveSecond, currentPageIndex, onSavePosition]);
+
+  useEffect(() => {
+    return () => {
+      window.speechSynthesis?.cancel();
+      utteranceRef.current = null;
+      if (speechStartTimerRef.current) window.clearTimeout(speechStartTimerRef.current);
+      if (followPauseTimerRef.current) window.clearTimeout(followPauseTimerRef.current);
+      if (noticeTimerRef.current) window.clearTimeout(noticeTimerRef.current);
+      recordingSessionRef.current?.discard();
+    };
+  }, []);
+
+  useEffect(() => {
+    followCursorRef.current = followCursor;
+  }, [followCursor]);
+
+  useEffect(() => {
+    followAutoNextRef.current = followAutoNext;
+  }, [followAutoNext]);
+
+  useEffect(() => {
+    const nextCursor = { pageIndex: currentPageIndex, sentenceIndex: 0 };
+    followCursorRef.current = nextCursor;
+    setFollowCursor(nextCursor);
+  }, [currentPageIndex]);
+
+  useEffect(() => {
+    if (!modePanelOpen && !selectionMode) return;
+    const target = modePanelRef.current;
+    if (!target) return;
+    window.requestAnimationFrame(() => {
+      const rect = target.getBoundingClientRect();
+      const margin = 18;
+      if (rect.bottom > window.innerHeight - margin || rect.top < margin) {
+        target.scrollIntoView({ behavior: "smooth", block: "end" });
+      }
+    });
+  }, [activeReadingMode, modePanelOpen, selectionMode]);
+
+  useEffect(() => {
+    if (!recordingStartedAt) return;
+    const timer = window.setInterval(() => {
+      setRecordingSeconds(Math.max(1, Math.floor((Date.now() - recordingStartedAt) / 1000)));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [recordingStartedAt]);
+
+  useEffect(() => {
+    return () => {
+      if (recordingResult?.localUrl) URL.revokeObjectURL(recordingResult.localUrl);
+    };
+  }, [recordingResult]);
+
+  function markActivity() {
+    lastActivityRef.current = Date.now();
+  }
+
+  function showReaderNotice(message: string) {
+    setReaderNotice(message);
+    if (noticeTimerRef.current) window.clearTimeout(noticeTimerRef.current);
+    noticeTimerRef.current = window.setTimeout(() => setReaderNotice(null), 1800);
+  }
+
+  function stopSpeech() {
+    window.speechSynthesis?.cancel();
+    utteranceRef.current = null;
+    if (speechStartTimerRef.current) window.clearTimeout(speechStartTimerRef.current);
+    if (followPauseTimerRef.current) window.clearTimeout(followPauseTimerRef.current);
+    setIsPlaying(false);
+    setActiveSentenceId(null);
+  }
+
+  function goToPage(nextPageIndex: number) {
+    markActivity();
+    stopSpeech();
+    setSpeechMessage(null);
+    setSelectionMode(false);
+    setSelectedSentenceIds([]);
+    if (nextPageIndex < 0) return;
+    if (nextPageIndex >= pages.length) {
+      onCompleteCycle();
+      return;
+    }
+    onSavePosition(nextPageIndex);
+  }
+
+  function handleReaderClick(event: React.MouseEvent<HTMLElement>) {
+    const target = event.target as HTMLElement;
+    if (target.closest("[data-reader-control='true']")) return;
+    if (selectionMode) return;
+    const ratio = event.clientX / window.innerWidth;
+    if (ratio < 0.33) {
+      goToPage(currentPageIndex - 1);
+      return;
+    }
+    if (ratio > 0.67) {
+      goToPage(currentPageIndex + 1);
+      return;
+    }
+    markActivity();
+    setTopPanel(null);
+    setModePanelOpen((open) => !open);
+  }
+
+  function handleTouchEnd(event: React.TouchEvent<HTMLElement>) {
+    if (touchStartX === null) return;
+    const delta = event.changedTouches[0]!.clientX - touchStartX;
+    setTouchStartX(null);
+    if (Math.abs(delta) < 48) return;
+    goToPage(delta < 0 ? currentPageIndex + 1 : currentPageIndex - 1);
+  }
+
+  function playFromPage(
+    follow = false,
+    singlePage = false,
+    startPageIndex = currentPageIndex,
+    startSentenceIndex = 0,
+    onSentenceFinished?: () => void
+  ) {
+    markActivity();
+    if (typeof window === "undefined" || !("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+      setSpeechMessage("当前浏览器暂不支持朗读。");
+      setIsPlaying(false);
+      return;
+    }
+    stopSpeech();
+    setSpeechMessage(null);
+    let pageIndex = startPageIndex;
+    let sentenceIndex = startSentenceIndex;
+
+    const selectVoice = () => {
+      const voices = window.speechSynthesis.getVoices();
+      return (
+        voices.find((voice) => voice.lang.toLowerCase() === "zh-cn") ??
+        voices.find((voice) => voice.lang.toLowerCase().startsWith("zh")) ??
+        null
+      );
+    };
+
+    const speakUtterance = (utterance: SpeechSynthesisUtterance) => {
+      window.speechSynthesis.resume();
+      window.speechSynthesis.speak(utterance);
+      if (speechStartTimerRef.current) window.clearTimeout(speechStartTimerRef.current);
+      speechStartTimerRef.current = window.setTimeout(() => {
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) return;
+        setIsPlaying(false);
+        setActiveSentenceId(null);
+        setSpeechMessage("系统朗读没有启动，请确认浏览器声音权限和设备音量后再试。");
+      }, 1200);
+    };
+
+    const speakNext = () => {
+      const page = pages[pageIndex];
+      const sentence = page?.sentences[sentenceIndex];
+      if (!page || !sentence) {
+        setIsPlaying(false);
+        setActiveSentenceId(null);
+        return;
+      }
+      if (pageIndex !== currentPageIndex) onSavePosition(pageIndex);
+      setActiveSentenceId(sentence.id);
+      const utterance = new SpeechSynthesisUtterance(sentence.text);
+      utteranceRef.current = utterance;
+      utterance.lang = "zh-CN";
+      utterance.rate = preferences.playback_speed;
+      utterance.pitch = 0.9;
+      utterance.volume = 1;
+      const voice = selectVoice();
+      if (voice) utterance.voice = voice;
+      utterance.onstart = () => {
+        if (speechStartTimerRef.current) window.clearTimeout(speechStartTimerRef.current);
+        setIsPlaying(true);
+        setSpeechMessage(null);
+      };
+      utterance.onend = () => {
+        if (speechStartTimerRef.current) window.clearTimeout(speechStartTimerRef.current);
+        utteranceRef.current = null;
+        if (follow) {
+          setIsPlaying(false);
+          onSentenceFinished?.();
+          return;
+        }
+        sentenceIndex += 1;
+        if (sentenceIndex >= page.sentences.length) {
+          if (singlePage) {
+            setIsPlaying(false);
+            setActiveSentenceId(null);
+            return;
+          }
+          pageIndex += 1;
+          sentenceIndex = 0;
+          if (pageIndex >= pages.length) {
+            setIsPlaying(false);
+            onCompleteCycle();
+            return;
+          }
+        }
+        speakNext();
+      };
+      utterance.onerror = () => {
+        if (speechStartTimerRef.current) window.clearTimeout(speechStartTimerRef.current);
+        utteranceRef.current = null;
+        setIsPlaying(false);
+        setActiveSentenceId(null);
+        setSpeechMessage("朗读没有正常开始，请确认浏览器声音已开启后再试。");
+      };
+      setIsPlaying(true);
+      speakUtterance(utterance);
+    };
+
+    speakNext();
+  }
+
+  function setFollowCursorPosition(position: { pageIndex: number; sentenceIndex: number }) {
+    followCursorRef.current = position;
+    setFollowCursor(position);
+  }
+
+  function getNextFollowPosition(position = followCursorRef.current) {
+    const page = pages[position.pageIndex];
+    if (!page) return null;
+    if (position.sentenceIndex + 1 < page.sentences.length) {
+      return { pageIndex: position.pageIndex, sentenceIndex: position.sentenceIndex + 1 };
+    }
+    if (position.pageIndex + 1 < pages.length) {
+      return { pageIndex: position.pageIndex + 1, sentenceIndex: 0 };
+    }
+    return null;
+  }
+
+  function handleFollowSentenceFinished() {
+    if (!followAutoNextRef.current) return;
+    if (followPauseTimerRef.current) window.clearTimeout(followPauseTimerRef.current);
+    followPauseTimerRef.current = window.setTimeout(() => advanceFollow(true), 2600);
+  }
+
+  function playFollowAt(position = followCursorRef.current) {
+    setFollowCursorPosition(position);
+    playFromPage(true, true, position.pageIndex, position.sentenceIndex, handleFollowSentenceFinished);
+  }
+
+  function advanceFollow(playAfterMove = false) {
+    const next = getNextFollowPosition();
+    if (!next) {
+      showReaderNotice("已经读到这一遍末尾");
+      setActiveSentenceId(null);
+      return;
+    }
+    setFollowCursorPosition(next);
+    onSavePosition(next.pageIndex);
+    if (playAfterMove) {
+      window.setTimeout(() => playFollowAt(next), 0);
+    } else {
+      setActiveSentenceId(null);
+    }
+  }
+
+  function handleReadingModeClick(mode: ImmersiveReadingMode) {
+    markActivity();
+    setTopPanel(null);
+    setSelectionMode(false);
+    setSelectedSentenceIds([]);
+    setSpeechMessage(null);
+    if (activeReadingMode === mode) {
+      setModePanelOpen((open) => !open);
+      return;
+    }
+    setActiveReadingMode(mode);
+    setModePanelOpen(true);
+    if (mode === "FOLLOW_READ") {
+      setFollowCursorPosition({ pageIndex: currentPageIndex, sentenceIndex: 0 });
+    }
+  }
+
+  async function startRecording(mode: RecordableReadingMode) {
+    markActivity();
+    setRecordingMessage(null);
+    if (recordingMode && recordingMode !== mode) {
+      setRecordingMessage("请先结束当前记录。");
+      return;
+    }
+    if (!recordingProviderRef.current.isSupported()) {
+      setRecordingMessage("当前浏览器暂不支持录音。");
+      return;
+    }
+    try {
+      if (recordingResult?.localUrl) URL.revokeObjectURL(recordingResult.localUrl);
+      setRecordingResult(null);
+      const session = await recordingProviderRef.current.start();
+      recordingSessionRef.current = session;
+      setRecordingMode(mode);
+      setRecordingStartedAt(session.startedAt);
+      setRecordingSeconds(1);
+    } catch {
+      setRecordingMessage("无法开启记录，请确认麦克风权限。");
+    }
+  }
+
+  async function stopRecording() {
+    const session = recordingSessionRef.current;
+    if (!session) return;
+    recordingSessionRef.current = null;
+    setRecordingStartedAt(null);
+    setRecordingMode(null);
+    try {
+      const result = await session.stop();
+      setRecordingResult(result);
+      setRecordingSeconds(result.durationSeconds);
+    } catch {
+      setRecordingMessage("这次记录没有保存成功。");
+    }
+  }
+
+  function deleteRecording() {
+    if (recordingResult?.localUrl) URL.revokeObjectURL(recordingResult.localUrl);
+    setRecordingResult(null);
+    setRecordingMessage(null);
+  }
+
+  function toggleSentenceSelection(sentence: Sentence) {
+    setSelectedSentenceIds((current) =>
+      current.includes(sentence.id) ? current.filter((id) => id !== sentence.id) : [...current, sentence.id]
+    );
+  }
+
+  function finishSentenceSelection() {
+    if (!selectedSentences.length) return;
+    onAddFocus(selectedSentences);
+    setSelectionMode(false);
+    setSelectedSentenceIds([]);
+    showReaderNotice("已加入熟读");
+  }
+
+  function renderRecordingControls(mode: RecordableReadingMode) {
+    const isCurrentRecording = recordingMode === mode;
+    const isBlockedByOtherRecording = Boolean(recordingMode && recordingMode !== mode);
+    return (
+      <div className="rounded-lg border border-line bg-[#fffdf8] p-3">
+        <div className="flex min-h-11 items-center justify-between gap-3">
+          <div>
+            <p className="text-sm font-medium text-ink">记录声音</p>
+            <p className="mt-1 text-xs text-muted">只保存本次声音，不做评分。</p>
+          </div>
+          <button
+            className={clsx(
+              "h-11 min-w-[92px] rounded-full border px-4 text-sm transition disabled:opacity-50",
+              isCurrentRecording ? "border-moss bg-moss/90 text-white" : "border-line text-moss"
+            )}
+            disabled={isBlockedByOtherRecording}
+            onClick={() => {
+              if (isCurrentRecording) {
+                void stopRecording();
+              } else {
+                void startRecording(mode);
+              }
+            }}
+            type="button"
+          >
+            {isCurrentRecording ? "结束" : "开启"}
+          </button>
+        </div>
+        {isCurrentRecording ? (
+          <p className="mt-3 flex items-center gap-2 text-sm text-moss">
+            <span className="size-2 rounded-full bg-moss" />
+            记录中 {formatClock(recordingSeconds)}
+          </p>
+        ) : null}
+        {recordingResult ? (
+          <div className="mt-3 space-y-3 rounded-lg bg-[#f5f2ea] p-3">
+            <audio className="w-full" controls src={recordingResult.localUrl} />
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                className="h-10 rounded-lg border border-line text-sm text-moss"
+                onClick={() => showReaderNotice("已保留本次声音")}
+                type="button"
+              >
+                保存
+              </button>
+              <button className="h-10 rounded-lg border border-line text-sm text-muted" onClick={deleteRecording} type="button">
+                删除
+              </button>
+            </div>
+          </div>
+        ) : null}
+        {recordingMessage ? <p className="mt-2 text-sm leading-6 text-muted">{recordingMessage}</p> : null}
+      </div>
+    );
+  }
+
+  const readingModes: Array<{ icon: ReactNode; label: string; mode: ImmersiveReadingMode }> = [
+    { icon: <BookOpen size={17} />, label: "自读", mode: "SELF_READ" },
+    { icon: <Mic size={17} />, label: "跟读", mode: "FOLLOW_READ" },
+    { icon: <Headphones size={17} />, label: "听诵", mode: "LISTEN" }
+  ];
+
+  return (
+    <section
+      className="relative -mx-4 -mb-24 -mt-5 flex h-[100dvh] min-h-0 flex-col overflow-hidden bg-paper px-5 pb-4 pt-5 sm:-mx-6 sm:px-8"
+      onClick={handleReaderClick}
+      onTouchEnd={handleTouchEnd}
+      onTouchStart={(event) => setTouchStartX(event.touches[0]?.clientX ?? null)}
+    >
+      <header
+        className="grid shrink-0 grid-cols-[84px_1fr_84px] items-start gap-2 text-sm text-muted"
+        data-reader-control="true"
+      >
+        <button className="flex h-11 items-center gap-1 rounded-full px-1" data-reader-control="true" onClick={onBack}>
+          <ChevronLeft size={18} />
+          退出
+        </button>
+        <div className="min-w-0 text-center">
+          <p className="truncate text-base font-medium text-ink">{liaofanClassic.title} · {chapter.subtitle}</p>
+          <p className="mt-1 text-xs">第 {currentCycleNo} 遍 · {progressPercent}%</p>
+        </div>
+        <div className="flex justify-end gap-1">
+          <button
+            aria-label="文字设置"
+            className={clsx("grid size-11 place-items-center rounded-full", topPanel === "text" ? "bg-moss/90 text-white" : "text-moss")}
+            onClick={() => {
+              markActivity();
+              setModePanelOpen(false);
+              setTopPanel((panel) => (panel === "text" ? null : "text"));
+            }}
+            type="button"
+          >
+            <span className="text-sm font-semibold tracking-[0]">Aa</span>
+          </button>
+          <button
+            aria-label="更多"
+            className={clsx(
+              "grid size-11 place-items-center rounded-full",
+              topPanel === "more" || topPanel === "toc" ? "bg-moss/90 text-white" : "text-moss"
+            )}
+            onClick={() => {
+              markActivity();
+              setModePanelOpen(false);
+              setTopPanel((panel) => (panel === "more" ? null : "more"));
+            }}
+            type="button"
+          >
+            <MoreHorizontal size={20} />
+          </button>
+        </div>
+      </header>
+
+      {topPanel ? (
+        <div className="absolute left-5 right-5 top-[76px] z-30 sm:left-8 sm:right-8" data-reader-control="true">
+          <ReaderPanelContainer dataReaderControl>
+            {topPanel === "text" ? (
+              <div className="space-y-3">
+                <ReaderOptionGrid
+                  label="拼音"
+                  onChange={(value) => updatePreferences({ pinyin_mode: value as PinyinMode })}
+                  options={[
+                    ["pinyin", "开"],
+                    ["original", "关"]
+                  ]}
+                  value={displayMode}
+                />
+                <ReaderOptionGrid
+                  label="字号"
+                  onChange={(value) => updatePreferences({ font_size: value as UserPreferences["font_size"] })}
+                  options={[
+                    ["small", "小"],
+                    ["comfortable", "舒适"],
+                    ["large", "大"]
+                  ]}
+                  value={preferences.font_size === "extra" ? "large" : preferences.font_size}
+                />
+                <ReaderOptionGrid
+                  label="行距"
+                  onChange={(value) => updatePreferences({ line_spacing: value as UserPreferences["line_spacing"] })}
+                  options={[
+                    ["compact", "紧凑"],
+                    ["comfortable", "舒适"],
+                    ["wide", "宽松"]
+                  ]}
+                  value={preferences.line_spacing}
+                />
+              </div>
+            ) : topPanel === "more" ? (
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  className="flex h-11 items-center justify-center gap-2 rounded-lg border border-line text-sm text-moss"
+                  onClick={() => {
+                    markActivity();
+                    setTopPanel(null);
+                    setSelectionMode(true);
+                    setSelectedSentenceIds([]);
+                    setModePanelOpen(false);
+                  }}
+                  type="button"
+                >
+                  <Star size={17} />
+                  选句熟读
+                </button>
+                <button
+                  className="flex h-11 items-center justify-center gap-2 rounded-lg border border-line text-sm text-moss"
+                  onClick={() => {
+                    markActivity();
+                    setTopPanel("toc");
+                  }}
+                  type="button"
+                >
+                  <List size={17} />
+                  目录
+                </button>
+              </div>
+            ) : (
+              <div className="space-y-2">
+                {liaofanChapters.map((item, index) => {
+                  const targetPageIndex = pages.findIndex((page) => page.chapterId === item.id);
+                  const isCurrent = item.id === chapter.id;
+                  return (
+                    <button
+                      className="flex h-12 w-full items-center justify-between rounded-lg border border-line px-4 text-left text-sm"
+                      key={item.id}
+                      onClick={() => {
+                        if (targetPageIndex >= 0) onJumpToPage(targetPageIndex);
+                        setTopPanel(null);
+                      }}
+                      type="button"
+                    >
+                      <span className={isCurrent ? "text-moss" : "text-ink"}>{item.subtitle}</span>
+                      <span className="text-muted">{isCurrent ? "当前" : `${chapterProgress[index] ?? 0}%`}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </ReaderPanelContainer>
+        </div>
+      ) : null}
+
+      <article className={clsx("flex min-h-0 flex-1 overflow-hidden py-4", selectionMode ? "items-start" : "items-center")}>
+        <div className="max-h-full w-full overflow-hidden transition duration-200">
+          <PinyinText
+            activeSentenceIndex={activeSentenceIndex}
+            fontSize={preferences.font_size}
+            lineSpacing={preferences.line_spacing}
+            mode={displayMode}
+            onSelectSentence={toggleSentenceSelection}
+            selectableSentenceIds={selectionMode ? currentPage.sentenceIds : []}
+            selectedSentenceIds={selectedSentenceIds}
+            sentences={currentPage.sentences}
+            variant="immersive"
+          />
+        </div>
+      </article>
+
+      <footer className="shrink-0 border-t border-line/70 pt-3 text-xs text-muted" data-reader-control="true">
+        <div className="flex items-center justify-between">
+          <span>{currentPageIndex + 1} / {pages.length}</span>
+          <span>今日 {formatActiveDuration(todayActiveSeconds)}</span>
+          <span>{chapter.subtitle}</span>
+        </div>
+        <div className="mt-3 h-px rounded-full bg-[#e8e4da]">
+          <div className="h-px rounded-full bg-moss/60" style={{ minWidth: progressPercent > 0 ? 14 : 0, width: `${progressPercent}%` }} />
+        </div>
+      </footer>
+
+      <div className="mt-3 shrink-0 rounded-full border border-line bg-card/85 p-1.5 shadow-sm backdrop-blur" data-reader-control="true">
+        <div className="grid grid-cols-3 gap-1">
+          {readingModes.map((item) => (
+            <button
+              className={clsx(
+                "flex h-11 min-w-0 items-center justify-center gap-2 rounded-full px-2 text-sm transition",
+                activeReadingMode === item.mode ? "bg-moss/90 text-white" : "text-moss"
+              )}
+              key={item.mode}
+              onClick={() => handleReadingModeClick(item.mode)}
+              type="button"
+            >
+              {item.icon}
+              {item.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {readerNotice ? (
+        <div className="pointer-events-none fixed inset-x-0 bottom-28 z-40 mx-auto w-fit rounded-full border border-line bg-card/95 px-4 py-2 text-sm text-moss shadow-calm">
+          {readerNotice}
+        </div>
+      ) : null}
+
+      {selectionMode ? (
+        <ReaderPanelContainer className="mt-2 shrink-0" dataReaderControl ref={modePanelRef}>
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-sm text-muted">已选择 {selectedSentenceIds.length} 句</p>
+            <div className="flex gap-2">
+              <button
+                className="flex h-10 items-center gap-1 rounded-lg bg-moss/90 px-3 text-sm text-white disabled:opacity-45"
+                disabled={selectedSentenceIds.length === 0}
+                onClick={finishSentenceSelection}
+                type="button"
+              >
+                <Check size={16} />
+                加入熟读
+              </button>
+              <button
+                className="h-10 rounded-lg border border-line px-3 text-sm text-muted"
+                onClick={() => {
+                  setSelectionMode(false);
+                  setSelectedSentenceIds([]);
+                }}
+                type="button"
+              >
+                取消
+              </button>
+            </div>
+          </div>
+        </ReaderPanelContainer>
+      ) : modePanelOpen ? (
+        <ReaderPanelContainer className="mt-2 shrink-0" dataReaderControl ref={modePanelRef}>
+          {activeReadingMode === "SELF_READ" ? (
+            <div className="space-y-3">
+              <p className="text-sm leading-6 text-muted">自读时不播放声音。读完这一页，可从右侧翻到下一页继续。</p>
+              {renderRecordingControls("SELF_READ")}
+            </div>
+          ) : activeReadingMode === "FOLLOW_READ" ? (
+            <div className="space-y-3">
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  className="flex h-11 items-center justify-center gap-2 rounded-lg bg-moss/90 text-sm text-white"
+                  onClick={() => playFollowAt()}
+                  type="button"
+                >
+                  <Play size={17} />
+                  开始跟读
+                </button>
+                <button className="h-11 rounded-lg border border-line text-sm text-moss" onClick={() => advanceFollow(true)} type="button">
+                  下一句
+                </button>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  className={clsx(
+                    "h-10 rounded-lg border text-sm",
+                    !followAutoNext ? "border-moss bg-[#eef1ea] text-moss" : "border-line text-muted"
+                  )}
+                  onClick={() => setFollowAutoNext(false)}
+                  type="button"
+                >
+                  手动下一句
+                </button>
+                <button
+                  className={clsx(
+                    "h-10 rounded-lg border text-sm",
+                    followAutoNext ? "border-moss bg-[#eef1ea] text-moss" : "border-line text-muted"
+                  )}
+                  onClick={() => setFollowAutoNext(true)}
+                  type="button"
+                >
+                  自动下一句
+                </button>
+              </div>
+              <ReaderOptionGrid
+                label="语速"
+                onChange={(value) => updatePreferences({ playback_speed: Number(value) as 0.8 | 1 | 1.2 })}
+                options={[
+                  ["0.8", "0.8x"],
+                  ["1", "1.0x"],
+                  ["1.2", "1.2x"]
+                ]}
+                value={String(preferences.playback_speed)}
+              />
+              {renderRecordingControls("FOLLOW_READ")}
+              {speechMessage ? <p className="text-sm leading-6 text-muted">{speechMessage}</p> : null}
+            </div>
+          ) : (
+            <div className="space-y-3">
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  className="flex h-11 items-center justify-center gap-2 rounded-lg bg-moss/90 text-sm text-white"
+                  onClick={() => playFromPage(false, true)}
+                  type="button"
+                >
+                  <Play size={17} />
+                  听当前页
+                </button>
+                <button
+                  className="flex h-11 items-center justify-center gap-2 rounded-lg border border-line text-sm text-moss"
+                  onClick={() => playFromPage(false)}
+                  type="button"
+                >
+                  <Headphones size={17} />
+                  从这里连续听
+                </button>
+              </div>
+              <ReaderOptionGrid
+                label="语速"
+                onChange={(value) => updatePreferences({ playback_speed: Number(value) as 0.8 | 1 | 1.2 })}
+                options={[
+                  ["0.8", "0.8x"],
+                  ["1", "1.0x"],
+                  ["1.2", "1.2x"]
+                ]}
+                value={String(preferences.playback_speed)}
+              />
+              {isPlaying ? (
+                <button className="flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-line text-sm text-muted" onClick={stopSpeech} type="button">
+                  <Pause size={17} />
+                  暂停
+                </button>
+              ) : null}
+              {speechMessage ? <p className="text-sm leading-6 text-muted">{speechMessage}</p> : null}
+            </div>
+          )}
+        </ReaderPanelContainer>
+      ) : null}
+    </section>
+  );
+}
+
+const readerPanelBaseClass = "rounded-lg border border-line bg-card/95 p-3 shadow-calm backdrop-blur";
+
+interface ReaderPanelContainerProps {
+  children: ReactNode;
+  className?: string;
+  dataReaderControl?: boolean;
+}
+
+const ReaderPanelContainer = forwardRef<HTMLDivElement, ReaderPanelContainerProps>(function ReaderPanelContainer(
+  { children, className, dataReaderControl },
+  ref
+) {
+  return (
+    <div className={clsx(readerPanelBaseClass, className)} data-reader-control={dataReaderControl ? "true" : undefined} ref={ref}>
+      {children}
+    </div>
+  );
+});
+
+function ReaderOptionGrid({
+  label,
+  onChange,
+  options,
+  value
+}: {
+  label: string;
+  onChange: (value: string) => void;
+  options: Array<[string, string]>;
+  value: string;
+}) {
+  return (
+    <div>
+      <p className="mb-2 text-xs text-muted">{label}</p>
+      <div className={clsx("grid gap-1 rounded-lg border border-line bg-[#fffdf8] p-1", options.length === 2 ? "grid-cols-2" : "grid-cols-3")}>
+        {options.map(([optionValue, optionLabel]) => (
+          <button
+            className={clsx("h-10 rounded-md text-sm", value === optionValue ? "bg-moss/90 text-white" : "text-muted")}
+            key={optionValue}
+            onClick={() => onChange(optionValue)}
+            type="button"
+          >
+            {optionLabel}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function formatClock(seconds: number) {
+  const minutes = Math.floor(seconds / 60)
+    .toString()
+    .padStart(2, "0");
+  const rest = Math.floor(seconds % 60)
+    .toString()
+    .padStart(2, "0");
+  return `${minutes}:${rest}`;
+}
+
+function CycleCompleteScreen({ cycle, onContinue, onExit }: { cycle: ReadingCycle; onContinue: () => void; onExit: () => void }) {
+  return (
+    <section className="flex min-h-screen flex-col justify-center">
+      <div className="rounded-lg border border-line bg-card p-6 text-center shadow-calm">
+        <p className="text-sm text-muted">{liaofanClassic.title}</p>
+        <h2 className="mt-3 text-2xl font-semibold">这一轮 · 读到末尾</h2>
+        <p className="mt-5 font-classic text-xl leading-9">读完不是结束，只是再次相遇的开始。</p>
+        <div className="mt-6 grid grid-cols-2 gap-3">
+          <button className="h-12 rounded-lg border border-line text-moss" onClick={onExit}>
+            今天先读到这里
+          </button>
+          <button className="h-12 rounded-lg bg-moss/90 text-white" onClick={onContinue}>
+            开始第 {cycle.cycle_no + 1} 遍
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ClassicView({
+  chapterProgress,
+  currentChapter,
+  currentChapterId,
+  currentCycleNo,
+  fullReadCount,
+  onJumpChapter,
+  onStart,
+  progressPercent
+}: {
+  chapterProgress: number[];
+  currentChapter: { subtitle: string; title: string };
+  currentChapterId: string;
+  currentCycleNo: number;
+  fullReadCount: number;
+  onJumpChapter: (chapterId: string) => void;
+  onStart: () => void;
+  progressPercent: number;
+}) {
+  return (
+    <section className="space-y-4">
+      <div className="rounded-lg border border-line bg-card p-5">
+        <p className="text-sm text-muted">正在诵读</p>
+        <h2 className="mt-2 text-2xl font-semibold">{liaofanClassic.title}</h2>
+        <p className="mt-2 leading-7 text-muted">《了凡四训》共四训。从上次停下的地方继续，读完一遍，再从头相遇。</p>
+        <div className="mt-5 grid grid-cols-2 gap-3 border-t border-line pt-5">
+          <Metric label="当前" value={currentChapter.subtitle} />
+          <Metric label={`第 ${currentCycleNo} 遍`} value={`${progressPercent}%`} />
+        </div>
+        <button className="mt-5 h-12 w-full rounded-lg bg-moss/90 text-white" onClick={onStart}>
+          继续诵读
+        </button>
+        {fullReadCount > 0 ? <p className="mt-3 text-center text-sm text-muted">已完整诵读 {fullReadCount} 遍</p> : null}
+      </div>
+
+      <div className="rounded-lg border border-line bg-card p-5">
+        <p className="mb-3 text-sm text-muted">四训目录</p>
+        <div className="space-y-2">
+          {liaofanChapters.map((chapter, index) => (
+            <button
+              className="flex h-12 w-full items-center justify-between rounded-lg border border-line px-4 text-left"
+              key={chapter.id}
+              onClick={() => onJumpChapter(chapter.id)}
+            >
+              <span>
+                {chapter.subtitle}
+                {chapter.id === currentChapterId ? <span className="ml-2 text-xs text-moss">当前</span> : null}
+              </span>
+              <span className="flex items-center gap-2 text-sm text-muted">
+                {chapterProgress[index] ?? 0}%
+                <ChevronRight size={17} />
+              </span>
+            </button>
+          ))}
+        </div>
+        <p className="mt-3 text-xs leading-5 text-muted">从目录跳读不会计入完整整本遍数。</p>
+      </div>
+
+      <div className="rounded-lg border border-line bg-card p-5">
+        <p className="mb-3 text-sm text-muted">即将开放</p>
+        <div className="grid grid-cols-2 gap-3">
+          {comingSoonClassics.map((title) => (
+            <div className="rounded-lg border border-line px-4 py-3 text-muted" key={title}>
+              {title}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function JourneyView({
+  chapterProgress,
+  cycles,
+  currentCycleNo,
+  dailyActiveSeconds,
+  progressPercent,
+  fullReadCount,
+  streakDays,
+  totalActiveSeconds
+}: {
+  chapterProgress: number[];
+  cycles: ReadingCycle[];
+  currentCycleNo: number;
+  dailyActiveSeconds: Record<string, number>;
+  progressPercent: number;
+  fullReadCount: number;
+  streakDays: number;
+  totalActiveSeconds: number;
+}) {
+  const dailyRecords = getDailyRecords(dailyActiveSeconds);
+
+  return (
+    <section className="space-y-4">
+      <div className="rounded-lg border border-line bg-card p-5">
+        <p className="text-sm text-muted">当前这一遍</p>
+        <p className="mt-2 text-3xl font-semibold">第 {currentCycleNo} 遍 · {progressPercent}%</p>
+        <div className="mt-4 h-1.5 rounded-full bg-[#e9e7df]">
+          <div className="h-1.5 rounded-full bg-moss" style={{ width: `${progressPercent}%` }} />
+        </div>
+      </div>
+
+      <div className="rounded-lg border border-line bg-card p-5">
+        <p className="text-sm text-muted">长期历程</p>
+        <p className="mt-2 text-3xl font-semibold">同行 {streakDays} 天</p>
+        <div className="mt-5 grid grid-cols-3 gap-3">
+          <Metric label="累计相伴" value={formatActiveDuration(totalActiveSeconds)} />
+          <Metric label="完整诵读" value={fullReadCount > 0 ? `${fullReadCount}遍` : "进行中"} />
+          <Metric label="连续" value={`${streakDays}天`} />
+        </div>
+      </div>
+
+      <div className="rounded-lg border border-line bg-card p-5">
+        <h2 className="font-medium">每日相伴</h2>
+        {dailyRecords.length ? (
+          <div className="mt-4 space-y-2">
+            {dailyRecords.slice(0, 14).map((record) => (
+              <div className="flex min-h-11 items-center justify-between rounded-lg border border-line bg-[#fffdf8] px-4 text-sm" key={record.date}>
+                <span>{formatDailyRecordDate(record.date)}</span>
+                <span className="font-medium text-ink">读了 {formatReadingMinutes(record.seconds)}</span>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="mt-3 leading-7 text-muted">还没有每日记录。开始诵读后，这里会留下日期和相伴时间。</p>
+        )}
+      </div>
+
+      <div className="rounded-lg border border-line bg-card p-5">
+        <h2 className="font-medium">四章进度</h2>
+        <div className="mt-4 space-y-4">
+          {liaofanChapters.map((chapter, index) => (
+            <div key={chapter.id}>
+              <div className="mb-2 flex items-center justify-between text-sm">
+                <span>{chapter.subtitle}</span>
+                <span className="text-muted">{chapterProgress[index] ?? 0}%</span>
+              </div>
+              <div className="h-2 rounded-full bg-[#e9e7df]">
+                <div className="h-2 rounded-full bg-moss" style={{ width: `${chapterProgress[index] ?? 0}%` }} />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="rounded-lg border border-line bg-card p-5">
+        <h2 className="font-medium">历次完整诵读</h2>
+        <div className="mt-4 space-y-2">
+          {cycles
+            .slice()
+            .sort((a, b) => a.cycle_no - b.cycle_no)
+            .map((cycle) => (
+              <div className="flex items-center justify-between rounded-lg border border-line bg-[#fffdf8] p-3 text-sm" key={cycle.id}>
+                <span>第 {cycle.cycle_no} 遍</span>
+                <span className="text-muted">
+                  {cycle.completed ? `${new Date(cycle.completed_at ?? "").toLocaleDateString("zh-CN")}完成` : `进行中 ${cycle.progress_percent}%`}
+                </span>
+              </div>
+            ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function FocusReadingView({
+  onBack,
+  onRepeat,
+  progress,
+  sectionId
+}: {
+  onBack: () => void;
+  onRepeat: () => void;
+  progress: SectionProgress;
+  sectionId: string;
+}) {
+  const bundle = getSectionBundle(sectionId);
+  return (
+    <section className="min-h-screen pb-6">
+      <button className="mb-4 flex h-11 items-center gap-1 text-muted" onClick={onBack}>
+        <ChevronLeft size={18} />
+        回到诵读
+      </button>
+      <div className="rounded-lg border border-line bg-card p-5">
+        <p className="text-sm text-muted">重点熟读</p>
+        <h2 className="mt-2 text-xl font-semibold">
+          {bundle.chapter?.subtitle} · 第 {bundle.section.section_no} 段
+        </h2>
+        <p className="mt-2 text-sm text-muted">熟读 {progress.total_repeat_count} 遍 · {progress.mastery}</p>
+      </div>
+      <article className="mt-4 rounded-lg border border-line/60 bg-[#fffdf8]/80 p-5">
+        <PinyinText mode="pinyin" sentences={bundle.sentences} />
+      </article>
+      <button className="mt-4 h-12 w-full rounded-lg bg-moss/90 text-white" onClick={onRepeat}>
+        这一遍读完
+      </button>
+    </section>
+  );
+}
+
+function MineView({
+  focusCount,
+  onClearHistory,
+  onOpenLatestFocus,
+  preferences,
+  streakDays,
+  totalActiveSeconds,
+  updatePreferences
+}: {
+  focusCount: number;
+  onClearHistory: () => void;
+  onOpenLatestFocus: () => void;
+  preferences: UserPreferences;
+  streakDays: number;
+  totalActiveSeconds: number;
+  updatePreferences: (next: Partial<UserPreferences>) => void;
+}) {
+  const [historyNotice, setHistoryNotice] = useState<string | null>(null);
+
+  function handleClearHistory() {
+    const confirmed = window.confirm("确定清空所有诵读历史吗？文字、拼音、语速等阅读设置会保留。");
+    if (!confirmed) return;
+    onClearHistory();
+    setHistoryNotice("历史记录已清空");
+    window.setTimeout(() => setHistoryNotice(null), 2200);
+  }
+
+  return (
+    <section className="space-y-4">
+      <div className="rounded-lg border border-line bg-card p-5">
+        <div className="flex items-center gap-4">
+          <div className="grid size-14 place-items-center rounded-full bg-[#eef1ea] text-moss">
+            <UserRound size={24} />
+          </div>
+          <div>
+            <h2 className="text-xl font-semibold">静读者</h2>
+            <p className="text-sm text-muted">与经典同行 {streakDays} 天</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="rounded-lg border border-line bg-card p-5">
+        <h2 className="font-medium">我的诵读</h2>
+        <div className="mt-4 grid grid-cols-2 gap-3">
+          <Metric label="当前经典" value="了凡四训" />
+          <button
+            className="rounded-lg border border-line bg-card p-4 text-left disabled:opacity-60"
+            disabled={focusCount === 0}
+            onClick={onOpenLatestFocus}
+          >
+            <p className="text-xs text-muted">重点熟读</p>
+            <p className="mt-1 text-lg font-semibold">{focusCount > 0 ? `${focusCount}段` : "暂无"}</p>
+          </button>
+        </div>
+        <div className="mt-3 grid grid-cols-2 gap-3">
+          <Metric label="累计相伴" value={formatActiveDuration(totalActiveSeconds)} />
+          <Metric label="今日门槛" value="1分钟即算回来" />
+        </div>
+      </div>
+
+      <div className="space-y-3 rounded-lg border border-line bg-card p-5">
+        <h2 className="font-medium">阅读设置</h2>
+        <SelectRow
+          label="每日相伴时间"
+          onChange={(value) =>
+            updatePreferences({ daily_goal_minutes: value === "free" ? "free" : (Number(value) as 5 | 10 | 15 | 20) })
+          }
+          options={[
+            ["5", "5分钟"],
+            ["10", "10分钟"],
+            ["15", "15分钟"],
+            ["20", "20分钟"],
+            ["free", "不设目标"]
+          ]}
+          value={String(preferences.daily_goal_minutes)}
+        />
+        <SelectRow
+          label="拼音"
+          onChange={(value) => updatePreferences({ pinyin_mode: value as PinyinMode })}
+          options={[
+            ["pinyin", "显示"],
+            ["original", "隐藏"]
+          ]}
+          value={getDisplayMode(preferences)}
+        />
+        <SelectRow
+          label="字号"
+          onChange={(value) => updatePreferences({ font_size: value as UserPreferences["font_size"] })}
+          options={[
+            ["small", "小"],
+            ["comfortable", "舒适"],
+            ["large", "大"]
+          ]}
+          value={preferences.font_size === "extra" ? "large" : preferences.font_size}
+        />
+        <SelectRow
+          label="行距"
+          onChange={(value) => updatePreferences({ line_spacing: value as UserPreferences["line_spacing"] })}
+          options={[
+            ["compact", "紧凑"],
+            ["comfortable", "舒适"],
+            ["wide", "宽松"]
+          ]}
+          value={preferences.line_spacing}
+        />
+        <SelectRow
+          label="播放语速"
+          onChange={(value) => updatePreferences({ playback_speed: Number(value) as 0.8 | 1 | 1.2 })}
+          options={[
+            ["0.8", "0.8x"],
+            ["1", "1.0x"],
+            ["1.2", "1.2x"]
+          ]}
+          value={String(preferences.playback_speed)}
+        />
+        <ToggleRow
+          checked={preferences.theme === "dark"}
+          label="深色模式"
+          onChange={(checked) => updatePreferences({ theme: checked ? "dark" : "light" })}
+        />
+        <ToggleRow
+          checked={preferences.reminder_enabled}
+          label="提醒"
+          onChange={(checked) => updatePreferences({ reminder_enabled: checked })}
+        />
+      </div>
+
+      <div className="rounded-lg border border-line bg-card p-5">
+        <h2 className="font-medium">关于经典内化</h2>
+        <p className="mt-3 leading-7 text-muted">
+          它不是电子书阅读器，也不承诺读多少遍一定得到某种结果。它只帮助你一次又一次把经典读熟，让理解在时间与经历中自然发生。
+        </p>
+      </div>
+
+      <div className="rounded-lg border border-line bg-card p-5">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <h2 className="font-medium">历史记录</h2>
+            <p className="mt-2 leading-7 text-muted">清空诵读进度、重点熟读和时间记录，阅读设置会保留。</p>
+          </div>
+          {historyNotice && <span className="shrink-0 text-sm text-moss">{historyNotice}</span>}
+        </div>
+        <button
+          className="mt-4 h-11 w-full rounded-lg border border-[#d7c8bd] bg-[#fffdf8] px-4 text-sm font-medium text-[#9a5c4d] transition hover:bg-[#fbf3ec]"
+          onClick={handleClearHistory}
+        >
+          一键清空历史记录
+        </button>
+      </div>
+    </section>
+  );
+}
+
+function BottomNav({ activeTab, setActiveTab }: { activeTab: MainTab; setActiveTab: (tab: MainTab) => void }) {
+  const items: Array<{ tab: MainTab; label: string; icon: ReactNode }> = [
+    { tab: "today", label: "今日", icon: <Home size={20} /> },
+    { tab: "classic", label: "经典", icon: <Library size={20} /> },
+    { tab: "journey", label: "历程", icon: <TrendingUp size={20} /> },
+    { tab: "mine", label: "我的", icon: <UserRound size={20} /> }
+  ];
+  return (
+    <nav className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-card/95 backdrop-blur">
+      <div className="mx-auto grid h-16 max-w-[720px] grid-cols-4 px-2">
+        {items.map((item) => (
+          <button
+            className={clsx(
+              "flex flex-col items-center justify-center gap-1 text-xs transition",
+              activeTab === item.tab ? "text-moss" : "text-muted"
+            )}
+            key={item.tab}
+            onClick={() => setActiveTab(item.tab)}
+          >
+            {item.icon}
+            {item.label}
+          </button>
+        ))}
+      </div>
+    </nav>
+  );
+}
+
+function Metric({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="rounded-lg border border-line bg-card p-4">
+      <p className="text-xs text-muted">{label}</p>
+      <p className="mt-1 text-lg font-semibold">{value}</p>
+    </div>
+  );
+}
+
+function SelectRow({
+  label,
+  onChange,
+  options,
+  value
+}: {
+  label: string;
+  onChange: (value: string) => void;
+  options: Array<[string, string]>;
+  value: string;
+}) {
+  return (
+    <label className="flex items-center justify-between gap-4 rounded-lg border border-line bg-card p-4">
+      <span>{label}</span>
+      <select
+        className="rounded-md border border-line bg-card px-3 py-2 text-muted"
+        onChange={(event) => onChange(event.target.value)}
+        value={value}
+      >
+        {options.map(([optionValue, optionLabel]) => (
+          <option key={optionValue} value={optionValue}>
+            {optionLabel}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
+}
+
+function ToggleRow({
+  checked,
+  label,
+  onChange
+}: {
+  checked: boolean;
+  label: string;
+  onChange: (checked: boolean) => void;
+}) {
+  return (
+    <label className="flex items-center justify-between rounded-lg border border-line bg-card p-4">
+      <span>{label}</span>
+      <input
+        checked={checked}
+        className="size-5 accent-[#617568]"
+        onChange={(event) => onChange(event.target.checked)}
+        type="checkbox"
+      />
+    </label>
+  );
+}

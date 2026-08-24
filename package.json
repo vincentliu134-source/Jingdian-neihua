@@ -1,0 +1,23 @@
+{
+  "name": "jingdian-neihua",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.14.0",
+  "scripts": {
+    "dev": "pnpm --filter @jingdian/web dev",
+    "dev:mobile": "pnpm --filter @jingdian/web dev:mobile",
+    "build": "pnpm --filter @jingdian/web build",
+    "build:github": "STATIC_EXPORT=true GITHUB_PAGES=true pnpm --filter @jingdian/web build",
+    "lint": "pnpm --filter @jingdian/web lint",
+    "typecheck": "pnpm --filter @jingdian/web typecheck",
+    "generate:audio": "pnpm --filter @jingdian/web generate:audio",
+    "generate:pinyin": "pnpm --filter @jingdian/web generate:pinyin"
+  },
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}

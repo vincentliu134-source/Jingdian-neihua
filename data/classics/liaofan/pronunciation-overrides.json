@@ -1,0 +1,42 @@
+[
+  {
+    "id": "liaofan-pron-1",
+    "classic_id": "liaofan",
+    "source_text": "夙心",
+    "context": "尔父夙心也",
+    "display_pinyin": "sù xīn",
+    "tts_text": "素心",
+    "note": "页面保持原文“夙心”，固定音频生成时使用校正读音。",
+    "verified": true
+  },
+  {
+    "id": "liaofan-pron-2",
+    "classic_id": "liaofan",
+    "source_text": "语余",
+    "context": "语余曰",
+    "display_pinyin": "yù yú",
+    "tts_text": "预余",
+    "note": "“语”作告诉义读 yu4。",
+    "verified": true
+  },
+  {
+    "id": "liaofan-pron-3",
+    "classic_id": "liaofan",
+    "source_text": "皇极数",
+    "context": "邵子皇极数正传",
+    "display_pinyin": "huáng jí shù",
+    "tts_text": "皇极术",
+    "note": "术数之“数”，读 shu4。",
+    "verified": true
+  },
+  {
+    "id": "liaofan-pron-4",
+    "classic_id": "liaofan",
+    "source_text": "数该",
+    "context": "数该传汝",
+    "display_pinyin": "shù gāi",
+    "tts_text": "术该",
+    "note": "术数推算之义，读 shu4。",
+    "verified": true
+  }
+]
