@@ -9,6 +9,9 @@ const allowedDevOrigins = process.env.NEXT_ALLOWED_DEV_ORIGINS?.split(",").filte
 
 const nextConfig: NextConfig = {
   ...(allowedDevOrigins?.length ? { allowedDevOrigins } : {}),
+  env: {
+    NEXT_PUBLIC_BASE_PATH: githubBasePath
+  },
   ...(isStaticExport
     ? {
         assetPrefix: githubBasePath || undefined,

@@ -359,6 +359,15 @@ function blobToDataUrl(blob: Blob) {
   });
 }
 
+function publicAssetUrl(url: string | null | undefined) {
+  if (!url) return null;
+  if (/^(https?:|data:|blob:)/.test(url)) return url;
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  const normalized = url.startsWith("/") ? url : `/${url}`;
+  if (!basePath || normalized.startsWith(`${basePath}/`)) return normalized;
+  return `${basePath}${normalized}`;
+}
+
 function excerpt(text: string, maxLength = 12) {
   const compact = text.replace(/\s+/g, "");
   if (compact.length <= maxLength) return compact;
@@ -372,17 +381,21 @@ function getDisplayMode(preferences: UserPreferences): PinyinMode {
 function getPageCapacity(preferences: UserPreferences, width: number, height: number) {
   const mode = getDisplayMode(preferences);
   const contentWidth = Math.min(640, Math.max(300, width - 48));
-  const reservedHeight = width < 520 ? 300 : 270;
+  const reservedHeight = width < 520 ? 360 : 330;
   const usableHeight = Math.max(320, height - reservedHeight);
   const fontSize = preferences.font_size === "extra" ? "large" : preferences.font_size;
   const sizeFactor = fontSize === "large" ? 1.16 : fontSize === "small" ? 0.9 : 1;
   const spacingFactor = preferences.line_spacing === "wide" ? 1.16 : preferences.line_spacing === "compact" ? 0.92 : 1;
   const averageTokenWidth = (mode === "pinyin" ? 43 : 27) * sizeFactor;
-  const rowHeight = (mode === "pinyin" ? 72 : 42) * sizeFactor * spacingFactor;
+  const rowHeight = (mode === "pinyin" ? 96 : 42) * sizeFactor * spacingFactor;
   const tokensPerRow = Math.max(mode === "pinyin" ? 6 : 10, Math.floor(contentWidth / averageTokenWidth));
   const rowsPerPage = Math.max(mode === "pinyin" ? 4 : 5, Math.floor(usableHeight / rowHeight));
   const rawCapacity = tokensPerRow * rowsPerPage;
-  if (mode === "pinyin") return Math.max(width < 520 ? 42 : 54, Math.min(width < 520 ? 64 : 62, rawCapacity));
+  if (mode === "pinyin") {
+    const safeMax = Math.round((width < 520 ? 36 : 50) / sizeFactor / spacingFactor);
+    const safeMin = Math.min(safeMax, width < 520 ? 28 : 34);
+    return Math.max(safeMin, Math.min(safeMax, rawCapacity));
+  }
   return Math.max(width < 520 ? 82 : 100, Math.min(width < 520 ? 160 : 260, rawCapacity));
 }
 
@@ -934,6 +947,7 @@ function ContinuousReader({
   const [modePanelOpen, setModePanelOpen] = useState(false);
   const [topPanel, setTopPanel] = useState<ReaderTopPanel>(null);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [playbackMode, setPlaybackMode] = useState<"FOLLOW_READ" | "LISTEN" | null>(null);
   const [readerNotice, setReaderNotice] = useState<string | null>(null);
   const [speechMessage, setSpeechMessage] = useState<string | null>(null);
   const [followAutoNext, setFollowAutoNext] = useState(false);
@@ -956,6 +970,8 @@ function ContinuousReader({
   const recordingProviderRef = useRef(new WebMediaRecorderProvider());
   const recordingSessionRef = useRef<RecordingSession | null>(null);
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
+  const localAudioRef = useRef<HTMLAudioElement | null>(null);
+  const localAudioUrlRef = useRef<string | null>(null);
   const followPauseTimerRef = useRef<number | null>(null);
   const speechStartTimerRef = useRef<number | null>(null);
   const followFeedbackTimerRef = useRef<number | null>(null);
@@ -989,6 +1005,7 @@ function ContinuousReader({
   useEffect(() => {
     return () => {
       speechRunIdRef.current += 1;
+      clearLocalAudio();
       window.speechSynthesis?.cancel();
       utteranceRef.current = null;
       if (speechStartTimerRef.current) window.clearTimeout(speechStartTimerRef.current);
@@ -1065,8 +1082,18 @@ function ContinuousReader({
     followFeedbackTimerRef.current = window.setTimeout(() => setFollowNextFeedback(false), 650);
   }
 
+  function clearLocalAudio() {
+    localAudioRef.current?.pause();
+    localAudioRef.current = null;
+    if (localAudioUrlRef.current?.startsWith("blob:")) {
+      URL.revokeObjectURL(localAudioUrlRef.current);
+    }
+    localAudioUrlRef.current = null;
+  }
+
   function stopSpeech() {
     speechRunIdRef.current += 1;
+    clearLocalAudio();
     if (window.speechSynthesis?.speaking || window.speechSynthesis?.pending || utteranceRef.current) {
       window.speechSynthesis.cancel();
     }
@@ -1077,6 +1104,7 @@ function ContinuousReader({
     }
     if (followPauseTimerRef.current) window.clearTimeout(followPauseTimerRef.current);
     setIsPlaying(false);
+    setPlaybackMode(null);
     setActiveSentenceId(null);
     setListenScope(null);
   }
@@ -1125,13 +1153,16 @@ function ContinuousReader({
     nextListenScope: "page" | "continuous" | null = null
   ) {
     markActivity();
-    if (typeof window === "undefined" || !("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
-      setSpeechMessage("当前浏览器暂不支持朗读。");
-      setIsPlaying(false);
-      return;
-    }
-    const synthesis = window.speechSynthesis;
-    const hadActiveSpeech = synthesis.speaking || synthesis.pending || Boolean(utteranceRef.current);
+    if (typeof window === "undefined") {
+        setIsPlaying(false);
+        setPlaybackMode(null);
+        return;
+      }
+    const synthesis = "speechSynthesis" in window ? window.speechSynthesis : null;
+    const supportsBrowserSpeech = Boolean(synthesis && "SpeechSynthesisUtterance" in window);
+    const hadActiveSpeech =
+      Boolean(localAudioRef.current && !localAudioRef.current.paused) ||
+      Boolean(synthesis?.speaking || synthesis?.pending || utteranceRef.current);
     if (hadActiveSpeech) {
       stopSpeech();
     } else {
@@ -1148,8 +1179,9 @@ function ContinuousReader({
     }
     const speechRunId = speechRunIdRef.current + 1;
     speechRunIdRef.current = speechRunId;
-    setListenScope(nextListenScope);
-    setSpeechMessage(null);
+      setListenScope(nextListenScope);
+      setPlaybackMode(follow ? "FOLLOW_READ" : "LISTEN");
+      setSpeechMessage(null);
     let pageIndex = startPageIndex;
     let sentenceIndex = startSentenceIndex;
 
@@ -1158,7 +1190,7 @@ function ContinuousReader({
     };
 
     const speakUtterance = (utterance: SpeechSynthesisUtterance) => {
-      if (speechRunIdRef.current !== speechRunId) return;
+      if (speechRunIdRef.current !== speechRunId || !synthesis) return;
       synthesis.resume();
       synthesis.speak(utterance);
       window.setTimeout(() => {
@@ -1172,12 +1204,88 @@ function ContinuousReader({
       const sentence = page?.sentences[sentenceIndex];
       if (!page || !sentence) {
         setIsPlaying(false);
+        setPlaybackMode(null);
         setActiveSentenceId(null);
         setListenScope(null);
         return;
       }
       if (pageIndex !== currentPageIndex) onSavePosition(pageIndex);
       setActiveSentenceId(sentence.id);
+
+      const finishSentence = () => {
+        if (speechRunIdRef.current !== speechRunId) return;
+        if (speechStartTimerRef.current) {
+          window.clearTimeout(speechStartTimerRef.current);
+          speechStartTimerRef.current = null;
+        }
+        utteranceRef.current = null;
+        if (follow) {
+          setIsPlaying(false);
+          setPlaybackMode(null);
+          onSentenceFinished?.();
+          return;
+        }
+        sentenceIndex += 1;
+        if (sentenceIndex >= page.sentences.length) {
+          if (singlePage) {
+            setIsPlaying(false);
+            setPlaybackMode(null);
+            setActiveSentenceId(null);
+            setListenScope(null);
+            return;
+          }
+          pageIndex += 1;
+          sentenceIndex = 0;
+          if (pageIndex >= pages.length) {
+            setIsPlaying(false);
+            setPlaybackMode(null);
+            setListenScope(null);
+            onCompleteCycle();
+            return;
+          }
+        }
+        speakNext();
+      };
+
+      const staticAudioUrl = publicAssetUrl(
+        preferences.playback_speed === 0.8 && sentence.audio_slow_url ? sentence.audio_slow_url : sentence.audio_url
+      );
+      if (retryCount === 0 && staticAudioUrl) {
+        let handled = false;
+        const handleAudioFailure = () => {
+          if (handled) return;
+          handled = true;
+          if (speechRunIdRef.current !== speechRunId) return;
+          clearLocalAudio();
+          speakNext(1);
+        };
+        clearLocalAudio();
+        const audio = new Audio(staticAudioUrl);
+        localAudioRef.current = audio;
+        localAudioUrlRef.current = staticAudioUrl;
+        audio.playbackRate = Math.max(0.8, Math.min(1.2, preferences.playback_speed));
+        audio.onended = () => {
+          if (handled) return;
+          handled = true;
+          clearLocalAudio();
+          finishSentence();
+        };
+        audio.onerror = handleAudioFailure;
+        setIsPlaying(true);
+        setSpeechMessage(null);
+        void audio.play().catch(handleAudioFailure);
+        return;
+      }
+
+      if (!supportsBrowserSpeech) {
+        setIsPlaying(false);
+        setPlaybackMode(null);
+        setActiveSentenceId(null);
+        setListenScope(null);
+        setSpeechMessage("这句暂时没有可播放音频，当前浏览器也没有可用朗读。");
+        return;
+      }
+
       const utterance = new SpeechSynthesisUtterance(sentence.text);
       utteranceRef.current = utterance;
       utterance.lang = "zh-CN";
@@ -1196,35 +1304,7 @@ function ContinuousReader({
         setSpeechMessage(null);
       };
       utterance.onend = () => {
-        if (speechRunIdRef.current !== speechRunId) return;
-        if (speechStartTimerRef.current) {
-          window.clearTimeout(speechStartTimerRef.current);
-          speechStartTimerRef.current = null;
-        }
-        utteranceRef.current = null;
-        if (follow) {
-          setIsPlaying(false);
-          onSentenceFinished?.();
-          return;
-        }
-        sentenceIndex += 1;
-        if (sentenceIndex >= page.sentences.length) {
-          if (singlePage) {
-            setIsPlaying(false);
-            setActiveSentenceId(null);
-            setListenScope(null);
-            return;
-          }
-          pageIndex += 1;
-          sentenceIndex = 0;
-          if (pageIndex >= pages.length) {
-            setIsPlaying(false);
-            setListenScope(null);
-            onCompleteCycle();
-            return;
-          }
-        }
-        speakNext();
+        finishSentence();
       };
       utterance.onerror = (event) => {
         if (speechRunIdRef.current !== speechRunId) return;
@@ -1240,6 +1320,7 @@ function ContinuousReader({
         }
         utteranceRef.current = null;
         setIsPlaying(false);
+        setPlaybackMode(null);
         setActiveSentenceId(null);
         setListenScope(null);
         setSpeechMessage("当前浏览器没有成功启动内置朗读。建议换 Safari/Chrome，或改用预生成标准朗读音频。");
@@ -1248,7 +1329,11 @@ function ContinuousReader({
       speakUtterance(utterance);
     };
 
-    window.setTimeout(() => speakNext(), hadActiveSpeech ? 260 : 0);
+    if (hadActiveSpeech) {
+      window.setTimeout(() => speakNext(), 260);
+    } else {
+      speakNext();
+    }
   }
 
   function setFollowCursorPosition(position: { pageIndex: number; sentenceIndex: number }) {
@@ -1294,7 +1379,7 @@ function ContinuousReader({
     showReaderNotice("已到下一句");
     onSavePosition(next.pageIndex);
     if (playAfterMove) {
-      window.setTimeout(() => playFollowAt(next), 0);
+      playFollowAt(next);
     }
   }
 
@@ -1302,6 +1387,7 @@ function ContinuousReader({
     markActivity();
     setTopPanel(null);
     setSpeechMessage(null);
+    if (isPlaying && activeReadingMode !== mode) stopSpeech();
     if (activeReadingMode === mode) {
       setModePanelOpen((open) => !open);
       return;
@@ -1443,6 +1529,7 @@ function ContinuousReader({
     { icon: <Mic size={17} />, label: "跟读", mode: "FOLLOW_READ" },
     { icon: <Headphones size={17} />, label: "听诵", mode: "LISTEN" }
   ];
+  const followPlaying = playbackMode === "FOLLOW_READ" && isPlaying;
 
   return (
     <section
@@ -1639,12 +1726,15 @@ function ContinuousReader({
             <div className="space-y-3">
               <div className="grid grid-cols-2 gap-2">
                 <button
-                  className="flex h-11 items-center justify-center gap-2 rounded-lg bg-moss/90 text-sm text-white"
+                  className={clsx(
+                    "flex h-11 items-center justify-center gap-2 rounded-lg border text-sm transition active:scale-[0.98]",
+                    followPlaying ? "border-moss bg-moss/90 text-white" : "border-line text-moss"
+                  )}
                   onClick={() => playFollowAt()}
                   type="button"
                 >
                   <Play size={17} />
-                  开始跟读
+                  {followPlaying ? "跟读中" : "开始跟读"}
                 </button>
                 <button
                   className={clsx(
@@ -1660,20 +1750,14 @@ function ContinuousReader({
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <button
-                  className={clsx(
-                    "h-10 rounded-lg border text-sm",
-                    !followAutoNext ? "border-moss bg-[#eef1ea] text-moss" : "border-line text-muted"
-                  )}
+                  className="h-10 rounded-lg border border-line text-sm text-moss transition active:scale-[0.98]"
                   onClick={() => setFollowAutoNext(false)}
                   type="button"
                 >
                   手动下一句
                 </button>
                 <button
-                  className={clsx(
-                    "h-10 rounded-lg border text-sm",
-                    followAutoNext ? "border-moss bg-[#eef1ea] text-moss" : "border-line text-muted"
-                  )}
+                  className="h-10 rounded-lg border border-line text-sm text-moss transition active:scale-[0.98]"
                   onClick={() => setFollowAutoNext(true)}
                   type="button"
                 >
