@@ -946,6 +946,7 @@ function ContinuousReader({
   const [listenScope, setListenScope] = useState<"page" | "continuous" | null>(null);
   const [goalNoticeOpen, setGoalNoticeOpen] = useState(false);
   const [goalNoticeDismissed, setGoalNoticeDismissed] = useState(false);
+  const [followNextFeedback, setFollowNextFeedback] = useState(false);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const followAutoNextRef = useRef(followAutoNext);
   const followCursorRef = useRef(followCursor);
@@ -957,6 +958,7 @@ function ContinuousReader({
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
   const followPauseTimerRef = useRef<number | null>(null);
   const speechStartTimerRef = useRef<number | null>(null);
+  const followFeedbackTimerRef = useRef<number | null>(null);
   const speechRunIdRef = useRef(0);
   const currentPage = pages[currentPageIndex] ?? pages[0]!;
   const chapter = liaofanChapters.find((item) => item.id === currentPage.chapterId) ?? liaofanChapters[0]!;
@@ -991,6 +993,7 @@ function ContinuousReader({
       utteranceRef.current = null;
       if (speechStartTimerRef.current) window.clearTimeout(speechStartTimerRef.current);
       if (followPauseTimerRef.current) window.clearTimeout(followPauseTimerRef.current);
+      if (followFeedbackTimerRef.current) window.clearTimeout(followFeedbackTimerRef.current);
       if (noticeTimerRef.current) window.clearTimeout(noticeTimerRef.current);
       recordingSessionRef.current?.discard();
     };
@@ -1056,11 +1059,22 @@ function ContinuousReader({
     noticeTimerRef.current = window.setTimeout(() => setReaderNotice(null), 1800);
   }
 
+  function flashFollowNextFeedback() {
+    setFollowNextFeedback(true);
+    if (followFeedbackTimerRef.current) window.clearTimeout(followFeedbackTimerRef.current);
+    followFeedbackTimerRef.current = window.setTimeout(() => setFollowNextFeedback(false), 650);
+  }
+
   function stopSpeech() {
     speechRunIdRef.current += 1;
-    window.speechSynthesis?.cancel();
+    if (window.speechSynthesis?.speaking || window.speechSynthesis?.pending || utteranceRef.current) {
+      window.speechSynthesis.cancel();
+    }
     utteranceRef.current = null;
-    if (speechStartTimerRef.current) window.clearTimeout(speechStartTimerRef.current);
+    if (speechStartTimerRef.current) {
+      window.clearTimeout(speechStartTimerRef.current);
+      speechStartTimerRef.current = null;
+    }
     if (followPauseTimerRef.current) window.clearTimeout(followPauseTimerRef.current);
     setIsPlaying(false);
     setActiveSentenceId(null);
@@ -1116,7 +1130,22 @@ function ContinuousReader({
       setIsPlaying(false);
       return;
     }
-    stopSpeech();
+    const synthesis = window.speechSynthesis;
+    const hadActiveSpeech = synthesis.speaking || synthesis.pending || Boolean(utteranceRef.current);
+    if (hadActiveSpeech) {
+      stopSpeech();
+    } else {
+      speechRunIdRef.current += 1;
+      if (speechStartTimerRef.current) {
+        window.clearTimeout(speechStartTimerRef.current);
+        speechStartTimerRef.current = null;
+      }
+      if (followPauseTimerRef.current) window.clearTimeout(followPauseTimerRef.current);
+      utteranceRef.current = null;
+      setIsPlaying(false);
+      setActiveSentenceId(null);
+      setListenScope(null);
+    }
     const speechRunId = speechRunIdRef.current + 1;
     speechRunIdRef.current = speechRunId;
     setListenScope(nextListenScope);
@@ -1130,19 +1159,11 @@ function ContinuousReader({
 
     const speakUtterance = (utterance: SpeechSynthesisUtterance) => {
       if (speechRunIdRef.current !== speechRunId) return;
-      window.speechSynthesis.resume();
-      window.speechSynthesis.speak(utterance);
+      synthesis.resume();
+      synthesis.speak(utterance);
       window.setTimeout(() => {
-        if (speechRunIdRef.current === speechRunId) window.speechSynthesis.resume();
+        if (speechRunIdRef.current === speechRunId) synthesis.resume();
       }, 250);
-      if (speechStartTimerRef.current) window.clearTimeout(speechStartTimerRef.current);
-      speechStartTimerRef.current = window.setTimeout(() => {
-        if (speechRunIdRef.current !== speechRunId) return;
-        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) return;
-        setIsPlaying(false);
-        setActiveSentenceId(null);
-        setSpeechMessage("系统朗读没有启动，请确认浏览器声音权限和设备音量后再试。");
-      }, 3000);
     };
 
     const speakNext = (retryCount = 0) => {
@@ -1163,17 +1184,23 @@ function ContinuousReader({
       utterance.rate = Math.max(0.78, Math.min(1.08, preferences.playback_speed * 0.92));
       utterance.pitch = 1;
       utterance.volume = 1;
-      const voice = selectVoice();
+      const voice = retryCount === 0 ? selectVoice() : null;
       if (voice) utterance.voice = voice;
       utterance.onstart = () => {
         if (speechRunIdRef.current !== speechRunId) return;
-        if (speechStartTimerRef.current) window.clearTimeout(speechStartTimerRef.current);
+        if (speechStartTimerRef.current) {
+          window.clearTimeout(speechStartTimerRef.current);
+          speechStartTimerRef.current = null;
+        }
         setIsPlaying(true);
         setSpeechMessage(null);
       };
       utterance.onend = () => {
         if (speechRunIdRef.current !== speechRunId) return;
-        if (speechStartTimerRef.current) window.clearTimeout(speechStartTimerRef.current);
+        if (speechStartTimerRef.current) {
+          window.clearTimeout(speechStartTimerRef.current);
+          speechStartTimerRef.current = null;
+        }
         utteranceRef.current = null;
         if (follow) {
           setIsPlaying(false);
@@ -1201,24 +1228,27 @@ function ContinuousReader({
       };
       utterance.onerror = (event) => {
         if (speechRunIdRef.current !== speechRunId) return;
-        if (speechStartTimerRef.current) window.clearTimeout(speechStartTimerRef.current);
-        if ((event.error === "interrupted" || event.error === "canceled") && retryCount < 1) {
+        if (speechStartTimerRef.current) {
+          window.clearTimeout(speechStartTimerRef.current);
+          speechStartTimerRef.current = null;
+        }
+        if (retryCount < 2) {
           utteranceRef.current = null;
-          window.setTimeout(() => speakNext(retryCount + 1), 160);
+          const retryDelay = event.error === "interrupted" || event.error === "canceled" ? 240 : 420;
+          window.setTimeout(() => speakNext(retryCount + 1), retryDelay);
           return;
         }
-        if (event.error === "interrupted" || event.error === "canceled") return;
         utteranceRef.current = null;
         setIsPlaying(false);
         setActiveSentenceId(null);
         setListenScope(null);
-        setSpeechMessage("朗读没有正常开始，请确认浏览器声音已开启后再试。");
+        setSpeechMessage("当前浏览器没有成功启动内置朗读。建议换 Safari/Chrome，或改用预生成标准朗读音频。");
       };
       setIsPlaying(true);
       speakUtterance(utterance);
     };
 
-    speakNext();
+    window.setTimeout(() => speakNext(), hadActiveSpeech ? 260 : 0);
   }
 
   function setFollowCursorPosition(position: { pageIndex: number; sentenceIndex: number }) {
@@ -1250,18 +1280,21 @@ function ContinuousReader({
   }
 
   function advanceFollow(playAfterMove = false) {
+    markActivity();
     const next = getNextFollowPosition();
     if (!next) {
       showReaderNotice("已经读到这一遍末尾");
       setActiveSentenceId(null);
       return;
     }
+    const nextSentence = pages[next.pageIndex]?.sentences[next.sentenceIndex];
+    flashFollowNextFeedback();
     setFollowCursorPosition(next);
+    setActiveSentenceId(nextSentence?.id ?? null);
+    showReaderNotice("已到下一句");
     onSavePosition(next.pageIndex);
     if (playAfterMove) {
       window.setTimeout(() => playFollowAt(next), 0);
-    } else {
-      setActiveSentenceId(null);
     }
   }
 
@@ -1613,8 +1646,16 @@ function ContinuousReader({
                   <Play size={17} />
                   开始跟读
                 </button>
-                <button className="h-11 rounded-lg border border-line text-sm text-moss" onClick={() => advanceFollow(true)} type="button">
-                  下一句
+                <button
+                  className={clsx(
+                    "flex h-11 items-center justify-center gap-1 rounded-lg border text-sm transition active:scale-[0.98]",
+                    followNextFeedback ? "border-moss bg-[#eef1ea] text-moss shadow-inner" : "border-line text-moss"
+                  )}
+                  onClick={() => advanceFollow(true)}
+                  type="button"
+                >
+                  {followNextFeedback ? "已到下一句" : "下一句"}
+                  <ChevronRight size={16} />
                 </button>
               </div>
               <div className="grid grid-cols-2 gap-2">
