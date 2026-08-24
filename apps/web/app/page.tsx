@@ -3,7 +3,6 @@
 import { getMastery } from "@jingdian/training";
 import type {
   FocusPassage,
-  ClassicToken,
   PinyinMode,
   ReadingCycle,
   SectionProgress,
@@ -13,9 +12,9 @@ import type {
 import clsx from "clsx";
 import {
   BookOpen,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
-  Check,
   Edit,
   Headphones,
   Home,
@@ -39,6 +38,7 @@ import {
   liaofanSections,
   liaofanSentences
 } from "../lib/classic-data";
+import { selectPreferredChineseVoice } from "../lib/speech-voice";
 import type { RecordingResult, RecordingSession } from "../services/recording/types";
 import { WebMediaRecorderProvider } from "../services/recording/web-media-recorder-provider";
 
@@ -624,45 +624,6 @@ export default function HomePage() {
     setScreen("cycle-complete");
   }
 
-  function addFocusSentences(sentences: Sentence[]) {
-    const selected = sentences.length ? sentences : currentPage.sentences;
-    const sentenceOrder = new Map(liaofanSentences.map((sentence, index) => [sentence.id, index]));
-    const sortedSentences = selected
-      .filter((sentence, index, all) => all.findIndex((item) => item.id === sentence.id) === index)
-      .slice()
-      .sort((a, b) => (sentenceOrder.get(a.id) ?? 0) - (sentenceOrder.get(b.id) ?? 0));
-    const firstSentence = sortedSentences[0];
-    const lastSentence = sortedSentences.at(-1);
-    if (!firstSentence || !lastSentence) return;
-
-    const now = new Date().toISOString();
-    const alreadySaved = state.focusPassages.some(
-      (item) => item.start_sentence_id === firstSentence.id && item.end_sentence_id === lastSentence.id
-    );
-    const focus: FocusPassage = {
-      id: `focus-${Date.now()}`,
-      classic_id: "liaofan",
-      start_sentence_id: firstSentence.id,
-      end_sentence_id: lastSentence.id,
-      created_at: now
-    };
-    setSelectedFocusSectionId(firstSentence.section_id);
-    setState((current) => ({
-      ...current,
-      focusPassages: alreadySaved ? current.focusPassages : [focus, ...current.focusPassages],
-      focusProgressBySection: {
-        ...current.focusProgressBySection,
-        [firstSentence.section_id]: current.focusProgressBySection[firstSentence.section_id] ?? {
-          ...defaultSectionProgress,
-          section_id: firstSentence.section_id,
-          total_repeat_count: 0,
-          days_practiced: 0,
-          mastery: "初见"
-        }
-      }
-    }));
-  }
-
   function repeatFocusSection(sectionId: string) {
     const now = new Date().toISOString();
     setState((current) => {
@@ -714,7 +675,6 @@ export default function HomePage() {
             addActiveSecond={addActiveSecond}
             currentCycleNo={state.currentCycleNo}
             currentPageIndex={currentPageIndex}
-            onAddFocus={addFocusSentences}
             onBack={() => setScreen("main")}
             onCompleteCycle={completeCycle}
             onJumpToPage={jumpToPage}
@@ -840,8 +800,18 @@ function TodayView({
 }) {
   const cycleLabel = fullReadCount > 0 ? `第 ${currentCycleNo} 遍` : `第 ${currentCycleNo} 遍进行中`;
   const goalLabel = preferences.daily_goal_minutes === "free" ? "不设时长" : `${preferences.daily_goal_minutes}分钟`;
+  const [goalMenuOpen, setGoalMenuOpen] = useState(false);
+  const goalChoices: Array<[string, string]> = [
+    ["5", "5分钟"],
+    ["10", "10分钟"],
+    ["15", "15分钟"],
+    ["20", "20分钟"],
+    ["free", "不设时长"],
+    ["custom", "自定义"]
+  ];
 
   function chooseGoal(value: string) {
+    setGoalMenuOpen(false);
     if (value === "custom") {
       const input = window.prompt("想诵读几分钟？", preferences.daily_goal_minutes === "free" ? "10" : String(preferences.daily_goal_minutes));
       if (!input) return;
@@ -868,25 +838,40 @@ function TodayView({
           <Metric label="同行" value={`${streakDays}天`} />
         </div>
         <div className="mt-5 grid grid-cols-[0.92fr_1.08fr] gap-3">
-          <label className="flex h-12 min-w-0 items-center justify-center gap-1.5 rounded-lg border border-line bg-[#fffdf8] px-3 text-sm text-muted shadow-sm">
-            <span className="shrink-0">本次相伴</span>
-            <select
+          <div className="relative min-w-0" data-reader-control="true">
+            <button
+              aria-expanded={goalMenuOpen}
               aria-label="本次相伴时间"
-              className="min-w-0 rounded-md border-0 bg-transparent py-1 pl-1 pr-6 text-base font-medium text-moss outline-none"
-              onChange={(event) => chooseGoal(event.target.value)}
-              value={String(preferences.daily_goal_minutes)}
+              className="flex h-12 w-full min-w-0 items-center justify-center gap-1.5 rounded-lg border border-line bg-[#fffdf8] px-2 text-sm font-medium text-moss shadow-sm"
+              onClick={() => setGoalMenuOpen((open) => !open)}
+              type="button"
             >
-              <option value="5">5分钟</option>
-              <option value="10">10分钟</option>
-              <option value="15">15分钟</option>
-              <option value="20">20分钟</option>
-              <option value="free">不设时长</option>
-              <option value="custom">自定义</option>
-              {!["5", "10", "15", "20", "free"].includes(String(preferences.daily_goal_minutes)) ? (
-                <option value={String(preferences.daily_goal_minutes)}>{goalLabel}</option>
-              ) : null}
-            </select>
-          </label>
+              <span className="truncate">本次相伴 {goalLabel}</span>
+              <ChevronDown className="shrink-0" size={16} />
+            </button>
+            {goalMenuOpen ? (
+              <div className="absolute left-0 right-0 top-[56px] z-30 overflow-hidden rounded-lg border border-line bg-card shadow-calm">
+                {goalChoices.map(([value, label]) => (
+                  <button
+                    className={clsx(
+                      "flex h-11 w-full items-center justify-center text-sm text-muted",
+                      String(preferences.daily_goal_minutes) === value && "bg-[#eef1ea] font-medium text-moss"
+                    )}
+                    key={value}
+                    onClick={() => chooseGoal(value)}
+                    type="button"
+                  >
+                    {label}
+                  </button>
+                ))}
+                {!["5", "10", "15", "20", "free"].includes(String(preferences.daily_goal_minutes)) ? (
+                  <button className="flex h-11 w-full items-center justify-center bg-[#eef1ea] text-sm font-medium text-moss" type="button">
+                    {goalLabel}
+                  </button>
+                ) : null}
+              </div>
+            ) : null}
+          </div>
           <button
             className="flex h-12 min-w-0 items-center justify-center gap-2 rounded-lg bg-moss/90 px-3 text-base font-medium text-white shadow-sm transition hover:bg-[#526459]"
             onClick={onStart}
@@ -917,7 +902,6 @@ function ContinuousReader({
   addActiveSecond,
   currentCycleNo,
   currentPageIndex,
-  onAddFocus,
   onBack,
   onCompleteCycle,
   onJumpToPage,
@@ -934,7 +918,6 @@ function ContinuousReader({
   addActiveSecond: () => void;
   currentCycleNo: number;
   currentPageIndex: number;
-  onAddFocus: (sentences: Sentence[]) => void;
   onBack: () => void;
   onCompleteCycle: () => void;
   onJumpToPage: (pageIndex: number) => void;
@@ -950,9 +933,6 @@ function ContinuousReader({
   const [activeReadingMode, setActiveReadingMode] = useState<ImmersiveReadingMode>("SELF_READ");
   const [modePanelOpen, setModePanelOpen] = useState(false);
   const [topPanel, setTopPanel] = useState<ReaderTopPanel>(null);
-  const [selectionMode, setSelectionMode] = useState(false);
-  const [selectedSentenceIds, setSelectedSentenceIds] = useState<string[]>([]);
-  const [selectedTokenIds, setSelectedTokenIds] = useState<string[]>([]);
   const [isPlaying, setIsPlaying] = useState(false);
   const [readerNotice, setReaderNotice] = useState<string | null>(null);
   const [speechMessage, setSpeechMessage] = useState<string | null>(null);
@@ -977,6 +957,7 @@ function ContinuousReader({
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
   const followPauseTimerRef = useRef<number | null>(null);
   const speechStartTimerRef = useRef<number | null>(null);
+  const speechRunIdRef = useRef(0);
   const currentPage = pages[currentPageIndex] ?? pages[0]!;
   const chapter = liaofanChapters.find((item) => item.id === currentPage.chapterId) ?? liaofanChapters[0]!;
   const activeSentenceIndex = activeSentenceId
@@ -984,9 +965,6 @@ function ContinuousReader({
     : -1;
   const chapterProgress = getChapterProgress(pages, currentPageIndex);
   const displayMode = getDisplayMode(preferences);
-  const selectedSentences = currentPage.sentences.filter(
-    (sentence) => selectedSentenceIds.includes(sentence.id) || sentence.tokens.some((token) => selectedTokenIds.includes(token.id))
-  );
   const goalSeconds = preferences.daily_goal_minutes === "free" ? null : preferences.daily_goal_minutes * 60;
 
   useEffect(() => {
@@ -1008,6 +986,7 @@ function ContinuousReader({
 
   useEffect(() => {
     return () => {
+      speechRunIdRef.current += 1;
       window.speechSynthesis?.cancel();
       utteranceRef.current = null;
       if (speechStartTimerRef.current) window.clearTimeout(speechStartTimerRef.current);
@@ -1032,7 +1011,7 @@ function ContinuousReader({
   }, [currentPageIndex]);
 
   useEffect(() => {
-    if (!modePanelOpen && !selectionMode) return;
+    if (!modePanelOpen) return;
     const target = modePanelRef.current;
     if (!target) return;
     window.requestAnimationFrame(() => {
@@ -1042,7 +1021,7 @@ function ContinuousReader({
         target.scrollIntoView({ behavior: "smooth", block: "end" });
       }
     });
-  }, [activeReadingMode, modePanelOpen, selectionMode]);
+  }, [activeReadingMode, modePanelOpen]);
 
   useEffect(() => {
     if (!recordingStartedAt) return;
@@ -1078,6 +1057,7 @@ function ContinuousReader({
   }
 
   function stopSpeech() {
+    speechRunIdRef.current += 1;
     window.speechSynthesis?.cancel();
     utteranceRef.current = null;
     if (speechStartTimerRef.current) window.clearTimeout(speechStartTimerRef.current);
@@ -1091,9 +1071,6 @@ function ContinuousReader({
     markActivity();
     stopSpeech();
     setSpeechMessage(null);
-    setSelectionMode(false);
-    setSelectedSentenceIds([]);
-    setSelectedTokenIds([]);
     if (nextPageIndex < 0) return;
     if (nextPageIndex >= pages.length) {
       onCompleteCycle();
@@ -1105,7 +1082,6 @@ function ContinuousReader({
   function handleReaderClick(event: React.MouseEvent<HTMLElement>) {
     const target = event.target as HTMLElement;
     if (target.closest("[data-reader-control='true']")) return;
-    if (selectionMode) return;
     const ratio = event.clientX / window.innerWidth;
     if (ratio < 0.33) {
       goToPage(currentPageIndex - 1);
@@ -1116,8 +1092,6 @@ function ContinuousReader({
       return;
     }
     markActivity();
-    setTopPanel(null);
-    setModePanelOpen((open) => !open);
   }
 
   function handleTouchEnd(event: React.TouchEvent<HTMLElement>) {
@@ -1143,38 +1117,42 @@ function ContinuousReader({
       return;
     }
     stopSpeech();
+    const speechRunId = speechRunIdRef.current + 1;
+    speechRunIdRef.current = speechRunId;
     setListenScope(nextListenScope);
     setSpeechMessage(null);
     let pageIndex = startPageIndex;
     let sentenceIndex = startSentenceIndex;
 
     const selectVoice = () => {
-      const voices = window.speechSynthesis.getVoices();
-      return (
-        voices.find((voice) => voice.lang.toLowerCase() === "zh-cn") ??
-        voices.find((voice) => voice.lang.toLowerCase().startsWith("zh")) ??
-        null
-      );
+      return selectPreferredChineseVoice(window.speechSynthesis.getVoices());
     };
 
     const speakUtterance = (utterance: SpeechSynthesisUtterance) => {
+      if (speechRunIdRef.current !== speechRunId) return;
       window.speechSynthesis.resume();
       window.speechSynthesis.speak(utterance);
+      window.setTimeout(() => {
+        if (speechRunIdRef.current === speechRunId) window.speechSynthesis.resume();
+      }, 250);
       if (speechStartTimerRef.current) window.clearTimeout(speechStartTimerRef.current);
       speechStartTimerRef.current = window.setTimeout(() => {
+        if (speechRunIdRef.current !== speechRunId) return;
         if (window.speechSynthesis.speaking || window.speechSynthesis.pending) return;
         setIsPlaying(false);
         setActiveSentenceId(null);
         setSpeechMessage("系统朗读没有启动，请确认浏览器声音权限和设备音量后再试。");
-      }, 1200);
+      }, 3000);
     };
 
-    const speakNext = () => {
+    const speakNext = (retryCount = 0) => {
+      if (speechRunIdRef.current !== speechRunId) return;
       const page = pages[pageIndex];
       const sentence = page?.sentences[sentenceIndex];
       if (!page || !sentence) {
         setIsPlaying(false);
         setActiveSentenceId(null);
+        setListenScope(null);
         return;
       }
       if (pageIndex !== currentPageIndex) onSavePosition(pageIndex);
@@ -1182,17 +1160,19 @@ function ContinuousReader({
       const utterance = new SpeechSynthesisUtterance(sentence.text);
       utteranceRef.current = utterance;
       utterance.lang = "zh-CN";
-      utterance.rate = preferences.playback_speed;
-      utterance.pitch = 0.9;
+      utterance.rate = Math.max(0.78, Math.min(1.08, preferences.playback_speed * 0.92));
+      utterance.pitch = 1;
       utterance.volume = 1;
       const voice = selectVoice();
       if (voice) utterance.voice = voice;
       utterance.onstart = () => {
+        if (speechRunIdRef.current !== speechRunId) return;
         if (speechStartTimerRef.current) window.clearTimeout(speechStartTimerRef.current);
         setIsPlaying(true);
         setSpeechMessage(null);
       };
       utterance.onend = () => {
+        if (speechRunIdRef.current !== speechRunId) return;
         if (speechStartTimerRef.current) window.clearTimeout(speechStartTimerRef.current);
         utteranceRef.current = null;
         if (follow) {
@@ -1219,8 +1199,15 @@ function ContinuousReader({
         }
         speakNext();
       };
-      utterance.onerror = () => {
+      utterance.onerror = (event) => {
+        if (speechRunIdRef.current !== speechRunId) return;
         if (speechStartTimerRef.current) window.clearTimeout(speechStartTimerRef.current);
+        if ((event.error === "interrupted" || event.error === "canceled") && retryCount < 1) {
+          utteranceRef.current = null;
+          window.setTimeout(() => speakNext(retryCount + 1), 160);
+          return;
+        }
+        if (event.error === "interrupted" || event.error === "canceled") return;
         utteranceRef.current = null;
         setIsPlaying(false);
         setActiveSentenceId(null);
@@ -1281,9 +1268,6 @@ function ContinuousReader({
   function handleReadingModeClick(mode: ImmersiveReadingMode) {
     markActivity();
     setTopPanel(null);
-    setSelectionMode(false);
-    setSelectedSentenceIds([]);
-    setSelectedTokenIds([]);
     setSpeechMessage(null);
     if (activeReadingMode === mode) {
       setModePanelOpen((open) => !open);
@@ -1361,37 +1345,6 @@ function ContinuousReader({
     } catch {
       setRecordingMessage("录音保存失败，请稍后再试。");
     }
-  }
-
-  function toggleSentenceSelection(sentence: Sentence) {
-    setSelectedSentenceIds((current) =>
-      current.includes(sentence.id) ? current.filter((id) => id !== sentence.id) : [...current, sentence.id]
-    );
-  }
-
-  function toggleTokenSelection(sentence: Sentence, token: ClassicToken) {
-    setSelectionMode(true);
-    setSelectedSentenceIds((current) => (current.includes(sentence.id) ? current : [...current, sentence.id]));
-    setSelectedTokenIds((current) => (current.includes(token.id) ? current.filter((id) => id !== token.id) : [...current, token.id]));
-  }
-
-  function startTokenSelection(sentence: Sentence, token: ClassicToken) {
-    markActivity();
-    setTopPanel(null);
-    setModePanelOpen(false);
-    setSelectionMode(true);
-    setSelectedSentenceIds([sentence.id]);
-    setSelectedTokenIds([token.id]);
-    showReaderNotice("点选文字，加入熟读");
-  }
-
-  function finishSentenceSelection() {
-    if (!selectedSentences.length) return;
-    onAddFocus(selectedSentences);
-    setSelectionMode(false);
-    setSelectedSentenceIds([]);
-    setSelectedTokenIds([]);
-    showReaderNotice("已加入熟读");
   }
 
   function renderRecordingControls(mode: RecordableReadingMode) {
@@ -1569,21 +1522,14 @@ function ContinuousReader({
         </div>
       ) : null}
 
-      <article className={clsx("flex min-h-0 flex-1 overflow-hidden py-4", selectionMode ? "items-start" : "items-center")}>
+      <article className="flex min-h-0 flex-1 items-center overflow-hidden py-4">
         <div className="max-h-full w-full overflow-hidden transition duration-200">
           <PinyinText
             activeSentenceIndex={activeSentenceIndex}
             fontSize={preferences.font_size}
             lineSpacing={preferences.line_spacing}
             mode={displayMode}
-            onLongPressToken={startTokenSelection}
-            onSelectSentence={toggleSentenceSelection}
-            onToggleToken={toggleTokenSelection}
-            selectableSentenceIds={selectionMode ? currentPage.sentenceIds : []}
-            selectedSentenceIds={selectedSentenceIds}
-            selectedTokenIds={selectedTokenIds}
             sentences={currentPage.sentences}
-            tokenSelectionMode={selectionMode}
             variant="immersive"
           />
         </div>
@@ -1649,35 +1595,7 @@ function ContinuousReader({
         </div>
       ) : null}
 
-      {selectionMode ? (
-        <ReaderPanelContainer className="mt-2 shrink-0" dataReaderControl ref={modePanelRef}>
-          <div className="flex items-center justify-between gap-3">
-            <p className="text-sm text-muted">已选择 {selectedTokenIds.length || selectedSentenceIds.length} 字</p>
-            <div className="flex gap-2">
-              <button
-                className="flex h-10 items-center gap-1 rounded-lg bg-moss/90 px-3 text-sm text-white disabled:opacity-45"
-                disabled={selectedSentenceIds.length === 0 && selectedTokenIds.length === 0}
-                onClick={finishSentenceSelection}
-                type="button"
-              >
-                <Check size={16} />
-                加入熟读
-              </button>
-              <button
-                className="h-10 rounded-lg border border-line px-3 text-sm text-muted"
-                onClick={() => {
-                  setSelectionMode(false);
-                  setSelectedSentenceIds([]);
-                  setSelectedTokenIds([]);
-                }}
-                type="button"
-              >
-                取消
-              </button>
-            </div>
-          </div>
-        </ReaderPanelContainer>
-      ) : modePanelOpen ? (
+      {modePanelOpen ? (
         <ReaderPanelContainer className="mt-2 shrink-0" dataReaderControl ref={modePanelRef}>
           {activeReadingMode === "SELF_READ" ? (
             <div className="space-y-3">

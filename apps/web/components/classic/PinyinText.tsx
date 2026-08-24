@@ -4,6 +4,7 @@ import type { ClassicToken, PinyinMode, Sentence, UserPreferences } from "@jingd
 import clsx from "clsx";
 import { Volume2, X } from "lucide-react";
 import { useRef, useState } from "react";
+import { selectPreferredChineseVoice } from "../../lib/speech-voice";
 import { PinyinSentence } from "./PinyinSentence";
 
 interface PinyinTextProps {
@@ -48,7 +49,9 @@ export function PinyinText({
     utteranceRef.current = utterance;
     utterance.lang = "zh-CN";
     utterance.rate = 0.82;
-    utterance.pitch = 0.9;
+    utterance.pitch = 1;
+    const voice = selectPreferredChineseVoice(window.speechSynthesis.getVoices());
+    if (voice) utterance.voice = voice;
     utterance.onend = () => {
       utteranceRef.current = null;
     };
