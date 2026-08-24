@@ -71,6 +71,8 @@ export interface Sentence {
   pronunciation_note: string | null;
   pronunciation_notes?: PronunciationNote[];
   audio_url: string | null;
+  audio_male_url?: string | null;
+  audio_female_url?: string | null;
   audio_slow_url: string | null;
   duration_ms: number;
 }
@@ -103,6 +105,7 @@ export interface UserPreferences {
   default_read_mode: ReadingMode;
   daily_goal_minutes: number | "free";
   playback_speed: 0.8 | 1 | 1.2;
+  voice_gender: "male" | "female";
   theme: "light" | "dark";
   reminder_enabled: boolean;
 }

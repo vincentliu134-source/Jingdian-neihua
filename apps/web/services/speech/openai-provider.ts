@@ -6,7 +6,7 @@ export class OpenAITTSProvider implements TTSProvider {
     private readonly model = process.env.OPENAI_TTS_MODEL ?? "gpt-4o-mini-tts"
   ) {}
 
-  async synthesize(input: { text: string; style?: string; speed?: number }): Promise<AudioResult> {
+  async synthesize(input: { text: string; gender?: "male" | "female"; style?: string; speed?: number }): Promise<AudioResult> {
     if (!this.apiKey) {
       throw new Error("OPENAI_API_KEY is required for audio generation.");
     }
@@ -25,7 +25,9 @@ export class OpenAITTSProvider implements TTSProvider {
         response_format: "mp3",
         instructions:
           input.style ??
-          "普通话，沉稳自然，字音清晰，略慢，不表演，停顿自然，适合经典朗读。"
+          (input.gender === "female"
+            ? "普通话，女性声音，温和自然，字音清晰，略慢，不表演，停顿自然，适合经典朗读。"
+            : "普通话，男性声音，沉稳自然，字音清晰，略慢，不表演，停顿自然，适合经典朗读。")
       })
     });
 

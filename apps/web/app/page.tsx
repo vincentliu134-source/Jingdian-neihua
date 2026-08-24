@@ -116,6 +116,7 @@ const defaultPreferences: UserPreferences = {
   default_read_mode: "VISUAL_READ",
   daily_goal_minutes: 10,
   playback_speed: 1,
+  voice_gender: "male",
   theme: "light",
   reminder_enabled: false
 };
@@ -503,6 +504,30 @@ function publicAssetUrl(url: string | null | undefined) {
   const normalized = url.startsWith("/") ? url : `/${url}`;
   if (!basePath || normalized.startsWith(`${basePath}/`)) return normalized;
   return `${basePath}${normalized}`;
+}
+
+function sentenceAudioUrl(sentence: Sentence, preferences: UserPreferences) {
+  const genderAudioUrl = preferences.voice_gender === "female" ? (sentence.audio_female_url ?? sentence.audio_url) : sentence.audio_male_url;
+  return publicAssetUrl(genderAudioUrl);
+}
+
+function getAudioPlaybackRate(speed: UserPreferences["playback_speed"]) {
+  if (speed === 0.8) return 0.75;
+  if (speed === 1.2) return 1.25;
+  return 1;
+}
+
+function applyAudioPlaybackRate(audio: HTMLAudioElement, speed: UserPreferences["playback_speed"]) {
+  audio.playbackRate = getAudioPlaybackRate(speed);
+  audio.defaultPlaybackRate = getAudioPlaybackRate(speed);
+  const pitchAwareAudio = audio as HTMLAudioElement & {
+    preservesPitch?: boolean;
+    mozPreservesPitch?: boolean;
+    webkitPreservesPitch?: boolean;
+  };
+  pitchAwareAudio.preservesPitch = true;
+  pitchAwareAudio.mozPreservesPitch = true;
+  pitchAwareAudio.webkitPreservesPitch = true;
 }
 
 function excerpt(text: string, maxLength = 12) {
@@ -1238,7 +1263,6 @@ function ContinuousReader({
   const [playbackMode, setPlaybackMode] = useState<"FOLLOW_READ" | "LISTEN" | null>(null);
   const [readerNotice, setReaderNotice] = useState<string | null>(null);
   const [speechMessage, setSpeechMessage] = useState<string | null>(null);
-  const [followAutoNext, setFollowAutoNext] = useState(false);
   const [followCursor, setFollowCursor] = useState({ pageIndex: currentPageIndex, sentenceIndex: 0 });
   const [recordingMessage, setRecordingMessage] = useState<string | null>(null);
   const [recordingMode, setRecordingMode] = useState<RecordableReadingMode | null>(null);
@@ -1250,7 +1274,6 @@ function ContinuousReader({
   const [goalNoticeDismissed, setGoalNoticeDismissed] = useState(false);
   const [followNextFeedback, setFollowNextFeedback] = useState(false);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
-  const followAutoNextRef = useRef(followAutoNext);
   const followCursorRef = useRef(followCursor);
   const lastActivityRef = useRef(Date.now());
   const modePanelRef = useRef<HTMLDivElement | null>(null);
@@ -1260,7 +1283,6 @@ function ContinuousReader({
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
   const localAudioRef = useRef<HTMLAudioElement | null>(null);
   const localAudioUrlRef = useRef<string | null>(null);
-  const followPauseTimerRef = useRef<number | null>(null);
   const speechStartTimerRef = useRef<number | null>(null);
   const followFeedbackTimerRef = useRef<number | null>(null);
   const speechRunIdRef = useRef(0);
@@ -1297,7 +1319,6 @@ function ContinuousReader({
       window.speechSynthesis?.cancel();
       utteranceRef.current = null;
       if (speechStartTimerRef.current) window.clearTimeout(speechStartTimerRef.current);
-      if (followPauseTimerRef.current) window.clearTimeout(followPauseTimerRef.current);
       if (followFeedbackTimerRef.current) window.clearTimeout(followFeedbackTimerRef.current);
       if (noticeTimerRef.current) window.clearTimeout(noticeTimerRef.current);
       recordingSessionRef.current?.discard();
@@ -1309,8 +1330,9 @@ function ContinuousReader({
   }, [followCursor]);
 
   useEffect(() => {
-    followAutoNextRef.current = followAutoNext;
-  }, [followAutoNext]);
+    if (!localAudioRef.current) return;
+    applyAudioPlaybackRate(localAudioRef.current, preferences.playback_speed);
+  }, [preferences.playback_speed]);
 
   useEffect(() => {
     const nextCursor = { pageIndex: currentPageIndex, sentenceIndex: 0 };
@@ -1390,7 +1412,6 @@ function ContinuousReader({
       window.clearTimeout(speechStartTimerRef.current);
       speechStartTimerRef.current = null;
     }
-    if (followPauseTimerRef.current) window.clearTimeout(followPauseTimerRef.current);
     setIsPlaying(false);
     setPlaybackMode(null);
     setActiveSentenceId(null);
@@ -1459,7 +1480,6 @@ function ContinuousReader({
         window.clearTimeout(speechStartTimerRef.current);
         speechStartTimerRef.current = null;
       }
-      if (followPauseTimerRef.current) window.clearTimeout(followPauseTimerRef.current);
       utteranceRef.current = null;
       setIsPlaying(false);
       setActiveSentenceId(null);
@@ -1474,7 +1494,7 @@ function ContinuousReader({
     let sentenceIndex = startSentenceIndex;
 
     const selectVoice = () => {
-      return selectPreferredChineseVoice(window.speechSynthesis.getVoices());
+      return selectPreferredChineseVoice(window.speechSynthesis.getVoices(), preferences.voice_gender);
     };
 
     const speakUtterance = (utterance: SpeechSynthesisUtterance) => {
@@ -1535,9 +1555,7 @@ function ContinuousReader({
         speakNext();
       };
 
-      const staticAudioUrl = publicAssetUrl(
-        preferences.playback_speed === 0.8 && sentence.audio_slow_url ? sentence.audio_slow_url : sentence.audio_url
-      );
+      const staticAudioUrl = sentenceAudioUrl(sentence, preferences);
       if (retryCount === 0 && staticAudioUrl) {
         let handled = false;
         const handleAudioFailure = () => {
@@ -1551,7 +1569,13 @@ function ContinuousReader({
         const audio = new Audio(staticAudioUrl);
         localAudioRef.current = audio;
         localAudioUrlRef.current = staticAudioUrl;
-        audio.playbackRate = Math.max(0.8, Math.min(1.2, preferences.playback_speed));
+        audio.preload = "auto";
+        applyAudioPlaybackRate(audio, preferences.playback_speed);
+        audio.onplaying = () => {
+          if (speechRunIdRef.current !== speechRunId) return;
+          setIsPlaying(true);
+          setSpeechMessage(null);
+        };
         audio.onended = () => {
           if (handled) return;
           handled = true;
@@ -1561,6 +1585,7 @@ function ContinuousReader({
         audio.onerror = handleAudioFailure;
         setIsPlaying(true);
         setSpeechMessage(null);
+        audio.load();
         void audio.play().catch(handleAudioFailure);
         return;
       }
@@ -1641,15 +1666,9 @@ function ContinuousReader({
     return null;
   }
 
-  function handleFollowSentenceFinished() {
-    if (!followAutoNextRef.current) return;
-    if (followPauseTimerRef.current) window.clearTimeout(followPauseTimerRef.current);
-    followPauseTimerRef.current = window.setTimeout(() => advanceFollow(true), 2600);
-  }
-
   function playFollowAt(position = followCursorRef.current) {
     setFollowCursorPosition(position);
-    playFromPage(true, true, position.pageIndex, position.sentenceIndex, handleFollowSentenceFinished, null);
+    playFromPage(true, true, position.pageIndex, position.sentenceIndex, undefined, null);
   }
 
   function advanceFollow(playAfterMove = false) {
@@ -1821,7 +1840,7 @@ function ContinuousReader({
 
   return (
     <section
-      className="relative -mx-4 -mb-24 -mt-5 flex h-[100dvh] min-h-0 flex-col overflow-hidden bg-paper px-5 pb-4 pt-5 sm:-mx-6 sm:px-8"
+      className="relative -mx-4 -mb-24 -mt-5 flex min-h-[100dvh] flex-col overflow-y-auto bg-paper px-5 pb-8 pt-5 sm:-mx-6 sm:px-8"
       onClick={handleReaderClick}
       onTouchEnd={handleTouchEnd}
       onTouchStart={(event) => setTouchStartX(event.touches[0]?.clientX ?? null)}
@@ -1930,8 +1949,8 @@ function ContinuousReader({
         </div>
       ) : null}
 
-      <article className="flex min-h-0 flex-1 items-center overflow-hidden py-4">
-        <div className="max-h-full w-full overflow-hidden transition duration-200">
+      <article className="flex min-h-[calc(100dvh-230px)] shrink-0 items-center overflow-visible py-4">
+        <div className="w-full overflow-visible transition duration-200">
           <PinyinText
             activeSentenceIndex={activeSentenceIndex}
             fontSize={preferences.font_size}
@@ -2036,22 +2055,6 @@ function ContinuousReader({
                   <ChevronRight size={16} />
                 </button>
               </div>
-              <div className="grid grid-cols-2 gap-2">
-                <button
-                  className="h-10 rounded-lg border border-line text-sm text-moss transition active:scale-[0.98]"
-                  onClick={() => setFollowAutoNext(false)}
-                  type="button"
-                >
-                  手动下一句
-                </button>
-                <button
-                  className="h-10 rounded-lg border border-line text-sm text-moss transition active:scale-[0.98]"
-                  onClick={() => setFollowAutoNext(true)}
-                  type="button"
-                >
-                  自动下一句
-                </button>
-              </div>
               <ReaderOptionGrid
                 label="语速"
                 onChange={(value) => updatePreferences({ playback_speed: Number(value) as 0.8 | 1 | 1.2 })}
@@ -2061,6 +2064,15 @@ function ContinuousReader({
                   ["1.2", "1.2x"]
                 ]}
                 value={String(preferences.playback_speed)}
+              />
+              <ReaderOptionGrid
+                label="声音"
+                onChange={(value) => updatePreferences({ voice_gender: value as UserPreferences["voice_gender"] })}
+                options={[
+                  ["male", "男声"],
+                  ["female", "女声"]
+                ]}
+                value={preferences.voice_gender}
               />
               {renderRecordingControls("FOLLOW_READ")}
               {speechMessage ? <p className="text-sm leading-6 text-muted">{speechMessage}</p> : null}
@@ -2104,6 +2116,15 @@ function ContinuousReader({
                   ["1.2", "1.2x"]
                 ]}
                 value={String(preferences.playback_speed)}
+              />
+              <ReaderOptionGrid
+                label="声音"
+                onChange={(value) => updatePreferences({ voice_gender: value as UserPreferences["voice_gender"] })}
+                options={[
+                  ["male", "男声"],
+                  ["female", "女声"]
+                ]}
+                value={preferences.voice_gender}
               />
               {isPlaying ? (
                 <button className="flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-line text-sm text-muted" onClick={stopSpeech} type="button">
@@ -2667,6 +2688,15 @@ function MineView({
             ["1.2", "1.2x"]
           ]}
           value={String(preferences.playback_speed)}
+        />
+        <SelectRow
+          label="朗读声音"
+          onChange={(value) => updatePreferences({ voice_gender: value as UserPreferences["voice_gender"] })}
+          options={[
+            ["male", "男声"],
+            ["female", "女声"]
+          ]}
+          value={preferences.voice_gender}
         />
         <ToggleRow
           checked={preferences.theme === "dark"}
