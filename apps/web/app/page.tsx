@@ -94,7 +94,7 @@ interface LocalState {
   totalActiveSeconds: number;
 }
 
-const STORAGE_KEY = "jingdian-neihua-v2-continuous";
+const STORAGE_KEY = "jingdian-neihua-v3-personal";
 
 const defaultPreferences: UserPreferences = {
   pinyin_mode: "pinyin",
@@ -109,13 +109,13 @@ const defaultPreferences: UserPreferences = {
 
 const defaultSectionProgress: SectionProgress = {
   section_id: "liaofan-section-1",
-  listen_count: 5,
-  follow_read_count: 8,
-  visual_read_count: 8,
-  independent_read_count: 2,
-  total_repeat_count: 23,
-  days_practiced: 5,
-  mastery: "熟悉",
+  listen_count: 0,
+  follow_read_count: 0,
+  visual_read_count: 0,
+  independent_read_count: 0,
+  total_repeat_count: 0,
+  days_practiced: 0,
+  mastery: "初见",
   last_read_at: null,
   next_review_at: null,
   completed: false
@@ -213,14 +213,12 @@ const defaultState: LocalState = {
   currentCycleFullReadEligible: true,
   lastReadAt: null,
   preferences: defaultPreferences,
-  streakDays: 12,
-  dailyActiveSeconds: {
-    [getDateKey()]: 8 * 60
-  },
+  streakDays: 0,
+  dailyActiveSeconds: {},
   dailyReadingSessions: [],
   savedRecordings: [],
-  todayActiveSeconds: 8 * 60,
-  totalActiveSeconds: 19 * 3600 + 42 * 60
+  todayActiveSeconds: 0,
+  totalActiveSeconds: 0
 };
 
 const ACTIVE_READING_WINDOW_MS = 90 * 1000;
@@ -479,7 +477,8 @@ export default function HomePage() {
   const currentPageIndex = getPageIndexForSentence(pages, state.currentSentenceId);
   const currentPage = pages[currentPageIndex] ?? pages[0]!;
   const currentChapter = liaofanChapters.find((chapter) => chapter.id === currentPage.chapterId) ?? liaofanChapters[0]!;
-  const progressPercent = pages.length ? Math.max(1, Math.round(((currentPageIndex + 1) / pages.length) * 100)) : 0;
+  const hasReadingActivity = Boolean(state.lastReadAt || state.todayActiveSeconds > 0 || state.totalActiveSeconds > 0 || state.fullReadCount > 0);
+  const progressPercent = hasReadingActivity && pages.length ? Math.max(1, Math.round(((currentPageIndex + 1) / pages.length) * 100)) : 0;
   const currentCycle = state.cycles.find((cycle) => cycle.cycle_no === state.currentCycleNo) ?? state.cycles[0]!;
 
   useEffect(() => {
