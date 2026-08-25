@@ -1164,11 +1164,14 @@ function TodayView({
             <button
               aria-expanded={goalMenuOpen}
               aria-label="本次相伴时间"
-              className="flex h-12 w-full min-w-0 items-center justify-center gap-1.5 rounded-lg border border-line bg-[#fffdf8] px-2 text-sm font-medium text-moss shadow-sm"
+              className="flex h-12 w-full min-w-0 items-center justify-center gap-1.5 rounded-lg border border-line bg-[#fffdf8] px-2 text-sm font-medium text-moss shadow-sm sm:px-3"
               onClick={() => setGoalMenuOpen((open) => !open)}
               type="button"
             >
-              <span className="truncate">本次相伴 {goalLabel}</span>
+              <span className="min-w-0 truncate">
+                <span className="hidden min-[390px]:inline">本次</span>相伴
+              </span>
+              <span className="shrink-0 whitespace-nowrap font-semibold">{goalLabel}</span>
               <ChevronDown className="shrink-0" size={16} />
             </button>
             {goalMenuOpen ? (
