@@ -22,6 +22,7 @@ import {
   Home,
   Library,
   List,
+  MessageCircle,
   Mic,
   Pause,
   Play,
@@ -108,6 +109,7 @@ interface LocalState {
 }
 
 const STORAGE_KEY = "jingdian-neihua-v3-personal";
+const FEEDBACK_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeBVY8puD6585HpaJAHQ6BDshfiY0L_6EB-2GGUX2ftGiJRmQ/viewform";
 
 const defaultPreferences: UserPreferences = {
   pinyin_mode: "pinyin",
@@ -1018,6 +1020,7 @@ export default function HomePage() {
                 <p className="text-sm text-muted">经典内化</p>
                 <h1 className="mt-1 text-2xl font-semibold tracking-[0]">熟读经典，让理解自然发生</h1>
               </div>
+              <FeedbackLink compact />
             </header>
 
             {activeTab === "today" && (
@@ -1080,6 +1083,7 @@ export default function HomePage() {
                 onClearHistory={clearReadingHistory}
                 onOpenLatestFocus={openLatestFocusPassage}
                 onUpdateDisplayName={updateDisplayName}
+                feedbackUrl={FEEDBACK_FORM_URL}
                 preferences={state.preferences}
                 streakDays={currentClassicStreakDays}
                 totalActiveSeconds={currentClassicTotalActiveSeconds}
@@ -2532,6 +2536,7 @@ function FocusReadingView({
 function MineView({
   classic,
   displayName,
+  feedbackUrl,
   focusCount,
   onClearHistory,
   onOpenLatestFocus,
@@ -2543,6 +2548,7 @@ function MineView({
 }: {
   classic: Classic;
   displayName: string;
+  feedbackUrl: string;
   focusCount: number;
   onClearHistory: () => void;
   onOpenLatestFocus: () => void;
@@ -2725,6 +2731,25 @@ function MineView({
 
       <div className="rounded-lg border border-line bg-card p-5">
         <div className="flex items-start justify-between gap-4">
+          <div className="min-w-0">
+            <h2 className="font-medium">反馈建议</h2>
+            <p className="mt-2 leading-7 text-muted">遇到音频、拼音、页面显示或使用体验问题，可以把建议发给我们。</p>
+          </div>
+          <MessageCircle className="mt-1 shrink-0 text-moss" size={22} />
+        </div>
+        <a
+          className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-moss/90 px-4 text-sm font-medium text-white transition hover:bg-[#526459]"
+          href={feedbackUrl}
+          rel="noreferrer"
+          target="_blank"
+        >
+          <MessageCircle size={17} />
+          填写反馈建议
+        </a>
+      </div>
+
+      <div className="rounded-lg border border-line bg-card p-5">
+        <div className="flex items-start justify-between gap-4">
           <div>
             <h2 className="font-medium">历史记录</h2>
             <p className="mt-2 leading-7 text-muted">清空诵读进度、重点熟读和时间记录，阅读设置会保留。</p>
@@ -2739,6 +2764,24 @@ function MineView({
         </button>
       </div>
     </section>
+  );
+}
+
+function FeedbackLink({ compact = false }: { compact?: boolean }) {
+  return (
+    <a
+      aria-label="填写反馈建议"
+      className={clsx(
+        "shrink-0 items-center justify-center gap-2 rounded-full border border-line bg-card/95 font-medium text-moss shadow-sm transition hover:bg-[#eef1ea]",
+        compact ? "grid size-11 sm:flex sm:w-auto sm:px-4 sm:text-sm" : "flex h-11 px-4 text-sm"
+      )}
+      href={FEEDBACK_FORM_URL}
+      rel="noreferrer"
+      target="_blank"
+    >
+      <MessageCircle size={18} />
+      {compact ? <span className="hidden sm:inline">反馈</span> : <span>反馈</span>}
+    </a>
   );
 }
 
