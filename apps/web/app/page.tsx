@@ -109,7 +109,7 @@ interface LocalState {
 }
 
 const STORAGE_KEY = "jingdian-neihua-v3-personal";
-const FEEDBACK_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeBVY8puD6585HpaJAHQ6BDshfiY0L_6EB-2GGUX2ftGiJRmQ/viewform";
+const FEEDBACK_FORM_URL = "https://v.wjx.cn/vm/w0QDCYl.aspx";
 
 const defaultPreferences: UserPreferences = {
   pinyin_mode: "pinyin",
