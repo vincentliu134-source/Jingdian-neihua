@@ -31,7 +31,7 @@ import {
   UserRound
 } from "lucide-react";
 import type { ReactNode } from "react";
-import { forwardRef, useEffect, useMemo, useRef, useState } from "react";
+import { forwardRef, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { PinyinText } from "../components/classic/PinyinText";
 import {
   activeClassics,
@@ -235,6 +235,12 @@ function calculateStreakDays(records: Record<string, number>) {
     cursor.setDate(cursor.getDate() - 1);
   }
   return streak;
+}
+
+// "同行" counts every calendar day spent with this selected classic. "连续"
+// remains the unbroken run ending today; both values use the same daily ledger.
+function calculateCompanionDays(records: Record<string, number>) {
+  return Object.values(records).filter((seconds) => seconds > 0).length;
 }
 
 function normalizeReadingPositions(value: unknown): Record<string, StoredReadingPosition> {
@@ -658,6 +664,7 @@ export default function HomePage() {
   const currentClassicTodayActiveSeconds = currentClassicDailyActiveSeconds[getDateKey()] ?? 0;
   const currentClassicTotalActiveSeconds = sumDailyActiveSeconds(currentClassicDailyActiveSeconds);
   const currentClassicStreakDays = calculateStreakDays(currentClassicDailyActiveSeconds);
+  const currentClassicCompanionDays = calculateCompanionDays(currentClassicDailyActiveSeconds);
   const currentClassicFullReadCount = currentClassicCycles.filter((cycle) => cycle.completed).length;
   const currentClassicReadingSessions = state.dailyReadingSessions.filter((session) => session.classicId === state.currentClassicId);
   const currentClassicSavedRecordings = state.savedRecordings.filter((recording) => recording.classicId === state.currentClassicId);
@@ -666,7 +673,9 @@ export default function HomePage() {
   );
   const progressPercent = getOverallProgress(pages, currentPageIndex, hasCurrentCycleActivity);
 
-  useEffect(() => {
+  // Do this before the first paint so a cached reading history never flashes
+  // the empty server fallback of "0天" when the mobile app opens.
+  useLayoutEffect(() => {
     setState(readStoredState());
     setHydrated(true);
   }, []);
@@ -1033,7 +1042,7 @@ export default function HomePage() {
                 onStart={() => setScreen("reader")}
                 preferences={state.preferences}
                 progressPercent={progressPercent}
-                streakDays={currentClassicStreakDays}
+                companionDays={currentClassicCompanionDays}
                 todayActiveSeconds={currentClassicTodayActiveSeconds}
                 updatePreferences={updatePreferences}
               />
@@ -1071,6 +1080,7 @@ export default function HomePage() {
                 progressPercent={progressPercent}
                 fullReadCount={currentClassicFullReadCount}
                 savedRecordings={currentClassicSavedRecordings}
+                companionDays={currentClassicCompanionDays}
                 streakDays={currentClassicStreakDays}
                 totalActiveSeconds={currentClassicTotalActiveSeconds}
               />
@@ -1085,7 +1095,7 @@ export default function HomePage() {
                 onUpdateDisplayName={updateDisplayName}
                 feedbackUrl={FEEDBACK_FORM_URL}
                 preferences={state.preferences}
-                streakDays={currentClassicStreakDays}
+                companionDays={currentClassicCompanionDays}
                 totalActiveSeconds={currentClassicTotalActiveSeconds}
                 updatePreferences={updatePreferences}
               />
@@ -1108,7 +1118,7 @@ function TodayView({
   onStart,
   preferences,
   progressPercent,
-  streakDays,
+  companionDays,
   todayActiveSeconds,
   updatePreferences
 }: {
@@ -1120,7 +1130,7 @@ function TodayView({
   onStart: () => void;
   preferences: UserPreferences;
   progressPercent: number;
-  streakDays: number;
+  companionDays: number;
   todayActiveSeconds: number;
   updatePreferences: (next: Partial<UserPreferences>) => void;
 }) {
@@ -1161,7 +1171,7 @@ function TodayView({
         <div className="mt-5 grid grid-cols-3 gap-3 border-t border-line pt-5">
           <Metric label="今日相伴" value={todayActiveSeconds > 0 ? formatActiveDuration(todayActiveSeconds) : "还未开始"} />
           <Metric label={cycleLabel} value={`${progressPercent}%`} />
-          <Metric label="同行" value={`${streakDays}天`} />
+          <Metric label="同行" value={`${companionDays}天`} />
         </div>
         <div className="mt-5 grid grid-cols-[0.92fr_1.08fr] gap-3">
           <div className="relative min-w-0" data-reader-control="true">
@@ -2357,6 +2367,7 @@ function JourneyView({
   progressPercent,
   fullReadCount,
   savedRecordings,
+  companionDays,
   streakDays,
   totalActiveSeconds
 }: {
@@ -2371,6 +2382,7 @@ function JourneyView({
   progressPercent: number;
   fullReadCount: number;
   savedRecordings: SavedRecording[];
+  companionDays: number;
   streakDays: number;
   totalActiveSeconds: number;
 }) {
@@ -2390,7 +2402,7 @@ function JourneyView({
 
       <div className="rounded-lg border border-line bg-card p-5">
         <p className="text-sm text-muted">长期历程</p>
-        <p className="mt-2 text-3xl font-semibold">同行 {streakDays} 天</p>
+        <p className="mt-2 text-3xl font-semibold">同行 {companionDays} 天</p>
         <div className="mt-5 grid grid-cols-3 gap-3">
           <Metric label="累计相伴" value={formatActiveDuration(totalActiveSeconds)} />
           <Metric label="完整诵读" value={fullReadCount > 0 ? `${fullReadCount}遍` : "进行中"} />
@@ -2542,7 +2554,7 @@ function MineView({
   onOpenLatestFocus,
   onUpdateDisplayName,
   preferences,
-  streakDays,
+  companionDays,
   totalActiveSeconds,
   updatePreferences
 }: {
@@ -2554,7 +2566,7 @@ function MineView({
   onOpenLatestFocus: () => void;
   onUpdateDisplayName: (displayName: string) => void;
   preferences: UserPreferences;
-  streakDays: number;
+  companionDays: number;
   totalActiveSeconds: number;
   updatePreferences: (next: Partial<UserPreferences>) => void;
 }) {
@@ -2621,7 +2633,7 @@ function MineView({
                 </button>
               </div>
             )}
-            <p className="text-sm text-muted">与经典同行 {streakDays} 天</p>
+            <p className="text-sm text-muted">与经典同行 {companionDays} 天</p>
           </div>
         </div>
       </div>

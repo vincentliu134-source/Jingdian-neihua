@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>视频发布文案</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      color: #111;
+      line-height: 1.9;
+      font-size: 15px;
+      padding: 28px;
+    }
+    h1 {
+      font-size: 24px;
+      margin: 0 0 24px;
+    }
+    h2 {
+      font-size: 18px;
+      margin: 26px 0 10px;
+      color: #9b1713;
+    }
+    .label {
+      font-weight: 700;
+      margin-top: 14px;
+    }
+    p {
+      margin: 6px 0 14px;
+    }
+    .box {
+      border: 1px solid #e6e6e6;
+      padding: 16px 18px;
+      margin: 12px 0 24px;
+      border-radius: 8px;
+      background: #fafafa;
+    }
+  </style>
+</head>
+<body>
+  <h1>视频发布文案</h1>
+
+  <h2>发微信短视频文案</h2>
+  <div class="box">
+    <p class="label">封面图标题：</p>
+    <p>熟读经典\n让理解自然发生</p>
+
+    <p class="label">短标题：</p>
+    <p>经典内化：熟读经典，让理解自然发生</p>
+
+    <p class="label">描述：</p>
+    <p>一时兴起，用 AI 编程做了一款叫「经典内化」的朗读工具。它不是电子书阅读器，而是想让每天诵读经典这件事更容易开始、更容易重复：选择经典，设定相伴时间，自读、跟读或听诵，读到哪里就留在哪里。现在已放入《了凡四训》《道德经》《金刚经》和《心经》。试用链接：请替换为正式链接。</p>
+
+    <p class="label">话题：</p>
+    <p>#经典内化 #诵读经典 #了凡四训 #道德经 #金刚经 #心经 #读书百遍其义自见 #AI工具 #个人成长</p>
+  </div>
+
+  <h2>发朋友圈文案</h2>
+  <div class="box">
+    <p>最近用 AI 编程做了一个自己的朗读工具，叫「经典内化」。起因是重新读《了凡四训》和《了凡生意经》后，对念头、信心、利他和学习这几件事有了新的触动。这个工具很简单：打开、选一部经典、设定今天相伴几分钟，然后自读、跟读或听诵。希望它能让我，也能让有缘看到的人，少一点开始诵读的阻力，让经典智慧多一点机会内化于心。试用链接：请替换为正式链接。</p>
+  </div>
+</body>
+</html>

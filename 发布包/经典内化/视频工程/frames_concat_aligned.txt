@@ -1,0 +1,17 @@
+file 'scene-frames/scene-00.png'
+duration 5.812
+file 'scene-frames/scene-01.png'
+duration 11.213
+file 'scene-frames/scene-02.png'
+duration 16.112
+file 'scene-frames/scene-03.png'
+duration 15.013
+file 'scene-frames/scene-04.png'
+duration 22.100
+file 'scene-frames/scene-05.png'
+duration 5.587
+file 'scene-frames/scene-06.png'
+duration 15.925
+file 'scene-frames/scene-07.png'
+duration 18.950
+file 'scene-frames/scene-07.png'

@@ -1,0 +1,36 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Default,Hiragino Sans GB,34,&H00FFFFFF,&H000000FF,&H00000000,&H99000000,0,0,0,0,100,100,0,0,1,3,0,2,220,220,120,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,00:00:00.10,00:00:05.86,Default,,0,0,0,,一时兴起，我用 AI 编程做了一款朗读工具，\N名字叫「经典内化」。
+Dialogue: 0,00:00:05.81,00:00:10.50,Default,,0,0,0,,它不是电子书阅读器，我想解决的也不是多看几页书。
+Dialogue: 0,00:00:10.50,00:00:17.02,Default,,0,0,0,,我真正想做的，是把每天诵读经典这件事，\N变得更容易开始，也更容易重复。
+Dialogue: 0,00:00:17.02,00:00:23.18,Default,,0,0,0,,最近重新读《了凡四训》，又读到从企业管理角度解读\N它的《了凡生意经》。
+Dialogue: 0,00:00:23.18,00:00:27.12,Default,,0,0,0,,其中一个很触动我的点，是念头本身有能量。
+Dialogue: 0,00:00:27.12,00:00:33.13,Default,,0,0,0,,一个人心里起什么念，往往会影响他的信心、行动，\N甚至做事的结果。
+Dialogue: 0,00:00:33.13,00:00:35.95,Default,,0,0,0,,那怎么让自己的念头更有能量？
+Dialogue: 0,00:00:35.95,00:00:41.93,Default,,0,0,0,,我现在的理解，一个方向是向外利他，少一点求人，\N更多去帮助别人。
+Dialogue: 0,00:00:41.93,00:00:48.15,Default,,0,0,0,,另一个方向是向内学习，用正确的经典，\N慢慢修正自己的认知和行为。
+Dialogue: 0,00:00:48.15,00:00:51.83,Default,,0,0,0,,诵读经典，就是一种很朴素的学习方式。
+Dialogue: 0,00:00:51.83,00:00:54.81,Default,,0,0,0,,先不急着解释，也不急着总结。
+Dialogue: 0,00:00:54.81,00:01:00.95,Default,,0,0,0,,只是反复读，让文字一遍一遍经过自己的声音、\N呼吸和注意力。
+Dialogue: 0,00:01:00.95,00:01:03.80,Default,,0,0,0,,所以「经典内化」的设计很简单。
+Dialogue: 0,00:01:03.80,00:01:10.25,Default,,0,0,0,,打开网页，选择一部经典，设定今天想相伴几分钟，\N然后开始诵读。
+Dialogue: 0,00:01:10.25,00:01:13.10,Default,,0,0,0,,可以自读，也可以跟读、听诵。
+Dialogue: 0,00:01:13.10,00:01:15.83,Default,,0,0,0,,读到哪里，进度就留在哪里。
+Dialogue: 0,00:01:15.83,00:01:20.01,Default,,0,0,0,,每天回来一点点，让理解在重复里自然发生。
+Dialogue: 0,00:01:20.01,00:01:24.53,Default,,0,0,0,,现在里面放了《了凡四训》《道德经》《金刚经》和《\N心经》。
+Dialogue: 0,00:01:24.53,00:01:29.30,Default,,0,0,0,,我更建议一段时间只专注一门经典，不求多，不求快。
+Dialogue: 0,00:01:29.30,00:01:31.76,Default,,0,0,0,,读书百遍，其义自见。
+Dialogue: 0,00:01:31.76,00:01:39.80,Default,,0,0,0,,也许真正重要的，不是今天立刻懂了多少，\N而是经典的高能量信息，正在慢慢进入我们的潜意识。
+Dialogue: 0,00:01:39.80,00:01:42.21,Default,,0,0,0,,这也是我做「经典内化」的初衷：
+Dialogue: 0,00:01:42.21,00:01:50.65,Default,,0,0,0,,让诵读这件事少一点阻力，让经典智慧多一点机会，\N内化于心，长成更稳定的信心和直觉。
