@@ -163,9 +163,13 @@
     "id": "xinjing-sentence-1-2",
     "section_id": "xinjing-section-1",
     "sentence_no": 2,
-    "text": "舍利子！",
-    "pinyin": "shè lì zǐ！",
+    "text": "“舍利子！",
+    "pinyin": "“ shè lì zǐ！",
     "tokens": [
+      {
+        "id": "xinjing-sentence-1-2-open",
+        "hanzi": "“"
+      },
       {
         "id": "xinjing-sentence-1-2-t-1",
         "hanzi": "舍",
@@ -302,8 +306,8 @@
     "id": "xinjing-sentence-1-4",
     "section_id": "xinjing-section-1",
     "sentence_no": 4,
-    "text": "受、想、行、识，亦复如是。",
-    "pinyin": "shòu、 xiǎng、 xíng、 shí， yì fù rú shì。",
+    "text": "受、想、行、识，亦复如是。”",
+    "pinyin": "shòu、 xiǎng、 xíng、 shí， yì fù rú shì。”",
     "tokens": [
       {
         "id": "xinjing-sentence-1-4-t-1",
@@ -348,7 +352,7 @@
         "id": "xinjing-sentence-1-4-t-8",
         "hanzi": "是",
         "pinyin": "shì",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -364,9 +368,13 @@
     "id": "xinjing-sentence-1-5",
     "section_id": "xinjing-section-1",
     "sentence_no": 5,
-    "text": "舍利子！",
-    "pinyin": "shè lì zǐ！",
+    "text": "“舍利子！",
+    "pinyin": "“ shè lì zǐ！",
     "tokens": [
+      {
+        "id": "xinjing-sentence-1-5-open",
+        "hanzi": "“"
+      },
       {
         "id": "xinjing-sentence-1-5-t-1",
         "hanzi": "舍",
@@ -921,8 +929,8 @@
     "id": "xinjing-sentence-1-13",
     "section_id": "xinjing-section-1",
     "sentence_no": 13,
-    "text": "无智，亦无得。",
-    "pinyin": "wú zhì， yì wú dé。",
+    "text": "无智，亦无得。”",
+    "pinyin": "wú zhì， yì wú dé。”",
     "tokens": [
       {
         "id": "xinjing-sentence-1-13-t-1",
@@ -949,7 +957,7 @@
         "id": "xinjing-sentence-1-13-t-5",
         "hanzi": "得",
         "pinyin": "dé",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -965,9 +973,13 @@
     "id": "xinjing-sentence-1-14",
     "section_id": "xinjing-section-1",
     "sentence_no": 14,
-    "text": "以无所得故，菩提萨埵依般若波罗蜜多故，心无挂碍；",
-    "pinyin": "yǐ wú suǒ dé gù， pú tí sà duǒ yī bō rě bō luó mì duō gù， xīn wú guà ài；",
+    "text": "“以无所得故，菩提萨埵依般若波罗蜜多故，心无挂碍；",
+    "pinyin": "“ yǐ wú suǒ dé gù， pú tí sà duǒ yī bō rě bō luó mì duō gù， xīn wú guà ài；",
     "tokens": [
+      {
+        "id": "xinjing-sentence-1-14-open",
+        "hanzi": "“"
+      },
       {
         "id": "xinjing-sentence-1-14-t-1",
         "hanzi": "以",
@@ -1216,8 +1228,8 @@
     "id": "xinjing-sentence-1-16",
     "section_id": "xinjing-section-1",
     "sentence_no": 16,
-    "text": "三世诸佛依般若波罗蜜多故，得阿耨多罗三藐三菩提。",
-    "pinyin": "sān shì zhū fó yī bō rě bō luó mì duō gù， dé ā nòu duō luó sān miǎo sān pú tí。",
+    "text": "三世诸佛依般若波罗蜜多故，得阿耨多罗三藐三菩提。”",
+    "pinyin": "sān shì zhū fó yī bō rě bō luó mì duō gù， dé ā nòu duō luó sān miǎo sān pú tí。”",
     "tokens": [
       {
         "id": "xinjing-sentence-1-16-t-1",
@@ -1344,7 +1356,7 @@
         "id": "xinjing-sentence-1-16-t-22",
         "hanzi": "提",
         "pinyin": "tí",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -1360,9 +1372,13 @@
     "id": "xinjing-sentence-1-17",
     "section_id": "xinjing-section-1",
     "sentence_no": 17,
-    "text": "故知般若波罗蜜多是大神咒、是大明咒、是无上咒、是无等等咒，能除一切苦，真实不虚，故说般若波罗蜜多咒。",
-    "pinyin": "gù zhī bō rě bō luó mì duō shì dà shén zhòu、 shì dà míng zhòu、 shì wú shàng zhòu、 shì wú děng děng zhòu， néng chú yí qiè kǔ， zhēn shí bù xū， gù shuō bō rě bō luó mì duō zhòu。",
+    "text": "“故知般若波罗蜜多是大神咒、是大明咒、是无上咒、是无等等咒，能除一切苦，真实不虚，故说般若波罗蜜多咒。”",
+    "pinyin": "“ gù zhī bō rě bō luó mì duō shì dà shén zhòu、 shì dà míng zhòu、 shì wú shàng zhòu、 shì wú děng děng zhòu， néng chú yí qiè kǔ， zhēn shí bù xū， gù shuō bō rě bō luó mì duō zhòu。”",
     "tokens": [
+      {
+        "id": "xinjing-sentence-1-17-open",
+        "hanzi": "“"
+      },
       {
         "id": "xinjing-sentence-1-17-t-1",
         "hanzi": "故",
@@ -1603,7 +1619,7 @@
         "id": "xinjing-sentence-1-17-t-43",
         "hanzi": "咒",
         "pinyin": "zhòu",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -1619,8 +1635,8 @@
     "id": "xinjing-sentence-1-18",
     "section_id": "xinjing-section-1",
     "sentence_no": 18,
-    "text": "即说咒曰：揭帝揭帝般罗揭帝般罗僧揭帝菩提莎婆诃",
-    "pinyin": "jí shuō zhòu yuē： jiē dì jiē dì bān luó jiē dì bān luó sēng jiē dì pú tí suō pó hē",
+    "text": "即说咒曰：“揭帝揭帝般罗揭帝般罗僧揭帝菩提莎婆诃”",
+    "pinyin": "jí shuō zhòu yuē：“ jiē dì jiē dì bān luó jiē dì bān luó sēng jiē dì pú tí suō pó hē”",
     "tokens": [
       {
         "id": "xinjing-sentence-1-18-t-1",
@@ -1641,7 +1657,7 @@
         "id": "xinjing-sentence-1-18-t-4",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "xinjing-sentence-1-18-t-5",
@@ -1741,7 +1757,8 @@
       {
         "id": "xinjing-sentence-1-18-t-22",
         "hanzi": "诃",
-        "pinyin": "hē"
+        "pinyin": "hē",
+        "punctuation": "”"
       }
     ],
     "pinyin_verified": false,

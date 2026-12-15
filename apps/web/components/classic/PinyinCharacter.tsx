@@ -2,6 +2,8 @@ import type { ClassicToken, PinyinMode, UserPreferences } from "@jingdian/types"
 import clsx from "clsx";
 
 interface PinyinCharacterProps {
+  after: string;
+  before: string;
   fontSize?: UserPreferences["font_size"];
   mode: PinyinMode;
   onSelect?: (token: ClassicToken) => void;
@@ -13,6 +15,8 @@ interface PinyinCharacterProps {
 }
 
 export function PinyinCharacter({
+  after,
+  before,
   fontSize = "comfortable",
   mode,
   onLongPress,
@@ -52,55 +56,34 @@ export function PinyinCharacter({
     longPressTimer = null;
   }
 
-  if (!isPinyin) {
-    return (
-      <button
-        className={clsx(
-          "rounded-md border-0 bg-transparent p-0 font-classic tracking-[0]",
-          hanziSize,
-          selected && "bg-[#dfe7de]"
-        )}
-        onClick={(event) => {
-          if (!selectable && !hasNote) return;
-          event.stopPropagation();
-          onSelect?.(token);
-        }}
-        onTouchCancel={cancelLongPress}
-        onTouchEnd={cancelLongPress}
-        onTouchStart={startLongPress}
-        type="button"
-      >
-        {token.hanzi}
-        {token.punctuation}
-      </button>
-    );
-  }
-
+  const interactive = hasNote || selectable;
+  const Element = interactive ? "button" : "span";
   return (
-    <button
-      aria-label={`${token.hanzi}${token.punctuation ?? ""}${token.pinyin ? `，${token.pinyin}` : ""}`}
+    <Element
+      aria-label={interactive ? `${before}${token.hanzi}${after}${isPinyin && token.pinyin ? `，${token.pinyin}` : ""}` : undefined}
       className={clsx(
-        "pinyin-character",
-        "group relative mb-4 inline-flex min-w-[1.55em] appearance-none flex-col items-center whitespace-nowrap rounded-md border-0 bg-transparent px-[0.08em] align-bottom",
-        "transition-colors duration-200",
+        "inline-flex items-end whitespace-nowrap rounded-md border-0 bg-transparent p-0 font-classic tracking-[0]",
+        isPinyin && "pinyin-character mb-4 px-[0.08em] align-bottom",
         selected && "bg-[#dfe7de]",
-        hasNote || selectable ? "cursor-pointer hover:bg-[#eef1ea] focus-visible:bg-[#eef1ea] focus-visible:outline-none" : "cursor-default"
+        interactive && "cursor-pointer hover:bg-[#eef1ea] focus-visible:bg-[#eef1ea]"
       )}
-      onClick={(event) => {
-        if (!hasNote && !selectable) return;
+      onClick={interactive ? (event) => {
         event.stopPropagation();
         onSelect?.(token);
-      }}
-      onTouchCancel={cancelLongPress}
-      onTouchEnd={cancelLongPress}
-      onTouchStart={startLongPress}
-      type="button"
+      } : undefined}
+      onTouchCancel={onLongPress ? cancelLongPress : undefined}
+      onTouchEnd={onLongPress ? cancelLongPress : undefined}
+      onTouchStart={onLongPress ? startLongPress : undefined}
+      type={interactive ? "button" : undefined}
     >
-      <span className={clsx("pinyin min-h-[1.35em] leading-none text-muted", pinyinSize)}>{token.pinyin ?? ""}</span>
-      <span className={clsx("hanzi mt-[5px] font-classic leading-none tracking-[0]", hanziSize)}>
-        {token.hanzi}
-        {token.punctuation}
-      </span>
-    </button>
+      {before && <span className={clsx(isPinyin && [hanziSize, "leading-none"])}>{before}</span>}
+      {isPinyin ? (
+        <span className="inline-flex min-w-[1.55em] flex-col items-center">
+          <span className={clsx("pinyin min-h-[1.35em] font-ui leading-none text-muted", pinyinSize)}>{token.pinyin ?? ""}</span>
+          <span className={clsx("hanzi mt-[5px] leading-none", hanziSize)}>{token.hanzi}</span>
+        </span>
+      ) : token.hanzi}
+      {after && <span className={clsx(isPinyin && [hanziSize, "leading-none"])}>{after}</span>}
+    </Element>
   );
 }

@@ -25162,8 +25162,8 @@
     "id": "daodejing-sentence-57-8",
     "section_id": "daodejing-section-57",
     "sentence_no": 8,
-    "text": "故圣人云﹕我无为而民自化，我好静而民自正，我无事而民自富，我无欲而民自朴。",
-    "pinyin": "gù shèng rén yún ﹕ wǒ wú wéi ér mín zì huà， wǒ hǎo jìng ér mín zì zhèng， wǒ wú shì ér mín zì fù， wǒ wú yù ér mín zì pǔ。",
+    "text": "故圣人云﹕“我无为而民自化，我好静而民自正，我无事而民自富，我无欲而民自朴。”",
+    "pinyin": "gù shèng rén yún ﹕“ wǒ wú wéi ér mín zì huà， wǒ hǎo jìng ér mín zì zhèng， wǒ wú shì ér mín zì fù， wǒ wú yù ér mín zì pǔ。”",
     "tokens": [
       {
         "id": "daodejing-sentence-57-8-t-1",
@@ -25187,7 +25187,8 @@
       },
       {
         "id": "daodejing-sentence-57-8-t-5",
-        "hanzi": "﹕"
+        "hanzi": "﹕",
+        "punctuation": "“"
       },
       {
         "id": "daodejing-sentence-57-8-t-6",
@@ -25331,7 +25332,7 @@
         "id": "daodejing-sentence-57-8-t-33",
         "hanzi": "朴",
         "pinyin": "pǔ",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -30981,8 +30982,8 @@
     "id": "daodejing-sentence-69-1",
     "section_id": "daodejing-section-69",
     "sentence_no": 1,
-    "text": "用兵有言﹕吾不敢为主而为客，不敢进寸而退尺。",
-    "pinyin": "yòng bīng yǒu yán ﹕ wú bù gǎn wéi zhǔ ér wèi kè， bù gǎn jìn cùn ér tuì chǐ。",
+    "text": "用兵有言﹕“吾不敢为主而为客，不敢进寸而退尺。”",
+    "pinyin": "yòng bīng yǒu yán ﹕“ wú bù gǎn wéi zhǔ ér wèi kè， bù gǎn jìn cùn ér tuì chǐ。”",
     "tokens": [
       {
         "id": "daodejing-sentence-69-1-t-1",
@@ -31006,7 +31007,8 @@
       },
       {
         "id": "daodejing-sentence-69-1-t-5",
-        "hanzi": "﹕"
+        "hanzi": "﹕",
+        "punctuation": "“"
       },
       {
         "id": "daodejing-sentence-69-1-t-6",
@@ -31083,7 +31085,7 @@
         "id": "daodejing-sentence-69-1-t-20",
         "hanzi": "尺",
         "pinyin": "chǐ",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -34509,8 +34511,8 @@
     "id": "daodejing-sentence-78-3",
     "section_id": "daodejing-section-78",
     "sentence_no": 3,
-    "text": "是以圣人云﹕受国之垢，是谓社稷主；",
-    "pinyin": "shì yǐ shèng rén yún ﹕ shòu guó zhī gòu， shì wèi shè jì zhǔ；",
+    "text": "是以圣人云﹕“受国之垢，是谓社稷主；",
+    "pinyin": "shì yǐ shèng rén yún ﹕“ shòu guó zhī gòu， shì wèi shè jì zhǔ；",
     "tokens": [
       {
         "id": "daodejing-sentence-78-3-t-1",
@@ -34539,7 +34541,8 @@
       },
       {
         "id": "daodejing-sentence-78-3-t-6",
-        "hanzi": "﹕"
+        "hanzi": "﹕",
+        "punctuation": "“"
       },
       {
         "id": "daodejing-sentence-78-3-t-7",
@@ -34602,8 +34605,8 @@
     "id": "daodejing-sentence-78-4",
     "section_id": "daodejing-section-78",
     "sentence_no": 4,
-    "text": "受国不祥，是为天下王。",
-    "pinyin": "shòu guó bù xiáng， shì wèi tiān xià wáng。",
+    "text": "受国不祥，是为天下王。”",
+    "pinyin": "shòu guó bù xiáng， shì wèi tiān xià wáng。”",
     "tokens": [
       {
         "id": "daodejing-sentence-78-4-t-1",
@@ -34650,7 +34653,7 @@
         "id": "daodejing-sentence-78-4-t-9",
         "hanzi": "王",
         "pinyin": "wáng",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,

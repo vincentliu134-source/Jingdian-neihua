@@ -1,5 +1,6 @@
 import type { ClassicToken, PinyinMode, Sentence, UserPreferences } from "@jingdian/types";
 import clsx from "clsx";
+import { readingUnits } from "../../lib/reading-punctuation";
 import { PinyinCharacter } from "./PinyinCharacter";
 
 interface PinyinSentenceProps {
@@ -44,67 +45,33 @@ export function PinyinSentence({
     lineSpacing === "wide" ? "leading-[2.28]" : lineSpacing === "compact" ? "leading-[1.82]" : "leading-[2.05]";
   const pinyinGap = lineSpacing === "wide" ? "gap-y-4 py-3" : lineSpacing === "compact" ? "gap-y-0 py-1" : "gap-y-1 py-2";
 
-  if (mode === "original" || mode === "large") {
-    return (
-      <p
-        className={clsx(
-          "rounded-lg px-1 font-classic tracking-[0] transition-colors duration-300",
-          originalSize,
-          originalLeading,
-          selectable && "cursor-pointer",
-          selected && "bg-[#eef1ea]",
-          active && "text-moss"
-        )}
-        onClick={(event) => {
-          if (!selectable) return;
-          event.stopPropagation();
-          onSelectSentence?.(sentence);
-        }}
-      >
-        {sentence.tokens.map((token) => (
-          <PinyinCharacter
-            fontSize={fontSize}
-            key={token.id}
-            mode={mode}
-            onLongPress={(pressedToken) => onLongPressToken?.(sentence, pressedToken)}
-            onSelect={(pressedToken) => {
-              if (selectable) {
-                onToggleToken?.(sentence, pressedToken);
-                return;
-              }
-              onSelectToken?.(pressedToken);
-            }}
-            selectable={selectable}
-            selected={selectedTokenIds.includes(token.id)}
-            token={token}
-            variant={variant}
-          />
-        ))}
-      </p>
-    );
-  }
-
+  const withPinyin = mode === "pinyin";
   return (
     <div
+      aria-current={active ? "true" : undefined}
       className={clsx(
-        "flex flex-wrap items-end content-start gap-x-[0.16em] rounded-lg px-1 transition-colors duration-300",
-        pinyinGap,
+        "rounded-lg px-1 transition-colors duration-200",
+        withPinyin ? "flex flex-wrap items-end content-start gap-x-[0.16em]" : "font-classic tracking-[0]",
+        withPinyin ? pinyinGap : [originalSize, originalLeading],
         selectable && "cursor-pointer",
         selected && "bg-[#eef1ea]",
-        active && "bg-[#eef1ea]"
+        active && "reader-current"
       )}
+      data-sentence-id={sentence.id}
       onClick={(event) => {
         if (!selectable) return;
         event.stopPropagation();
         onSelectSentence?.(sentence);
       }}
     >
-      {sentence.tokens.map((token) => (
+      {readingUnits(sentence.tokens).map(({ token, before, after }) => (
         <PinyinCharacter
+          after={after}
+          before={before}
           fontSize={fontSize}
           key={token.id}
           mode={mode}
-          onLongPress={(pressedToken) => onLongPressToken?.(sentence, pressedToken)}
+          onLongPress={onLongPressToken ? (pressedToken) => onLongPressToken(sentence, pressedToken) : undefined}
           onSelect={(pressedToken) => {
             if (selectable) {
               onToggleToken?.(sentence, pressedToken);

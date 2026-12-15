@@ -79,8 +79,8 @@ function compactText(value: string) {
 
 function normalizeText(value: string) {
   return compactText(toSimplified(value))
-    .replace(/[「」『』]/g, "")
-    .replaceAll("鉢", "钵")
+    .replaceAll("「", "“").replaceAll("」", "”")
+    .replaceAll("『", "‘").replaceAll("』", "’")
     .replaceAll("鉢", "钵")
     .replaceAll("蘊", "蕴")
     .replaceAll("呪", "咒")
@@ -112,7 +112,14 @@ function getCbetaJingParagraphs(xml: string) {
   const jing = divs.find((div) => div["@_type"] === "jing");
   if (!jing) throw new Error("CBETA XML has no jing div.");
   return asArray(jing.p)
-    .map((item) => normalizeText(extractTextNode(item)))
+    .map((item) => {
+      const paragraph = normalizeText(extractTextNode(item));
+      // A quotation can span several source paragraphs, each with a new
+      // opening mark. Here every paragraph is read as a separate passage.
+      const openings = paragraph.split("“").length - 1;
+      const closings = paragraph.split("”").length - 1;
+      return openings === closings + 1 ? paragraph + "”" : paragraph;
+    })
     .filter(Boolean);
 }
 

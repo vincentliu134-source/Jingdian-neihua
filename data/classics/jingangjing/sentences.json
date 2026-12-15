@@ -468,8 +468,8 @@
     "id": "jingangjing-sentence-3-1",
     "section_id": "jingangjing-section-3",
     "sentence_no": 1,
-    "text": "时，长老须菩提在大众中即从座起，偏袒右肩，右膝着地，合掌恭敬而白佛言：希有世尊！",
-    "pinyin": "shí， zhǎng lǎo xū pú tí zài dà zhòng zhōng jí cóng zuò qǐ， piān tǎn yòu jiān， yòu xī zhe dì， hé zhǎng gōng jìng ér bái fó yán： xī yǒu shì zūn！",
+    "text": "时，长老须菩提在大众中即从座起，偏袒右肩，右膝着地，合掌恭敬而白佛言：“希有世尊！",
+    "pinyin": "shí， zhǎng lǎo xū pú tí zài dà zhòng zhōng jí cóng zuò qǐ， piān tǎn yòu jiān， yòu xī zhe dì， hé zhǎng gōng jìng ér bái fó yán：“ xī yǒu shì zūn！",
     "tokens": [
       {
         "id": "jingangjing-sentence-3-1-t-1",
@@ -629,7 +629,7 @@
         "id": "jingangjing-sentence-3-1-t-30",
         "hanzi": "言",
         "pinyin": "yán",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-3-1-t-31",
@@ -924,8 +924,8 @@
     "id": "jingangjing-sentence-3-5",
     "section_id": "jingangjing-section-3",
     "sentence_no": 5,
-    "text": "云何降伏其心？",
-    "pinyin": "yún hé xiáng fú qí xīn？",
+    "text": "云何降伏其心？”",
+    "pinyin": "yún hé xiáng fú qí xīn？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-3-5-t-1",
@@ -956,7 +956,7 @@
         "id": "jingangjing-sentence-3-5-t-6",
         "hanzi": "心",
         "pinyin": "xīn",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -972,8 +972,8 @@
     "id": "jingangjing-sentence-4-1",
     "section_id": "jingangjing-section-4",
     "sentence_no": 1,
-    "text": "佛言：善哉，善哉！",
-    "pinyin": "fó yán： shàn zāi， shàn zāi！",
+    "text": "佛言：“善哉，善哉！",
+    "pinyin": "fó yán：“ shàn zāi， shàn zāi！",
     "tokens": [
       {
         "id": "jingangjing-sentence-4-1-t-1",
@@ -984,7 +984,7 @@
         "id": "jingangjing-sentence-4-1-t-2",
         "hanzi": "言",
         "pinyin": "yán",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-4-1-t-3",
@@ -1060,8 +1060,8 @@
     "id": "jingangjing-sentence-4-3",
     "section_id": "jingangjing-section-4",
     "sentence_no": 3,
-    "text": "如汝所说：如来善护念诸菩萨，善付嘱诸菩萨。",
-    "pinyin": "rú rǔ suǒ shuō： rú lái shàn hù niàn zhū pú sà， shàn fù zhǔ zhū pú sà。",
+    "text": "如汝所说：‘如来善护念诸菩萨，善付嘱诸菩萨。’",
+    "pinyin": "rú rǔ suǒ shuō：‘ rú lái shàn hù niàn zhū pú sà， shàn fù zhǔ zhū pú sà。’",
     "tokens": [
       {
         "id": "jingangjing-sentence-4-3-t-1",
@@ -1082,7 +1082,7 @@
         "id": "jingangjing-sentence-4-3-t-4",
         "hanzi": "说",
         "pinyin": "shuō",
-        "punctuation": "："
+        "punctuation": "：‘"
       },
       {
         "id": "jingangjing-sentence-4-3-t-5",
@@ -1164,7 +1164,7 @@
         "id": "jingangjing-sentence-4-3-t-18",
         "hanzi": "萨",
         "pinyin": "sà",
-        "punctuation": "。"
+        "punctuation": "。’"
       }
     ],
     "pinyin_verified": false,
@@ -1239,8 +1239,8 @@
     "id": "jingangjing-sentence-4-5",
     "section_id": "jingangjing-section-4",
     "sentence_no": 5,
-    "text": "善男子、善女人，发阿耨多罗三藐三菩提心，应如是住，如是降伏其心。",
-    "pinyin": "shàn nán zǐ、 shàn nǚ rén， fā ā nòu duō luó sān miǎo sān pú tí xīn， yìng rú shì zhù， rú shì xiáng fú qí xīn。",
+    "text": "善男子、善女人，发阿耨多罗三藐三菩提心，应如是住，如是降伏其心。”",
+    "pinyin": "shàn nán zǐ、 shàn nǚ rén， fā ā nòu duō luó sān miǎo sān pú tí xīn， yìng rú shì zhù， rú shì xiáng fú qí xīn。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-4-5-t-1",
@@ -1385,7 +1385,7 @@
         "id": "jingangjing-sentence-4-5-t-27",
         "hanzi": "心",
         "pinyin": "xīn",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -1401,9 +1401,13 @@
     "id": "jingangjing-sentence-5-1",
     "section_id": "jingangjing-section-5",
     "sentence_no": 1,
-    "text": "唯然。",
-    "pinyin": "wéi rán。",
+    "text": "“唯然。",
+    "pinyin": "“ wéi rán。",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-5-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-5-1-t-1",
         "hanzi": "唯",
@@ -1457,8 +1461,8 @@
     "id": "jingangjing-sentence-5-3",
     "section_id": "jingangjing-section-5",
     "sentence_no": 3,
-    "text": "愿乐欲闻。",
-    "pinyin": "yuàn lè yù wén。",
+    "text": "愿乐欲闻。”",
+    "pinyin": "yuàn lè yù wén。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-5-3-t-1",
@@ -1479,7 +1483,7 @@
         "id": "jingangjing-sentence-5-3-t-4",
         "hanzi": "闻",
         "pinyin": "wén",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -1495,8 +1499,8 @@
     "id": "jingangjing-sentence-6-1",
     "section_id": "jingangjing-section-6",
     "sentence_no": 1,
-    "text": "佛告须菩提：诸菩萨摩诃萨应如是降伏其心：所有一切众生之类，若卵生、若胎生、若湿生、若化生，若有色、若无色，若有想、若无想、若非有想非无想，我皆令入无余涅槃而灭度之。",
-    "pinyin": "fó gào xū pú tí： zhū pú sà mó hē sà yìng rú shì xiáng fú qí xīn： suǒ yǒu yí qiè zhòng shēng zhī lèi， ruò luǎn shēng、 ruò tāi shēng、 ruò shī shēng、 ruò huà shēng， ruò yǒu sè、 ruò wú sè， ruò yǒu xiǎng、 ruò wú xiǎng、 ruò fēi yǒu xiǎng fēi wú xiǎng， wǒ jiē lìng rù wú yú niè pán ér miè dù zhī。",
+    "text": "佛告须菩提：“诸菩萨摩诃萨应如是降伏其心：‘所有一切众生之类，若卵生、若胎生、若湿生、若化生，若有色、若无色，若有想、若无想、若非有想非无想，我皆令入无余涅槃而灭度之。",
+    "pinyin": "fó gào xū pú tí：“ zhū pú sà mó hē sà yìng rú shì xiáng fú qí xīn：‘ suǒ yǒu yí qiè zhòng shēng zhī lèi， ruò luǎn shēng、 ruò tāi shēng、 ruò shī shēng、 ruò huà shēng， ruò yǒu sè、 ruò wú sè， ruò yǒu xiǎng、 ruò wú xiǎng、 ruò fēi yǒu xiǎng fēi wú xiǎng， wǒ jiē lìng rù wú yú niè pán ér miè dù zhī。",
     "tokens": [
       {
         "id": "jingangjing-sentence-6-1-t-1",
@@ -1527,7 +1531,7 @@
         "id": "jingangjing-sentence-6-1-t-5",
         "hanzi": "提",
         "pinyin": "tí",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-6-1-t-6",
@@ -1603,7 +1607,7 @@
         "id": "jingangjing-sentence-6-1-t-18",
         "hanzi": "心",
         "pinyin": "xīn",
-        "punctuation": "："
+        "punctuation": "：‘"
       },
       {
         "id": "jingangjing-sentence-6-1-t-19",
@@ -1885,8 +1889,8 @@
     "id": "jingangjing-sentence-6-2",
     "section_id": "jingangjing-section-6",
     "sentence_no": 2,
-    "text": "如是灭度无量、无数、无边众生，实无众生得灭度者。",
-    "pinyin": "rú shì miè dù wú liàng、 wú shù、 wú biān zhòng shēng， shí wú zhòng shēng dé miè dù zhě。",
+    "text": "如是灭度无量、无数、无边众生，实无众生得灭度者。’",
+    "pinyin": "rú shì miè dù wú liàng、 wú shù、 wú biān zhòng shēng， shí wú zhòng shēng dé miè dù zhě。’",
     "tokens": [
       {
         "id": "jingangjing-sentence-6-2-t-1",
@@ -1990,7 +1994,7 @@
         "id": "jingangjing-sentence-6-2-t-20",
         "hanzi": "者",
         "pinyin": "zhě",
-        "punctuation": "。"
+        "punctuation": "。’"
       }
     ],
     "pinyin_verified": false,
@@ -2077,8 +2081,8 @@
     "id": "jingangjing-sentence-6-5",
     "section_id": "jingangjing-section-6",
     "sentence_no": 5,
-    "text": "若菩萨有我相、人相、众生相、寿者相，即非菩萨。",
-    "pinyin": "ruò pú sà yǒu wǒ xiāng、 rén xiāng、 zhòng shēng xiàng、 shòu zhě xiāng， jí fēi pú sà。",
+    "text": "若菩萨有我相、人相、众生相、寿者相，即非菩萨。”",
+    "pinyin": "ruò pú sà yǒu wǒ xiāng、 rén xiāng、 zhòng shēng xiàng、 shòu zhě xiāng， jí fēi pú sà。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-6-5-t-1",
@@ -2183,7 +2187,7 @@
         "id": "jingangjing-sentence-6-5-t-18",
         "hanzi": "萨",
         "pinyin": "sà",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -2199,9 +2203,13 @@
     "id": "jingangjing-sentence-7-1",
     "section_id": "jingangjing-section-7",
     "sentence_no": 1,
-    "text": "复次，须菩提！",
-    "pinyin": "fù cì， xū pú tí！",
+    "text": "“复次，须菩提！",
+    "pinyin": "“ fù cì， xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-7-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-7-1-t-1",
         "hanzi": "复",
@@ -2567,8 +2575,8 @@
     "id": "jingangjing-sentence-7-6",
     "section_id": "jingangjing-section-7",
     "sentence_no": 6,
-    "text": "若菩萨不住相布施，其福德不可思量。",
-    "pinyin": "ruò pú sà bú zhù xiāng bù shī， qí fú dé bù kě sī liang。",
+    "text": "若菩萨不住相布施，其福德不可思量。”",
+    "pinyin": "ruò pú sà bú zhù xiāng bù shī， qí fú dé bù kě sī liang。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-7-6-t-1",
@@ -2650,7 +2658,7 @@
         "id": "jingangjing-sentence-7-6-t-15",
         "hanzi": "量",
         "pinyin": "liang",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -2666,9 +2674,13 @@
     "id": "jingangjing-sentence-8-1",
     "section_id": "jingangjing-section-8",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-8-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-8-1-t-1",
         "hanzi": "须",
@@ -2742,8 +2754,8 @@
     "id": "jingangjing-sentence-8-3",
     "section_id": "jingangjing-section-8",
     "sentence_no": 3,
-    "text": "东方虚空可思量不？",
-    "pinyin": "dōng fāng xū kōng kě sī liang bù？",
+    "text": "东方虚空可思量不？”",
+    "pinyin": "dōng fāng xū kōng kě sī liang bù？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-8-3-t-1",
@@ -2784,7 +2796,7 @@
         "id": "jingangjing-sentence-8-3-t-8",
         "hanzi": "不",
         "pinyin": "bù",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -2800,9 +2812,13 @@
     "id": "jingangjing-sentence-9-1",
     "section_id": "jingangjing-section-9",
     "sentence_no": 1,
-    "text": "不也，世尊！",
-    "pinyin": "bù yě， shì zūn！",
+    "text": "“不也，世尊！”",
+    "pinyin": "“ bù yě， shì zūn！”",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-9-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-9-1-t-1",
         "hanzi": "不",
@@ -2823,7 +2839,7 @@
         "id": "jingangjing-sentence-9-1-t-4",
         "hanzi": "尊",
         "pinyin": "zūn",
-        "punctuation": "！"
+        "punctuation": "！”"
       }
     ],
     "pinyin_verified": false,
@@ -2839,9 +2855,13 @@
     "id": "jingangjing-sentence-10-1",
     "section_id": "jingangjing-section-10",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-10-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-10-1-t-1",
         "hanzi": "须",
@@ -2877,8 +2897,8 @@
     "id": "jingangjing-sentence-10-2",
     "section_id": "jingangjing-section-10",
     "sentence_no": 2,
-    "text": "南、西、北方，四维、上、下虚空可思量不？",
-    "pinyin": "nán、 xī、 běi fāng， sì wéi、 shàng、 xià xū kōng kě sī liang bù？",
+    "text": "南、西、北方，四维、上、下虚空可思量不？”",
+    "pinyin": "nán、 xī、 běi fāng， sì wéi、 shàng、 xià xū kōng kě sī liang bù？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-10-2-t-1",
@@ -2954,7 +2974,7 @@
         "id": "jingangjing-sentence-10-2-t-14",
         "hanzi": "不",
         "pinyin": "bù",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -2970,9 +2990,13 @@
     "id": "jingangjing-sentence-11-1",
     "section_id": "jingangjing-section-11",
     "sentence_no": 1,
-    "text": "不也，世尊！",
-    "pinyin": "bù yě， shì zūn！",
+    "text": "“不也，世尊！”",
+    "pinyin": "“ bù yě， shì zūn！”",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-11-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-11-1-t-1",
         "hanzi": "不",
@@ -2993,7 +3017,7 @@
         "id": "jingangjing-sentence-11-1-t-4",
         "hanzi": "尊",
         "pinyin": "zūn",
-        "punctuation": "！"
+        "punctuation": "！”"
       }
     ],
     "pinyin_verified": false,
@@ -3009,9 +3033,13 @@
     "id": "jingangjing-sentence-12-1",
     "section_id": "jingangjing-section-12",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-12-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-12-1-t-1",
         "hanzi": "须",
@@ -3194,8 +3222,8 @@
     "id": "jingangjing-sentence-12-4",
     "section_id": "jingangjing-section-12",
     "sentence_no": 4,
-    "text": "菩萨但应如所教住。",
-    "pinyin": "pú sà dàn yìng rú suǒ jiào zhù。",
+    "text": "菩萨但应如所教住。”",
+    "pinyin": "pú sà dàn yìng rú suǒ jiào zhù。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-12-4-t-1",
@@ -3241,7 +3269,7 @@
         "id": "jingangjing-sentence-12-4-t-8",
         "hanzi": "住",
         "pinyin": "zhù",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -3257,9 +3285,13 @@
     "id": "jingangjing-sentence-13-1",
     "section_id": "jingangjing-section-13",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-13-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-13-1-t-1",
         "hanzi": "须",
@@ -3333,8 +3365,8 @@
     "id": "jingangjing-sentence-13-3",
     "section_id": "jingangjing-section-13",
     "sentence_no": 3,
-    "text": "可以身相见如来不？",
-    "pinyin": "kě yǐ shēn xiāng jiàn rú lái bù？",
+    "text": "可以身相见如来不？”",
+    "pinyin": "kě yǐ shēn xiāng jiàn rú lái bù？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-13-3-t-1",
@@ -3375,7 +3407,7 @@
         "id": "jingangjing-sentence-13-3-t-8",
         "hanzi": "不",
         "pinyin": "bù",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -3391,9 +3423,13 @@
     "id": "jingangjing-sentence-14-1",
     "section_id": "jingangjing-section-14",
     "sentence_no": 1,
-    "text": "不也，世尊！",
-    "pinyin": "bù yě， shì zūn！",
+    "text": "“不也，世尊！",
+    "pinyin": "“ bù yě， shì zūn！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-14-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-14-1-t-1",
         "hanzi": "不",
@@ -3526,8 +3562,8 @@
     "id": "jingangjing-sentence-14-4",
     "section_id": "jingangjing-section-14",
     "sentence_no": 4,
-    "text": "如来所说身相，即非身相。",
-    "pinyin": "rú lái suǒ shuō shēn xiāng， jí fēi shēn xiāng。",
+    "text": "如来所说身相，即非身相。”",
+    "pinyin": "rú lái suǒ shuō shēn xiāng， jí fēi shēn xiāng。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-14-4-t-1",
@@ -3579,7 +3615,7 @@
         "id": "jingangjing-sentence-14-4-t-10",
         "hanzi": "相",
         "pinyin": "xiāng",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -3595,8 +3631,8 @@
     "id": "jingangjing-sentence-15-1",
     "section_id": "jingangjing-section-15",
     "sentence_no": 1,
-    "text": "佛告须菩提：凡所有相，皆是虚妄；",
-    "pinyin": "fó gào xū pú tí： fán suǒ yǒu xiāng， jiē shì xū wàng；",
+    "text": "佛告须菩提：“凡所有相，皆是虚妄；",
+    "pinyin": "fó gào xū pú tí：“ fán suǒ yǒu xiāng， jiē shì xū wàng；",
     "tokens": [
       {
         "id": "jingangjing-sentence-15-1-t-1",
@@ -3627,7 +3663,7 @@
         "id": "jingangjing-sentence-15-1-t-5",
         "hanzi": "提",
         "pinyin": "tí",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-15-1-t-6",
@@ -3685,8 +3721,8 @@
     "id": "jingangjing-sentence-15-2",
     "section_id": "jingangjing-section-15",
     "sentence_no": 2,
-    "text": "若见诸相非相，则见如来。",
-    "pinyin": "ruò jiàn zhū xiāng fēi xiāng， zé jiàn rú lái。",
+    "text": "若见诸相非相，则见如来。”",
+    "pinyin": "ruò jiàn zhū xiāng fēi xiāng， zé jiàn rú lái。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-15-2-t-1",
@@ -3738,7 +3774,7 @@
         "id": "jingangjing-sentence-15-2-t-10",
         "hanzi": "来",
         "pinyin": "lái",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -3754,8 +3790,8 @@
     "id": "jingangjing-sentence-16-1",
     "section_id": "jingangjing-section-16",
     "sentence_no": 1,
-    "text": "须菩提白佛言：世尊！",
-    "pinyin": "xū pú tí bái fó yán： shì zūn！",
+    "text": "须菩提白佛言：“世尊！",
+    "pinyin": "xū pú tí bái fó yán：“ shì zūn！",
     "tokens": [
       {
         "id": "jingangjing-sentence-16-1-t-1",
@@ -3791,7 +3827,7 @@
         "id": "jingangjing-sentence-16-1-t-6",
         "hanzi": "言",
         "pinyin": "yán",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-16-1-t-7",
@@ -3818,8 +3854,8 @@
     "id": "jingangjing-sentence-16-2",
     "section_id": "jingangjing-section-16",
     "sentence_no": 2,
-    "text": "颇有众生，得闻如是言说章句，生实信不？",
-    "pinyin": "pō yǒu zhòng shēng， dé wén rú shì yán shuō zhāng jù， shēng shí xìn bù？",
+    "text": "颇有众生，得闻如是言说章句，生实信不？”",
+    "pinyin": "pō yǒu zhòng shēng， dé wén rú shì yán shuō zhāng jù， shēng shí xìn bù？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-16-2-t-1",
@@ -3902,7 +3938,7 @@
         "id": "jingangjing-sentence-16-2-t-16",
         "hanzi": "不",
         "pinyin": "bù",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -3918,8 +3954,8 @@
     "id": "jingangjing-sentence-17-1",
     "section_id": "jingangjing-section-17",
     "sentence_no": 1,
-    "text": "佛告须菩提：莫作是说。",
-    "pinyin": "fó gào xū pú tí： mò zuò shì shuō。",
+    "text": "佛告须菩提：“莫作是说。",
+    "pinyin": "fó gào xū pú tí：“ mò zuò shì shuō。",
     "tokens": [
       {
         "id": "jingangjing-sentence-17-1-t-1",
@@ -3950,7 +3986,7 @@
         "id": "jingangjing-sentence-17-1-t-5",
         "hanzi": "提",
         "pinyin": "tí",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-17-1-t-6",
@@ -4529,8 +4565,8 @@
     "id": "jingangjing-sentence-17-6",
     "section_id": "jingangjing-section-17",
     "sentence_no": 6,
-    "text": "是诸众生无复我相、人相、众生相、寿者相。",
-    "pinyin": "shì zhū zhòng shēng wú fù wǒ xiāng、 rén xiāng、 zhòng shēng xiàng、 shòu zhě xiāng。",
+    "text": "是诸众生无复我相、人相、众生相、寿者相。”",
+    "pinyin": "shì zhū zhòng shēng wú fù wǒ xiāng、 rén xiāng、 zhòng shēng xiàng、 shòu zhě xiāng。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-17-6-t-1",
@@ -4614,7 +4650,7 @@
         "id": "jingangjing-sentence-17-6-t-16",
         "hanzi": "相",
         "pinyin": "xiāng",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -4630,9 +4666,13 @@
     "id": "jingangjing-sentence-18-1",
     "section_id": "jingangjing-section-18",
     "sentence_no": 1,
-    "text": "无法相，亦无非法相。",
-    "pinyin": "wú fǎ xiàng， yì wú fēi fǎ xiàng。",
+    "text": "“无法相，亦无非法相。",
+    "pinyin": "“ wú fǎ xiàng， yì wú fēi fǎ xiàng。",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-18-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-18-1-t-1",
         "hanzi": "无",
@@ -4722,8 +4762,8 @@
     "id": "jingangjing-sentence-18-3",
     "section_id": "jingangjing-section-18",
     "sentence_no": 3,
-    "text": "是诸众生若心取相，则为着我、人、众生、寿者。",
-    "pinyin": "shì zhū zhòng shēng ruò xīn qǔ xiāng， zé wèi zhe wǒ、 rén、 zhòng shēng、 shòu zhě。",
+    "text": "是诸众生若心取相，则为着我、人、众生、寿者。”",
+    "pinyin": "shì zhū zhòng shēng ruò xīn qǔ xiāng， zé wèi zhe wǒ、 rén、 zhòng shēng、 shòu zhě。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-18-3-t-1",
@@ -4813,7 +4853,7 @@
         "id": "jingangjing-sentence-18-3-t-17",
         "hanzi": "者",
         "pinyin": "zhě",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -4829,9 +4869,13 @@
     "id": "jingangjing-sentence-19-1",
     "section_id": "jingangjing-section-19",
     "sentence_no": 1,
-    "text": "若取法相，即着我、人、众生、寿者。",
-    "pinyin": "ruò qǔ fǎ xiàng， jí zhe wǒ、 rén、 zhòng shēng、 shòu zhě。",
+    "text": "“若取法相，即着我、人、众生、寿者。",
+    "pinyin": "“ ruò qǔ fǎ xiàng， jí zhe wǒ、 rén、 zhòng shēng、 shòu zhě。",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-19-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-19-1-t-1",
         "hanzi": "若",
@@ -5105,8 +5149,8 @@
     "id": "jingangjing-sentence-19-5",
     "section_id": "jingangjing-section-19",
     "sentence_no": 5,
-    "text": "以是义故，如来常说：汝等比丘，知我说法，如筏喻者，法尚应舍，何况非法。",
-    "pinyin": "yǐ shì yì gù， rú lái cháng shuō： rǔ děng bǐ qiū， zhī wǒ shuō fǎ， rú fá yù zhě， fǎ shàng yìng shè， hé kuàng fēi fǎ。",
+    "text": "以是义故，如来常说：‘汝等比丘，知我说法，如筏喻者，法尚应舍，何况非法。’”",
+    "pinyin": "yǐ shì yì gù， rú lái cháng shuō：‘ rǔ děng bǐ qiū， zhī wǒ shuō fǎ， rú fá yù zhě， fǎ shàng yìng shè， hé kuàng fēi fǎ。’”",
     "tokens": [
       {
         "id": "jingangjing-sentence-19-5-t-1",
@@ -5148,7 +5192,7 @@
         "id": "jingangjing-sentence-19-5-t-8",
         "hanzi": "说",
         "pinyin": "shuō",
-        "punctuation": "："
+        "punctuation": "：‘"
       },
       {
         "id": "jingangjing-sentence-19-5-t-9",
@@ -5258,7 +5302,7 @@
         "id": "jingangjing-sentence-19-5-t-28",
         "hanzi": "法",
         "pinyin": "fǎ",
-        "punctuation": "。"
+        "punctuation": "。’”"
       }
     ],
     "pinyin_verified": false,
@@ -5274,9 +5318,13 @@
     "id": "jingangjing-sentence-20-1",
     "section_id": "jingangjing-section-20",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-20-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-20-1-t-1",
         "hanzi": "须",
@@ -5438,8 +5486,8 @@
     "id": "jingangjing-sentence-20-4",
     "section_id": "jingangjing-section-20",
     "sentence_no": 4,
-    "text": "如来有所说法耶？",
-    "pinyin": "rú lái yǒu suǒ shuō fǎ yē？",
+    "text": "如来有所说法耶？”",
+    "pinyin": "rú lái yǒu suǒ shuō fǎ yē？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-20-4-t-1",
@@ -5475,7 +5523,7 @@
         "id": "jingangjing-sentence-20-4-t-7",
         "hanzi": "耶",
         "pinyin": "yē",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -5491,8 +5539,8 @@
     "id": "jingangjing-sentence-21-1",
     "section_id": "jingangjing-section-21",
     "sentence_no": 1,
-    "text": "须菩提言：如我解佛所说义，无有定法名阿耨多罗三藐三菩提，亦无有定法如来可说。",
-    "pinyin": "xū pú tí yán： rú wǒ jiě fó suǒ shuō yì， wú yǒu dìng fǎ míng ā nòu duō luó sān miǎo sān pú tí， yì wú yǒu dìng fǎ rú lái kě shuō。",
+    "text": "须菩提言：“如我解佛所说义，无有定法名阿耨多罗三藐三菩提，亦无有定法如来可说。",
+    "pinyin": "xū pú tí yán：“ rú wǒ jiě fó suǒ shuō yì， wú yǒu dìng fǎ míng ā nòu duō luó sān miǎo sān pú tí， yì wú yǒu dìng fǎ rú lái kě shuō。",
     "tokens": [
       {
         "id": "jingangjing-sentence-21-1-t-1",
@@ -5518,7 +5566,7 @@
         "id": "jingangjing-sentence-21-1-t-4",
         "hanzi": "言",
         "pinyin": "yán",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-21-1-t-5",
@@ -5870,8 +5918,8 @@
     "id": "jingangjing-sentence-21-5",
     "section_id": "jingangjing-section-21",
     "sentence_no": 5,
-    "text": "一切贤圣皆以无为法而有差别。",
-    "pinyin": "yí qiè xián shèng jiē yǐ wú wéi fǎ ér yǒu chā bié。",
+    "text": "一切贤圣皆以无为法而有差别。”",
+    "pinyin": "yí qiè xián shèng jiē yǐ wú wéi fǎ ér yǒu chā bié。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-21-5-t-1",
@@ -5937,7 +5985,7 @@
         "id": "jingangjing-sentence-21-5-t-13",
         "hanzi": "别",
         "pinyin": "bié",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -5953,9 +6001,13 @@
     "id": "jingangjing-sentence-22-1",
     "section_id": "jingangjing-section-22",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-22-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-22-1-t-1",
         "hanzi": "须",
@@ -6029,8 +6081,8 @@
     "id": "jingangjing-sentence-22-3",
     "section_id": "jingangjing-section-22",
     "sentence_no": 3,
-    "text": "若人满三千大千世界七宝以用布施，是人所得福德，宁为多不？",
-    "pinyin": "ruò rén mǎn sān qiān dà qiān shì jiè qī bǎo yǐ yòng bù shī， shì rén suǒ dé fú dé， níng wèi duō bù？",
+    "text": "若人满三千大千世界七宝以用布施，是人所得福德，宁为多不？”",
+    "pinyin": "ruò rén mǎn sān qiān dà qiān shì jiè qī bǎo yǐ yòng bù shī， shì rén suǒ dé fú dé， níng wèi duō bù？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-22-3-t-1",
@@ -6158,7 +6210,7 @@
         "id": "jingangjing-sentence-22-3-t-25",
         "hanzi": "不",
         "pinyin": "bù",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -6174,8 +6226,8 @@
     "id": "jingangjing-sentence-23-1",
     "section_id": "jingangjing-section-23",
     "sentence_no": 1,
-    "text": "须菩提言：甚多，世尊！",
-    "pinyin": "xū pú tí yán： shèn duō， shì zūn！",
+    "text": "须菩提言：“甚多，世尊！",
+    "pinyin": "xū pú tí yán：“ shèn duō， shì zūn！",
     "tokens": [
       {
         "id": "jingangjing-sentence-23-1-t-1",
@@ -6201,7 +6253,7 @@
         "id": "jingangjing-sentence-23-1-t-4",
         "hanzi": "言",
         "pinyin": "yán",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-23-1-t-5",
@@ -6272,8 +6324,8 @@
     "id": "jingangjing-sentence-23-3",
     "section_id": "jingangjing-section-23",
     "sentence_no": 3,
-    "text": "是福德即非福德性，是故如来说福德多。",
-    "pinyin": "shì fú dé jí fēi fú dé xìng， shì gù rú lái shuō fú dé duō。",
+    "text": "是福德即非福德性，是故如来说福德多。”",
+    "pinyin": "shì fú dé jí fēi fú dé xìng， shì gù rú lái shuō fú dé duō。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-23-3-t-1",
@@ -6355,7 +6407,7 @@
         "id": "jingangjing-sentence-23-3-t-16",
         "hanzi": "多",
         "pinyin": "duō",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -6371,9 +6423,13 @@
     "id": "jingangjing-sentence-24-1",
     "section_id": "jingangjing-section-24",
     "sentence_no": 1,
-    "text": "若复有人，于此经中受持乃至四句偈等，为他人说，其福胜彼。",
-    "pinyin": "ruò fù yǒu rén， yú cǐ jīng zhōng shòu chí nǎi zhì sì jù jì děng， wèi tā rén shuō， qí fú shèng bǐ。",
+    "text": "“若复有人，于此经中受持乃至四句偈等，为他人说，其福胜彼。",
+    "pinyin": "“ ruò fù yǒu rén， yú cǐ jīng zhōng shòu chí nǎi zhì sì jù jì děng， wèi tā rén shuō， qí fú shèng bǐ。",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-24-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-24-1-t-1",
         "hanzi": "若",
@@ -6755,8 +6811,8 @@
     "id": "jingangjing-sentence-24-6",
     "section_id": "jingangjing-section-24",
     "sentence_no": 6,
-    "text": "所谓佛法者，即非佛法。",
-    "pinyin": "suǒ wèi fó fǎ zhě， jí fēi fó fǎ。",
+    "text": "所谓佛法者，即非佛法。”",
+    "pinyin": "suǒ wèi fó fǎ zhě， jí fēi fó fǎ。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-24-6-t-1",
@@ -6803,7 +6859,7 @@
         "id": "jingangjing-sentence-24-6-t-9",
         "hanzi": "法",
         "pinyin": "fǎ",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -6819,9 +6875,13 @@
     "id": "jingangjing-sentence-25-1",
     "section_id": "jingangjing-section-25",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-25-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-25-1-t-1",
         "hanzi": "须",
@@ -6895,8 +6955,8 @@
     "id": "jingangjing-sentence-25-3",
     "section_id": "jingangjing-section-25",
     "sentence_no": 3,
-    "text": "须陀洹能作是念，我得须陀洹果不？",
-    "pinyin": "xū tuó huán néng zuò shì niàn， wǒ dé xū tuó huán guǒ bù？",
+    "text": "须陀洹能作是念，‘我得须陀洹果’不？”",
+    "pinyin": "xū tuó huán néng zuò shì niàn，‘ wǒ dé xū tuó huán guǒ’ bù？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-25-3-t-1",
@@ -6932,7 +6992,7 @@
         "id": "jingangjing-sentence-25-3-t-7",
         "hanzi": "念",
         "pinyin": "niàn",
-        "punctuation": "，"
+        "punctuation": "，‘"
       },
       {
         "id": "jingangjing-sentence-25-3-t-8",
@@ -6962,13 +7022,14 @@
       {
         "id": "jingangjing-sentence-25-3-t-13",
         "hanzi": "果",
-        "pinyin": "guǒ"
+        "pinyin": "guǒ",
+        "punctuation": "’"
       },
       {
         "id": "jingangjing-sentence-25-3-t-14",
         "hanzi": "不",
         "pinyin": "bù",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -6984,8 +7045,8 @@
     "id": "jingangjing-sentence-26-1",
     "section_id": "jingangjing-section-26",
     "sentence_no": 1,
-    "text": "须菩提言：不也，世尊！",
-    "pinyin": "xū pú tí yán： bù yě， shì zūn！",
+    "text": "须菩提言：“不也，世尊！",
+    "pinyin": "xū pú tí yán：“ bù yě， shì zūn！",
     "tokens": [
       {
         "id": "jingangjing-sentence-26-1-t-1",
@@ -7011,7 +7072,7 @@
         "id": "jingangjing-sentence-26-1-t-4",
         "hanzi": "言",
         "pinyin": "yán",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-26-1-t-5",
@@ -7082,8 +7143,8 @@
     "id": "jingangjing-sentence-26-3",
     "section_id": "jingangjing-section-26",
     "sentence_no": 3,
-    "text": "须陀洹名为入流，而无所入，不入色、声、香、味、触、法，是名须陀洹。",
-    "pinyin": "xū tuó huán míng wèi rù liú， ér wú suǒ rù， bú rù sè、 shēng、 xiāng、 wèi、 chù、 fǎ， shì míng xū tuó huán。",
+    "text": "须陀洹名为入流，而无所入，不入色、声、香、味、触、法，是名须陀洹。”",
+    "pinyin": "xū tuó huán míng wèi rù liú， ér wú suǒ rù， bú rù sè、 shēng、 xiāng、 wèi、 chù、 fǎ， shì míng xū tuó huán。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-26-3-t-1",
@@ -7212,7 +7273,7 @@
         "id": "jingangjing-sentence-26-3-t-24",
         "hanzi": "洹",
         "pinyin": "huán",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -7228,9 +7289,13 @@
     "id": "jingangjing-sentence-27-1",
     "section_id": "jingangjing-section-27",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-27-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-27-1-t-1",
         "hanzi": "须",
@@ -7304,8 +7369,8 @@
     "id": "jingangjing-sentence-27-3",
     "section_id": "jingangjing-section-27",
     "sentence_no": 3,
-    "text": "斯陀含能作是念，我得斯陀含果不？",
-    "pinyin": "sī tuó hán néng zuò shì niàn， wǒ dé sī tuó hán guǒ bù？",
+    "text": "斯陀含能作是念，‘我得斯陀含果’不？”",
+    "pinyin": "sī tuó hán néng zuò shì niàn，‘ wǒ dé sī tuó hán guǒ’ bù？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-27-3-t-1",
@@ -7341,7 +7406,7 @@
         "id": "jingangjing-sentence-27-3-t-7",
         "hanzi": "念",
         "pinyin": "niàn",
-        "punctuation": "，"
+        "punctuation": "，‘"
       },
       {
         "id": "jingangjing-sentence-27-3-t-8",
@@ -7371,13 +7436,14 @@
       {
         "id": "jingangjing-sentence-27-3-t-13",
         "hanzi": "果",
-        "pinyin": "guǒ"
+        "pinyin": "guǒ",
+        "punctuation": "’"
       },
       {
         "id": "jingangjing-sentence-27-3-t-14",
         "hanzi": "不",
         "pinyin": "bù",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -7393,8 +7459,8 @@
     "id": "jingangjing-sentence-28-1",
     "section_id": "jingangjing-section-28",
     "sentence_no": 1,
-    "text": "须菩提言：不也，世尊！",
-    "pinyin": "xū pú tí yán： bù yě， shì zūn！",
+    "text": "须菩提言：“不也，世尊！",
+    "pinyin": "xū pú tí yán：“ bù yě， shì zūn！",
     "tokens": [
       {
         "id": "jingangjing-sentence-28-1-t-1",
@@ -7420,7 +7486,7 @@
         "id": "jingangjing-sentence-28-1-t-4",
         "hanzi": "言",
         "pinyin": "yán",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-28-1-t-5",
@@ -7491,8 +7557,8 @@
     "id": "jingangjing-sentence-28-3",
     "section_id": "jingangjing-section-28",
     "sentence_no": 3,
-    "text": "斯陀含名一往来，而实无往来，是名斯陀含。",
-    "pinyin": "sī tuó hán míng yì wǎng lái， ér shí wú wǎng lái， shì míng sī tuó hán。",
+    "text": "斯陀含名一往来，而实无往来，是名斯陀含。”",
+    "pinyin": "sī tuó hán míng yì wǎng lái， ér shí wú wǎng lái， shì míng sī tuó hán。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-28-3-t-1",
@@ -7580,7 +7646,7 @@
         "id": "jingangjing-sentence-28-3-t-17",
         "hanzi": "含",
         "pinyin": "hán",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -7596,9 +7662,13 @@
     "id": "jingangjing-sentence-29-1",
     "section_id": "jingangjing-section-29",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-29-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-29-1-t-1",
         "hanzi": "须",
@@ -7672,8 +7742,8 @@
     "id": "jingangjing-sentence-29-3",
     "section_id": "jingangjing-section-29",
     "sentence_no": 3,
-    "text": "阿那含能作是念，我得阿那含果不？",
-    "pinyin": "ā nà hán néng zuò shì niàn， wǒ dé ā nà hán guǒ bù？",
+    "text": "阿那含能作是念，‘我得阿那含果’不？”",
+    "pinyin": "ā nà hán néng zuò shì niàn，‘ wǒ dé ā nà hán guǒ’ bù？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-29-3-t-1",
@@ -7709,7 +7779,7 @@
         "id": "jingangjing-sentence-29-3-t-7",
         "hanzi": "念",
         "pinyin": "niàn",
-        "punctuation": "，"
+        "punctuation": "，‘"
       },
       {
         "id": "jingangjing-sentence-29-3-t-8",
@@ -7739,13 +7809,14 @@
       {
         "id": "jingangjing-sentence-29-3-t-13",
         "hanzi": "果",
-        "pinyin": "guǒ"
+        "pinyin": "guǒ",
+        "punctuation": "’"
       },
       {
         "id": "jingangjing-sentence-29-3-t-14",
         "hanzi": "不",
         "pinyin": "bù",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -7761,8 +7832,8 @@
     "id": "jingangjing-sentence-30-1",
     "section_id": "jingangjing-section-30",
     "sentence_no": 1,
-    "text": "须菩提言：不也，世尊！",
-    "pinyin": "xū pú tí yán： bù yě， shì zūn！",
+    "text": "须菩提言：“不也，世尊！",
+    "pinyin": "xū pú tí yán：“ bù yě， shì zūn！",
     "tokens": [
       {
         "id": "jingangjing-sentence-30-1-t-1",
@@ -7788,7 +7859,7 @@
         "id": "jingangjing-sentence-30-1-t-4",
         "hanzi": "言",
         "pinyin": "yán",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-30-1-t-5",
@@ -7859,8 +7930,8 @@
     "id": "jingangjing-sentence-30-3",
     "section_id": "jingangjing-section-30",
     "sentence_no": 3,
-    "text": "阿那含名为不来，而实无来，是故名阿那含。",
-    "pinyin": "ā nà hán míng wèi bù lái， ér shí wú lái， shì gù míng ā nà hán。",
+    "text": "阿那含名为不来，而实无来，是故名阿那含。”",
+    "pinyin": "ā nà hán míng wèi bù lái， ér shí wú lái， shì gù míng ā nà hán。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-30-3-t-1",
@@ -7948,7 +8019,7 @@
         "id": "jingangjing-sentence-30-3-t-17",
         "hanzi": "含",
         "pinyin": "hán",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -7964,9 +8035,13 @@
     "id": "jingangjing-sentence-31-1",
     "section_id": "jingangjing-section-31",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-31-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-31-1-t-1",
         "hanzi": "须",
@@ -8040,8 +8115,8 @@
     "id": "jingangjing-sentence-31-3",
     "section_id": "jingangjing-section-31",
     "sentence_no": 3,
-    "text": "阿罗汉能作是念，我得阿罗汉道不？",
-    "pinyin": "ā luó hàn néng zuò shì niàn， wǒ dé ā luó hàn dào bù？",
+    "text": "阿罗汉能作是念，‘我得阿罗汉道’不？”",
+    "pinyin": "ā luó hàn néng zuò shì niàn，‘ wǒ dé ā luó hàn dào’ bù？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-31-3-t-1",
@@ -8077,7 +8152,7 @@
         "id": "jingangjing-sentence-31-3-t-7",
         "hanzi": "念",
         "pinyin": "niàn",
-        "punctuation": "，"
+        "punctuation": "，‘"
       },
       {
         "id": "jingangjing-sentence-31-3-t-8",
@@ -8107,13 +8182,14 @@
       {
         "id": "jingangjing-sentence-31-3-t-13",
         "hanzi": "道",
-        "pinyin": "dào"
+        "pinyin": "dào",
+        "punctuation": "’"
       },
       {
         "id": "jingangjing-sentence-31-3-t-14",
         "hanzi": "不",
         "pinyin": "bù",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -8129,8 +8205,8 @@
     "id": "jingangjing-sentence-32-1",
     "section_id": "jingangjing-section-32",
     "sentence_no": 1,
-    "text": "须菩提言：不也，世尊！",
-    "pinyin": "xū pú tí yán： bù yě， shì zūn！",
+    "text": "须菩提言：“不也，世尊！",
+    "pinyin": "xū pú tí yán：“ bù yě， shì zūn！",
     "tokens": [
       {
         "id": "jingangjing-sentence-32-1-t-1",
@@ -8156,7 +8232,7 @@
         "id": "jingangjing-sentence-32-1-t-4",
         "hanzi": "言",
         "pinyin": "yán",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-32-1-t-5",
@@ -8313,8 +8389,8 @@
     "id": "jingangjing-sentence-32-5",
     "section_id": "jingangjing-section-32",
     "sentence_no": 5,
-    "text": "若阿罗汉作是念我得阿罗汉道，即为着我、人、众生、寿者。",
-    "pinyin": "ruò ā luó hàn zuò shì niàn wǒ dé ā luó hàn dào， jí wèi zhe wǒ、 rén、 zhòng shēng、 shòu zhě。",
+    "text": "若阿罗汉作是念‘我得阿罗汉道’，即为着我、人、众生、寿者。",
+    "pinyin": "ruò ā luó hàn zuò shì niàn‘ wǒ dé ā luó hàn dào’， jí wèi zhe wǒ、 rén、 zhòng shēng、 shòu zhě。",
     "tokens": [
       {
         "id": "jingangjing-sentence-32-5-t-1",
@@ -8349,7 +8425,8 @@
       {
         "id": "jingangjing-sentence-32-5-t-7",
         "hanzi": "念",
-        "pinyin": "niàn"
+        "pinyin": "niàn",
+        "punctuation": "‘"
       },
       {
         "id": "jingangjing-sentence-32-5-t-8",
@@ -8380,7 +8457,7 @@
         "id": "jingangjing-sentence-32-5-t-13",
         "hanzi": "道",
         "pinyin": "dào",
-        "punctuation": "，"
+        "punctuation": "’，"
       },
       {
         "id": "jingangjing-sentence-32-5-t-14",
@@ -8602,8 +8679,8 @@
     "id": "jingangjing-sentence-32-8",
     "section_id": "jingangjing-section-32",
     "sentence_no": 8,
-    "text": "我不作是念：我是离欲阿罗汉。",
-    "pinyin": "wǒ bú zuò shì niàn： wǒ shì lí yù ā luó hàn。",
+    "text": "我不作是念：‘我是离欲阿罗汉。’",
+    "pinyin": "wǒ bú zuò shì niàn：‘ wǒ shì lí yù ā luó hàn。’",
     "tokens": [
       {
         "id": "jingangjing-sentence-32-8-t-1",
@@ -8629,7 +8706,7 @@
         "id": "jingangjing-sentence-32-8-t-5",
         "hanzi": "念",
         "pinyin": "niàn",
-        "punctuation": "："
+        "punctuation": "：‘"
       },
       {
         "id": "jingangjing-sentence-32-8-t-6",
@@ -8665,7 +8742,7 @@
         "id": "jingangjing-sentence-32-8-t-12",
         "hanzi": "汉",
         "pinyin": "hàn",
-        "punctuation": "。"
+        "punctuation": "。’"
       }
     ],
     "pinyin_verified": false,
@@ -8709,8 +8786,8 @@
     "id": "jingangjing-sentence-32-10",
     "section_id": "jingangjing-section-32",
     "sentence_no": 10,
-    "text": "我若作是念我得阿罗汉道，世尊则不说须菩提是乐阿兰那行者。",
-    "pinyin": "wǒ ruò zuò shì niàn wǒ dé ā luó hàn dào， shì zūn zé bù shuō xū pú tí shì yào ā lán nà xíng zhě。",
+    "text": "我若作是念‘我得阿罗汉道’，世尊则不说须菩提是乐阿兰那行者。",
+    "pinyin": "wǒ ruò zuò shì niàn‘ wǒ dé ā luó hàn dào’， shì zūn zé bù shuō xū pú tí shì yào ā lán nà xíng zhě。",
     "tokens": [
       {
         "id": "jingangjing-sentence-32-10-t-1",
@@ -8735,7 +8812,8 @@
       {
         "id": "jingangjing-sentence-32-10-t-5",
         "hanzi": "念",
-        "pinyin": "niàn"
+        "pinyin": "niàn",
+        "punctuation": "‘"
       },
       {
         "id": "jingangjing-sentence-32-10-t-6",
@@ -8766,7 +8844,7 @@
         "id": "jingangjing-sentence-32-10-t-11",
         "hanzi": "道",
         "pinyin": "dào",
-        "punctuation": "，"
+        "punctuation": "’，"
       },
       {
         "id": "jingangjing-sentence-32-10-t-12",
@@ -8868,8 +8946,8 @@
     "id": "jingangjing-sentence-32-11",
     "section_id": "jingangjing-section-32",
     "sentence_no": 11,
-    "text": "以须菩提实无所行，而名须菩提是乐阿兰那行。",
-    "pinyin": "yǐ xū pú tí shí wú suǒ xíng， ér míng xū pú tí shì yào ā lán nà xíng。",
+    "text": "以须菩提实无所行，而名须菩提是乐阿兰那行。”",
+    "pinyin": "yǐ xū pú tí shí wú suǒ xíng， ér míng xū pú tí shì yào ā lán nà xíng。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-32-11-t-1",
@@ -8981,7 +9059,7 @@
         "id": "jingangjing-sentence-32-11-t-19",
         "hanzi": "行",
         "pinyin": "xíng",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -8997,8 +9075,8 @@
     "id": "jingangjing-sentence-33-1",
     "section_id": "jingangjing-section-33",
     "sentence_no": 1,
-    "text": "佛告须菩提：于意云何？",
-    "pinyin": "fó gào xū pú tí： yú yì yún hé？",
+    "text": "佛告须菩提：“于意云何？",
+    "pinyin": "fó gào xū pú tí：“ yú yì yún hé？",
     "tokens": [
       {
         "id": "jingangjing-sentence-33-1-t-1",
@@ -9029,7 +9107,7 @@
         "id": "jingangjing-sentence-33-1-t-5",
         "hanzi": "提",
         "pinyin": "tí",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-33-1-t-6",
@@ -9066,8 +9144,8 @@
     "id": "jingangjing-sentence-33-2",
     "section_id": "jingangjing-section-33",
     "sentence_no": 2,
-    "text": "如来昔在然灯佛所，于法有所得不？",
-    "pinyin": "rú lái xī zài rán dēng fó suǒ， yú fǎ yǒu suǒ dé bù？",
+    "text": "如来昔在然灯佛所，于法有所得不？”",
+    "pinyin": "rú lái xī zài rán dēng fó suǒ， yú fǎ yǒu suǒ dé bù？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-33-2-t-1",
@@ -9139,7 +9217,7 @@
         "id": "jingangjing-sentence-33-2-t-14",
         "hanzi": "不",
         "pinyin": "bù",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -9155,9 +9233,13 @@
     "id": "jingangjing-sentence-34-1",
     "section_id": "jingangjing-section-34",
     "sentence_no": 1,
-    "text": "世尊！",
-    "pinyin": "shì zūn！",
+    "text": "“世尊！",
+    "pinyin": "“ shì zūn！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-34-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-34-1-t-1",
         "hanzi": "世",
@@ -9183,8 +9265,8 @@
     "id": "jingangjing-sentence-34-2",
     "section_id": "jingangjing-section-34",
     "sentence_no": 2,
-    "text": "如来在然灯佛所，于法实无所得。",
-    "pinyin": "rú lái zài rán dēng fó suǒ， yú fǎ shí wú suǒ dé。",
+    "text": "如来在然灯佛所，于法实无所得。”",
+    "pinyin": "rú lái zài rán dēng fó suǒ， yú fǎ shí wú suǒ dé。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-34-2-t-1",
@@ -9251,7 +9333,7 @@
         "id": "jingangjing-sentence-34-2-t-13",
         "hanzi": "得",
         "pinyin": "dé",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -9267,9 +9349,13 @@
     "id": "jingangjing-sentence-35-1",
     "section_id": "jingangjing-section-35",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-35-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-35-1-t-1",
         "hanzi": "须",
@@ -9343,8 +9429,8 @@
     "id": "jingangjing-sentence-35-3",
     "section_id": "jingangjing-section-35",
     "sentence_no": 3,
-    "text": "菩萨庄严佛土不？",
-    "pinyin": "pú sà zhuāng yán fó tǔ bù？",
+    "text": "菩萨庄严佛土不？”",
+    "pinyin": "pú sà zhuāng yán fó tǔ bù？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-35-3-t-1",
@@ -9385,7 +9471,7 @@
         "id": "jingangjing-sentence-35-3-t-7",
         "hanzi": "不",
         "pinyin": "bù",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -9401,9 +9487,13 @@
     "id": "jingangjing-sentence-36-1",
     "section_id": "jingangjing-section-36",
     "sentence_no": 1,
-    "text": "不也，世尊！",
-    "pinyin": "bù yě， shì zūn！",
+    "text": "“不也，世尊！",
+    "pinyin": "“ bù yě， shì zūn！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-36-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-36-1-t-1",
         "hanzi": "不",
@@ -9473,8 +9563,8 @@
     "id": "jingangjing-sentence-36-3",
     "section_id": "jingangjing-section-36",
     "sentence_no": 3,
-    "text": "庄严佛土者，则非庄严，是名庄严。",
-    "pinyin": "zhuāng yán fó tǔ zhě， zé fēi zhuāng yán， shì míng zhuāng yán。",
+    "text": "庄严佛土者，则非庄严，是名庄严。”",
+    "pinyin": "zhuāng yán fó tǔ zhě， zé fēi zhuāng yán， shì míng zhuāng yán。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-36-3-t-1",
@@ -9542,7 +9632,7 @@
         "id": "jingangjing-sentence-36-3-t-13",
         "hanzi": "严",
         "pinyin": "yán",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -9558,9 +9648,13 @@
     "id": "jingangjing-sentence-37-1",
     "section_id": "jingangjing-section-37",
     "sentence_no": 1,
-    "text": "是故须菩提，诸菩萨摩诃萨应如是生清净心，不应住色生心，不应住声、香、味、触、法生心，应无所住而生其心。",
-    "pinyin": "shì gù xū pú tí， zhū pú sà mó hē sà yìng rú shì shēng qīng jìng xīn， bú yìng zhù sè shēng xīn， bú yìng zhù shēng、 xiāng、 wèi、 chù、 fǎ shēng xīn， yìng wú suǒ zhù ér shēng qí xīn。",
+    "text": "“是故须菩提，诸菩萨摩诃萨应如是生清净心，不应住色生心，不应住声、香、味、触、法生心，应无所住而生其心。”",
+    "pinyin": "“ shì gù xū pú tí， zhū pú sà mó hē sà yìng rú shì shēng qīng jìng xīn， bú yìng zhù sè shēng xīn， bú yìng zhù shēng、 xiāng、 wèi、 chù、 fǎ shēng xīn， yìng wú suǒ zhù ér shēng qí xīn。”",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-37-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-37-1-t-1",
         "hanzi": "是",
@@ -9793,7 +9887,7 @@
         "id": "jingangjing-sentence-37-1-t-42",
         "hanzi": "心",
         "pinyin": "xīn",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -9809,9 +9903,13 @@
     "id": "jingangjing-sentence-38-1",
     "section_id": "jingangjing-section-38",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-38-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-38-1-t-1",
         "hanzi": "须",
@@ -9937,8 +10035,8 @@
     "id": "jingangjing-sentence-38-3",
     "section_id": "jingangjing-section-38",
     "sentence_no": 3,
-    "text": "是身为大不？",
-    "pinyin": "shì shēn wèi dà bù？",
+    "text": "是身为大不？”",
+    "pinyin": "shì shēn wèi dà bù？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-38-3-t-1",
@@ -9964,7 +10062,7 @@
         "id": "jingangjing-sentence-38-3-t-5",
         "hanzi": "不",
         "pinyin": "bù",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -9980,8 +10078,8 @@
     "id": "jingangjing-sentence-39-1",
     "section_id": "jingangjing-section-39",
     "sentence_no": 1,
-    "text": "须菩提言：甚大，世尊！",
-    "pinyin": "xū pú tí yán： shèn dà， shì zūn！",
+    "text": "须菩提言：“甚大，世尊！",
+    "pinyin": "xū pú tí yán：“ shèn dà， shì zūn！",
     "tokens": [
       {
         "id": "jingangjing-sentence-39-1-t-1",
@@ -10007,7 +10105,7 @@
         "id": "jingangjing-sentence-39-1-t-4",
         "hanzi": "言",
         "pinyin": "yán",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-39-1-t-5",
@@ -10078,8 +10176,8 @@
     "id": "jingangjing-sentence-39-3",
     "section_id": "jingangjing-section-39",
     "sentence_no": 3,
-    "text": "佛说非身，是名大身。",
-    "pinyin": "fó shuō fēi shēn， shì míng dà shēn。",
+    "text": "佛说非身，是名大身。”",
+    "pinyin": "fó shuō fēi shēn， shì míng dà shēn。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-39-3-t-1",
@@ -10121,7 +10219,7 @@
         "id": "jingangjing-sentence-39-3-t-8",
         "hanzi": "身",
         "pinyin": "shēn",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -10137,9 +10235,13 @@
     "id": "jingangjing-sentence-40-1",
     "section_id": "jingangjing-section-40",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-40-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-40-1-t-1",
         "hanzi": "须",
@@ -10285,8 +10387,8 @@
     "id": "jingangjing-sentence-40-3",
     "section_id": "jingangjing-section-40",
     "sentence_no": 3,
-    "text": "是诸恒河沙宁为多不？",
-    "pinyin": "shì zhū héng hé shā níng wèi duō bù？",
+    "text": "是诸恒河沙宁为多不？”",
+    "pinyin": "shì zhū héng hé shā níng wèi duō bù？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-40-3-t-1",
@@ -10332,7 +10434,7 @@
         "id": "jingangjing-sentence-40-3-t-9",
         "hanzi": "不",
         "pinyin": "bù",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -10348,8 +10450,8 @@
     "id": "jingangjing-sentence-41-1",
     "section_id": "jingangjing-section-41",
     "sentence_no": 1,
-    "text": "须菩提言：甚多，世尊！",
-    "pinyin": "xū pú tí yán： shèn duō， shì zūn！",
+    "text": "须菩提言：“甚多，世尊！",
+    "pinyin": "xū pú tí yán：“ shèn duō， shì zūn！",
     "tokens": [
       {
         "id": "jingangjing-sentence-41-1-t-1",
@@ -10375,7 +10477,7 @@
         "id": "jingangjing-sentence-41-1-t-4",
         "hanzi": "言",
         "pinyin": "yán",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-41-1-t-5",
@@ -10413,8 +10515,8 @@
     "id": "jingangjing-sentence-41-2",
     "section_id": "jingangjing-section-41",
     "sentence_no": 2,
-    "text": "但诸恒河尚多无数，何况其沙。",
-    "pinyin": "dàn zhū héng hé shàng duō wú shù， hé kuàng qí shā。",
+    "text": "但诸恒河尚多无数，何况其沙。”",
+    "pinyin": "dàn zhū héng hé shàng duō wú shù， hé kuàng qí shā。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-41-2-t-1",
@@ -10476,7 +10578,7 @@
         "id": "jingangjing-sentence-41-2-t-12",
         "hanzi": "沙",
         "pinyin": "shā",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -10492,9 +10594,13 @@
     "id": "jingangjing-sentence-42-1",
     "section_id": "jingangjing-section-42",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-42-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-42-1-t-1",
         "hanzi": "须",
@@ -10530,8 +10636,8 @@
     "id": "jingangjing-sentence-42-2",
     "section_id": "jingangjing-section-42",
     "sentence_no": 2,
-    "text": "我今实言告汝，若有善男子、善女人，以七宝满尔所恒河沙数三千大千世界以用布施，得福多不？",
-    "pinyin": "wǒ jīn shí yán gào rǔ， ruò yǒu shàn nán zǐ、 shàn nǚ rén， yǐ qī bǎo mǎn ěr suǒ héng hé shā shù sān qiān dà qiān shì jiè yǐ yòng bù shī， dé fú duō bù？",
+    "text": "我今实言告汝，若有善男子、善女人，以七宝满尔所恒河沙数三千大千世界以用布施，得福多不？”",
+    "pinyin": "wǒ jīn shí yán gào rǔ， ruò yǒu shàn nán zǐ、 shàn nǚ rén， yǐ qī bǎo mǎn ěr suǒ héng hé shā shù sān qiān dà qiān shì jiè yǐ yòng bù shī， dé fú duō bù？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-42-2-t-1",
@@ -10726,7 +10832,7 @@
         "id": "jingangjing-sentence-42-2-t-38",
         "hanzi": "不",
         "pinyin": "bù",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -10742,8 +10848,8 @@
     "id": "jingangjing-sentence-43-1",
     "section_id": "jingangjing-section-43",
     "sentence_no": 1,
-    "text": "须菩提言：甚多，世尊！",
-    "pinyin": "xū pú tí yán： shèn duō， shì zūn！",
+    "text": "须菩提言：“甚多，世尊！”",
+    "pinyin": "xū pú tí yán：“ shèn duō， shì zūn！”",
     "tokens": [
       {
         "id": "jingangjing-sentence-43-1-t-1",
@@ -10769,7 +10875,7 @@
         "id": "jingangjing-sentence-43-1-t-4",
         "hanzi": "言",
         "pinyin": "yán",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-43-1-t-5",
@@ -10791,7 +10897,7 @@
         "id": "jingangjing-sentence-43-1-t-8",
         "hanzi": "尊",
         "pinyin": "zūn",
-        "punctuation": "！"
+        "punctuation": "！”"
       }
     ],
     "pinyin_verified": false,
@@ -10807,8 +10913,8 @@
     "id": "jingangjing-sentence-44-1",
     "section_id": "jingangjing-section-44",
     "sentence_no": 1,
-    "text": "佛告须菩提：若善男子、善女人于此经中，乃至受持四句偈等，为他人说，而此福德胜前福德。",
-    "pinyin": "fó gào xū pú tí： ruò shàn nán zǐ、 shàn nǚ rén yú cǐ jīng zhōng， nǎi zhì shòu chí sì jù jì děng， wèi tā rén shuō， ér cǐ fú dé shèng qián fú dé。",
+    "text": "佛告须菩提：“若善男子、善女人于此经中，乃至受持四句偈等，为他人说，而此福德胜前福德。”",
+    "pinyin": "fó gào xū pú tí：“ ruò shàn nán zǐ、 shàn nǚ rén yú cǐ jīng zhōng， nǎi zhì shòu chí sì jù jì děng， wèi tā rén shuō， ér cǐ fú dé shèng qián fú dé。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-44-1-t-1",
@@ -10839,7 +10945,7 @@
         "id": "jingangjing-sentence-44-1-t-5",
         "hanzi": "提",
         "pinyin": "tí",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-44-1-t-6",
@@ -10999,7 +11105,7 @@
         "id": "jingangjing-sentence-44-1-t-36",
         "hanzi": "德",
         "pinyin": "dé",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -11015,9 +11121,13 @@
     "id": "jingangjing-sentence-45-1",
     "section_id": "jingangjing-section-45",
     "sentence_no": 1,
-    "text": "复次，须菩提！",
-    "pinyin": "fù cì， xū pú tí！",
+    "text": "“复次，须菩提！",
+    "pinyin": "“ fù cì， xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-45-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-45-1-t-1",
         "hanzi": "复",
@@ -11332,8 +11442,8 @@
     "id": "jingangjing-sentence-45-4",
     "section_id": "jingangjing-section-45",
     "sentence_no": 4,
-    "text": "当知是人成就最上、第一、希有之法，若是经典所在之处，则为有佛，若尊重弟子。",
-    "pinyin": "dāng zhī shì rén chéng jiù zuì shàng、 dì yī、 xī yǒu zhī fǎ， ruò shì jīng diǎn suǒ zài zhī chù， zé wèi yǒu fó， ruò zūn zhòng dì zǐ。",
+    "text": "当知是人成就最上、第一、希有之法，若是经典所在之处，则为有佛，若尊重弟子。”",
+    "pinyin": "dāng zhī shì rén chéng jiù zuì shàng、 dì yī、 xī yǒu zhī fǎ， ruò shì jīng diǎn suǒ zài zhī chù， zé wèi yǒu fó， ruò zūn zhòng dì zǐ。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-45-4-t-1",
@@ -11494,7 +11604,7 @@
         "id": "jingangjing-sentence-45-4-t-31",
         "hanzi": "子",
         "pinyin": "zǐ",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -11510,8 +11620,8 @@
     "id": "jingangjing-sentence-46-1",
     "section_id": "jingangjing-section-46",
     "sentence_no": 1,
-    "text": "尔时，须菩提白佛言：世尊！",
-    "pinyin": "ěr shí， xū pú tí bái fó yán： shì zūn！",
+    "text": "尔时，须菩提白佛言：“世尊！",
+    "pinyin": "ěr shí， xū pú tí bái fó yán：“ shì zūn！",
     "tokens": [
       {
         "id": "jingangjing-sentence-46-1-t-1",
@@ -11558,7 +11668,7 @@
         "id": "jingangjing-sentence-46-1-t-8",
         "hanzi": "言",
         "pinyin": "yán",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-46-1-t-9",
@@ -11628,8 +11738,8 @@
     "id": "jingangjing-sentence-46-3",
     "section_id": "jingangjing-section-46",
     "sentence_no": 3,
-    "text": "我等云何奉持？",
-    "pinyin": "wǒ děng yún hé fèng chí？",
+    "text": "我等云何奉持？”",
+    "pinyin": "wǒ děng yún hé fèng chí？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-46-3-t-1",
@@ -11660,7 +11770,7 @@
         "id": "jingangjing-sentence-46-3-t-6",
         "hanzi": "持",
         "pinyin": "chí",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -11676,8 +11786,8 @@
     "id": "jingangjing-sentence-47-1",
     "section_id": "jingangjing-section-47",
     "sentence_no": 1,
-    "text": "佛告须菩提：是经名为金刚般若波罗蜜。",
-    "pinyin": "fó gào xū pú tí： shì jīng míng wèi jīn gāng bō rě bō luó mì。",
+    "text": "佛告须菩提：“是经名为‘金刚般若波罗蜜’。",
+    "pinyin": "fó gào xū pú tí：“ shì jīng míng wèi‘ jīn gāng bō rě bō luó mì’。",
     "tokens": [
       {
         "id": "jingangjing-sentence-47-1-t-1",
@@ -11708,7 +11818,7 @@
         "id": "jingangjing-sentence-47-1-t-5",
         "hanzi": "提",
         "pinyin": "tí",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-47-1-t-6",
@@ -11728,7 +11838,8 @@
       {
         "id": "jingangjing-sentence-47-1-t-9",
         "hanzi": "为",
-        "pinyin": "wèi"
+        "pinyin": "wèi",
+        "punctuation": "‘"
       },
       {
         "id": "jingangjing-sentence-47-1-t-10",
@@ -11769,7 +11880,7 @@
         "id": "jingangjing-sentence-47-1-t-16",
         "hanzi": "蜜",
         "pinyin": "mì",
-        "punctuation": "。"
+        "punctuation": "’。"
       }
     ],
     "pinyin_verified": false,
@@ -12095,8 +12206,8 @@
     "id": "jingangjing-sentence-47-8",
     "section_id": "jingangjing-section-47",
     "sentence_no": 8,
-    "text": "如来有所说法不？",
-    "pinyin": "rú lái yǒu suǒ shuō fǎ bù？",
+    "text": "如来有所说法不？”",
+    "pinyin": "rú lái yǒu suǒ shuō fǎ bù？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-47-8-t-1",
@@ -12132,7 +12243,7 @@
         "id": "jingangjing-sentence-47-8-t-7",
         "hanzi": "不",
         "pinyin": "bù",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -12148,8 +12259,8 @@
     "id": "jingangjing-sentence-48-1",
     "section_id": "jingangjing-section-48",
     "sentence_no": 1,
-    "text": "须菩提白佛言：世尊！",
-    "pinyin": "xū pú tí bái fó yán： shì zūn！",
+    "text": "须菩提白佛言：“世尊！",
+    "pinyin": "xū pú tí bái fó yán：“ shì zūn！",
     "tokens": [
       {
         "id": "jingangjing-sentence-48-1-t-1",
@@ -12185,7 +12296,7 @@
         "id": "jingangjing-sentence-48-1-t-6",
         "hanzi": "言",
         "pinyin": "yán",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-48-1-t-7",
@@ -12212,8 +12323,8 @@
     "id": "jingangjing-sentence-48-2",
     "section_id": "jingangjing-section-48",
     "sentence_no": 2,
-    "text": "如来无所说。",
-    "pinyin": "rú lái wú suǒ shuō。",
+    "text": "如来无所说。”",
+    "pinyin": "rú lái wú suǒ shuō。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-48-2-t-1",
@@ -12239,7 +12350,7 @@
         "id": "jingangjing-sentence-48-2-t-5",
         "hanzi": "说",
         "pinyin": "shuō",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -12255,9 +12366,13 @@
     "id": "jingangjing-sentence-49-1",
     "section_id": "jingangjing-section-49",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-49-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-49-1-t-1",
         "hanzi": "须",
@@ -12331,8 +12446,8 @@
     "id": "jingangjing-sentence-49-3",
     "section_id": "jingangjing-section-49",
     "sentence_no": 3,
-    "text": "三千大千世界所有微尘是为多不？",
-    "pinyin": "sān qiān dà qiān shì jiè suǒ yǒu wēi chén shì wèi duō bù？",
+    "text": "三千大千世界所有微尘是为多不？”",
+    "pinyin": "sān qiān dà qiān shì jiè suǒ yǒu wēi chén shì wèi duō bù？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-49-3-t-1",
@@ -12403,7 +12518,7 @@
         "id": "jingangjing-sentence-49-3-t-14",
         "hanzi": "不",
         "pinyin": "bù",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -12419,8 +12534,8 @@
     "id": "jingangjing-sentence-50-1",
     "section_id": "jingangjing-section-50",
     "sentence_no": 1,
-    "text": "须菩提言：甚多，世尊！",
-    "pinyin": "xū pú tí yán： shèn duō， shì zūn！",
+    "text": "须菩提言：“甚多，世尊！”",
+    "pinyin": "xū pú tí yán：“ shèn duō， shì zūn！”",
     "tokens": [
       {
         "id": "jingangjing-sentence-50-1-t-1",
@@ -12446,7 +12561,7 @@
         "id": "jingangjing-sentence-50-1-t-4",
         "hanzi": "言",
         "pinyin": "yán",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-50-1-t-5",
@@ -12468,7 +12583,7 @@
         "id": "jingangjing-sentence-50-1-t-8",
         "hanzi": "尊",
         "pinyin": "zūn",
-        "punctuation": "！"
+        "punctuation": "！”"
       }
     ],
     "pinyin_verified": false,
@@ -12484,9 +12599,13 @@
     "id": "jingangjing-sentence-51-1",
     "section_id": "jingangjing-section-51",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-51-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-51-1-t-1",
         "hanzi": "须",
@@ -12607,8 +12726,8 @@
     "id": "jingangjing-sentence-51-3",
     "section_id": "jingangjing-section-51",
     "sentence_no": 3,
-    "text": "如来说世界，非世界，是名世界。",
-    "pinyin": "rú lái shuō shì jiè， fēi shì jiè， shì míng shì jiè。",
+    "text": "如来说世界，非世界，是名世界。”",
+    "pinyin": "rú lái shuō shì jiè， fēi shì jiè， shì míng shì jiè。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-51-3-t-1",
@@ -12671,7 +12790,7 @@
         "id": "jingangjing-sentence-51-3-t-12",
         "hanzi": "界",
         "pinyin": "jiè",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -12687,9 +12806,13 @@
     "id": "jingangjing-sentence-52-1",
     "section_id": "jingangjing-section-52",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-52-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-52-1-t-1",
         "hanzi": "须",
@@ -12763,8 +12886,8 @@
     "id": "jingangjing-sentence-52-3",
     "section_id": "jingangjing-section-52",
     "sentence_no": 3,
-    "text": "可以三十二相见如来不？",
-    "pinyin": "kě yǐ sān shí èr xiāng jiàn rú lái bù？",
+    "text": "可以三十二相见如来不？”",
+    "pinyin": "kě yǐ sān shí èr xiāng jiàn rú lái bù？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-52-3-t-1",
@@ -12815,7 +12938,7 @@
         "id": "jingangjing-sentence-52-3-t-10",
         "hanzi": "不",
         "pinyin": "bù",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -12831,9 +12954,13 @@
     "id": "jingangjing-sentence-53-1",
     "section_id": "jingangjing-section-53",
     "sentence_no": 1,
-    "text": "不也，世尊！",
-    "pinyin": "bù yě， shì zūn！",
+    "text": "“不也，世尊！",
+    "pinyin": "“ bù yě， shì zūn！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-53-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-53-1-t-1",
         "hanzi": "不",
@@ -12976,8 +13103,8 @@
     "id": "jingangjing-sentence-53-4",
     "section_id": "jingangjing-section-53",
     "sentence_no": 4,
-    "text": "如来说三十二相，即是非相，是名三十二相。",
-    "pinyin": "rú lái shuō sān shí èr xiāng， jí shì fēi xiāng， shì míng sān shí èr xiāng。",
+    "text": "如来说三十二相，即是非相，是名三十二相。”",
+    "pinyin": "rú lái shuō sān shí èr xiāng， jí shì fēi xiāng， shì míng sān shí èr xiāng。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-53-4-t-1",
@@ -13065,7 +13192,7 @@
         "id": "jingangjing-sentence-53-4-t-17",
         "hanzi": "相",
         "pinyin": "xiāng",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -13081,9 +13208,13 @@
     "id": "jingangjing-sentence-54-1",
     "section_id": "jingangjing-section-54",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-54-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-54-1-t-1",
         "hanzi": "须",
@@ -13224,8 +13355,8 @@
     "id": "jingangjing-sentence-54-3",
     "section_id": "jingangjing-section-54",
     "sentence_no": 3,
-    "text": "若复有人，于此经中，乃至受持四句偈等，为他人说，其福甚多。",
-    "pinyin": "ruò fù yǒu rén， yú cǐ jīng zhōng， nǎi zhì shòu chí sì jù jì děng， wèi tā rén shuō， qí fú shèn duō。",
+    "text": "若复有人，于此经中，乃至受持四句偈等，为他人说，其福甚多。”",
+    "pinyin": "ruò fù yǒu rén， yú cǐ jīng zhōng， nǎi zhì shòu chí sì jù jì děng， wèi tā rén shuō， qí fú shèn duō。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-54-3-t-1",
@@ -13350,7 +13481,7 @@
         "id": "jingangjing-sentence-54-3-t-24",
         "hanzi": "多",
         "pinyin": "duō",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -13366,8 +13497,8 @@
     "id": "jingangjing-sentence-55-1",
     "section_id": "jingangjing-section-55",
     "sentence_no": 1,
-    "text": "尔时，须菩提闻说是经，深解义趣，涕泪悲泣，而白佛言：希有世尊！",
-    "pinyin": "ěr shí， xū pú tí wén shuō shì jīng， shēn jiě yì qù， tì lèi bēi qì， ér bái fó yán： xī yǒu shì zūn！",
+    "text": "尔时，须菩提闻说是经，深解义趣，涕泪悲泣，而白佛言：“希有世尊！",
+    "pinyin": "ěr shí， xū pú tí wén shuō shì jīng， shēn jiě yì qù， tì lèi bēi qì， ér bái fó yán：“ xī yǒu shì zūn！",
     "tokens": [
       {
         "id": "jingangjing-sentence-55-1-t-1",
@@ -13482,7 +13613,7 @@
         "id": "jingangjing-sentence-55-1-t-21",
         "hanzi": "言",
         "pinyin": "yán",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-55-1-t-22",
@@ -14551,8 +14682,8 @@
     "id": "jingangjing-sentence-55-14",
     "section_id": "jingangjing-section-55",
     "sentence_no": 14,
-    "text": "离一切诸相，则名诸佛。",
-    "pinyin": "lí yí qiè zhū xiāng， zé míng zhū fó。",
+    "text": "离一切诸相，则名诸佛。”",
+    "pinyin": "lí yí qiè zhū xiāng， zé míng zhū fó。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-55-14-t-1",
@@ -14599,7 +14730,7 @@
         "id": "jingangjing-sentence-55-14-t-9",
         "hanzi": "佛",
         "pinyin": "fó",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -14615,8 +14746,8 @@
     "id": "jingangjing-sentence-56-1",
     "section_id": "jingangjing-section-56",
     "sentence_no": 1,
-    "text": "佛告须菩提：如是，如是！",
-    "pinyin": "fó gào xū pú tí： rú shì， rú shì！",
+    "text": "佛告须菩提：“如是，如是！",
+    "pinyin": "fó gào xū pú tí：“ rú shì， rú shì！",
     "tokens": [
       {
         "id": "jingangjing-sentence-56-1-t-1",
@@ -14647,7 +14778,7 @@
         "id": "jingangjing-sentence-56-1-t-5",
         "hanzi": "提",
         "pinyin": "tí",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-56-1-t-6",
@@ -16120,8 +16251,8 @@
     "id": "jingangjing-sentence-56-18",
     "section_id": "jingangjing-section-56",
     "sentence_no": 18,
-    "text": "是故，佛说菩萨心不应住色布施。",
-    "pinyin": "shì gù， fó shuō pú sà xīn bú yìng zhù sè bù shī。",
+    "text": "是故，佛说菩萨心不应住色布施。”",
+    "pinyin": "shì gù， fó shuō pú sà xīn bú yìng zhù sè bù shī。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-56-18-t-1",
@@ -16193,7 +16324,7 @@
         "id": "jingangjing-sentence-56-18-t-13",
         "hanzi": "施",
         "pinyin": "shī",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -16209,9 +16340,13 @@
     "id": "jingangjing-sentence-57-1",
     "section_id": "jingangjing-section-57",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-57-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-57-1-t-1",
         "hanzi": "须",
@@ -16341,8 +16476,8 @@
     "id": "jingangjing-sentence-57-3",
     "section_id": "jingangjing-section-57",
     "sentence_no": 3,
-    "text": "如来说：一切诸相，即是非相。",
-    "pinyin": "rú lái shuō： yí qiè zhū xiāng， jí shì fēi xiāng。",
+    "text": "如来说：‘一切诸相，即是非相。’",
+    "pinyin": "rú lái shuō：‘ yí qiè zhū xiāng， jí shì fēi xiāng。’",
     "tokens": [
       {
         "id": "jingangjing-sentence-57-3-t-1",
@@ -16358,7 +16493,7 @@
         "id": "jingangjing-sentence-57-3-t-3",
         "hanzi": "说",
         "pinyin": "shuō",
-        "punctuation": "："
+        "punctuation": "：‘"
       },
       {
         "id": "jingangjing-sentence-57-3-t-4",
@@ -16400,7 +16535,7 @@
         "id": "jingangjing-sentence-57-3-t-11",
         "hanzi": "相",
         "pinyin": "xiāng",
-        "punctuation": "。"
+        "punctuation": "。’"
       }
     ],
     "pinyin_verified": false,
@@ -16416,8 +16551,8 @@
     "id": "jingangjing-sentence-57-4",
     "section_id": "jingangjing-section-57",
     "sentence_no": 4,
-    "text": "又说：一切众生，则非众生。",
-    "pinyin": "yòu shuō： yí qiè zhòng shēng， zé fēi zhòng shēng。",
+    "text": "又说：‘一切众生，则非众生。’”",
+    "pinyin": "yòu shuō：‘ yí qiè zhòng shēng， zé fēi zhòng shēng。’”",
     "tokens": [
       {
         "id": "jingangjing-sentence-57-4-t-1",
@@ -16428,7 +16563,7 @@
         "id": "jingangjing-sentence-57-4-t-2",
         "hanzi": "说",
         "pinyin": "shuō",
-        "punctuation": "："
+        "punctuation": "：‘"
       },
       {
         "id": "jingangjing-sentence-57-4-t-3",
@@ -16470,7 +16605,7 @@
         "id": "jingangjing-sentence-57-4-t-10",
         "hanzi": "生",
         "pinyin": "shēng",
-        "punctuation": "。"
+        "punctuation": "。’”"
       }
     ],
     "pinyin_verified": false,
@@ -16486,9 +16621,13 @@
     "id": "jingangjing-sentence-58-1",
     "section_id": "jingangjing-section-58",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-58-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-58-1-t-1",
         "hanzi": "须",
@@ -16524,8 +16663,8 @@
     "id": "jingangjing-sentence-58-2",
     "section_id": "jingangjing-section-58",
     "sentence_no": 2,
-    "text": "如来是真语者、实语者、如语者、不诳语者、不异语者。",
-    "pinyin": "rú lái shì zhēn yǔ zhě、 shí yǔ zhě、 rú yǔ zhě、 bù kuáng yǔ zhě、 bú yì yǔ zhě。",
+    "text": "如来是真语者、实语者、如语者、不诳语者、不异语者。”",
+    "pinyin": "rú lái shì zhēn yǔ zhě、 shí yǔ zhě、 rú yǔ zhě、 bù kuáng yǔ zhě、 bú yì yǔ zhě。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-58-2-t-1",
@@ -16630,7 +16769,7 @@
         "id": "jingangjing-sentence-58-2-t-20",
         "hanzi": "者",
         "pinyin": "zhě",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -16646,9 +16785,13 @@
     "id": "jingangjing-sentence-59-1",
     "section_id": "jingangjing-section-59",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-59-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-59-1-t-1",
         "hanzi": "须",
@@ -16916,8 +17059,8 @@
     "id": "jingangjing-sentence-59-5",
     "section_id": "jingangjing-section-59",
     "sentence_no": 5,
-    "text": "若菩萨心不住法而行布施，如人有目，日光明照，见种种色。",
-    "pinyin": "ruò pú sà xīn bú zhù fǎ ér xíng bù shī， rú rén yǒu mù， rì guāng míng zhào， jiàn zhǒng zhǒng sè。",
+    "text": "若菩萨心不住法而行布施，如人有目，日光明照，见种种色。”",
+    "pinyin": "ruò pú sà xīn bú zhù fǎ ér xíng bù shī， rú rén yǒu mù， rì guāng míng zhào， jiàn zhǒng zhǒng sè。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-59-5-t-1",
@@ -17041,7 +17184,7 @@
         "id": "jingangjing-sentence-59-5-t-23",
         "hanzi": "色",
         "pinyin": "sè",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -17057,9 +17200,13 @@
     "id": "jingangjing-sentence-60-1",
     "section_id": "jingangjing-section-60",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-60-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-60-1-t-1",
         "hanzi": "须",
@@ -17095,8 +17242,8 @@
     "id": "jingangjing-sentence-60-2",
     "section_id": "jingangjing-section-60",
     "sentence_no": 2,
-    "text": "当来之世，若有善男子、善女人，能于此经受持、读诵，则为如来以佛智慧悉知是人，悉见是人，皆得成就无量无边功德。",
-    "pinyin": "dāng lái zhī shì， ruò yǒu shàn nán zǐ、 shàn nǚ rén， néng yú cǐ jīng shòu chí、 dú sòng， zé wèi rú lái yǐ fó zhì huì xī zhī shì rén， xī jiàn shì rén， jiē dé chéng jiù wú liàng wú biān gōng dé。",
+    "text": "当来之世，若有善男子、善女人，能于此经受持、读诵，则为如来以佛智慧悉知是人，悉见是人，皆得成就无量无边功德。”",
+    "pinyin": "dāng lái zhī shì， ruò yǒu shàn nán zǐ、 shàn nǚ rén， néng yú cǐ jīng shòu chí、 dú sòng， zé wèi rú lái yǐ fó zhì huì xī zhī shì rén， xī jiàn shì rén， jiē dé chéng jiù wú liàng wú biān gōng dé。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-60-2-t-1",
@@ -17334,7 +17481,7 @@
         "id": "jingangjing-sentence-60-2-t-46",
         "hanzi": "德",
         "pinyin": "dé",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -17350,9 +17497,13 @@
     "id": "jingangjing-sentence-61-1",
     "section_id": "jingangjing-section-61",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-61-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-61-1-t-1",
         "hanzi": "须",
@@ -17691,8 +17842,8 @@
     "id": "jingangjing-sentence-61-3",
     "section_id": "jingangjing-section-61",
     "sentence_no": 3,
-    "text": "若复有人，闻此经典，信心不逆，其福胜彼，何况书写、受持、读诵、为人解说。",
-    "pinyin": "ruò fù yǒu rén， wén cǐ jīng diǎn， xìn xīn bú nì， qí fú shèng bǐ， hé kuàng shū xiě、 shòu chí、 dú sòng、 wèi rén jiě shuō。",
+    "text": "若复有人，闻此经典，信心不逆，其福胜彼，何况书写、受持、读诵、为人解说。”",
+    "pinyin": "ruò fù yǒu rén， wén cǐ jīng diǎn， xìn xīn bú nì， qí fú shèng bǐ， hé kuàng shū xiě、 shòu chí、 dú sòng、 wèi rén jiě shuō。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-61-3-t-1",
@@ -17840,7 +17991,7 @@
         "id": "jingangjing-sentence-61-3-t-28",
         "hanzi": "说",
         "pinyin": "shuō",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -17856,9 +18007,13 @@
     "id": "jingangjing-sentence-62-1",
     "section_id": "jingangjing-section-62",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-62-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-62-1-t-1",
         "hanzi": "须",
@@ -18508,8 +18663,8 @@
     "id": "jingangjing-sentence-62-7",
     "section_id": "jingangjing-section-62",
     "sentence_no": 7,
-    "text": "若乐小法者，着我见、人见、众生见、寿者见，则于此经，不能听受、读诵、为人解说。",
-    "pinyin": "ruò lè xiǎo fǎ zhě， zhe wǒ jiàn、 rén jiàn、 zhòng shēng jiàn、 shòu zhě jiàn， zé yú cǐ jīng， bù néng tīng shòu、 dú sòng、 wèi rén jiě shuō。",
+    "text": "若乐小法者，着我见、人见、众生见、寿者见，则于此经，不能听受、读诵、为人解说。”",
+    "pinyin": "ruò lè xiǎo fǎ zhě， zhe wǒ jiàn、 rén jiàn、 zhòng shēng jiàn、 shòu zhě jiàn， zé yú cǐ jīng， bù néng tīng shòu、 dú sòng、 wèi rén jiě shuō。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-62-7-t-1",
@@ -18668,7 +18823,7 @@
         "id": "jingangjing-sentence-62-7-t-30",
         "hanzi": "说",
         "pinyin": "shuō",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -18684,9 +18839,13 @@
     "id": "jingangjing-sentence-63-1",
     "section_id": "jingangjing-section-63",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-63-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-63-1-t-1",
         "hanzi": "须",
@@ -18848,8 +19007,8 @@
     "id": "jingangjing-sentence-63-3",
     "section_id": "jingangjing-section-63",
     "sentence_no": 3,
-    "text": "当知此处则为是塔，皆应恭敬、作礼、围绕，以诸华香而散其处。",
-    "pinyin": "dāng zhī cǐ chù zé wèi shì tǎ， jiē yìng gōng jìng、 zuò lǐ、 wéi rào， yǐ zhū huá xiāng ér sàn qí chù。",
+    "text": "当知此处则为是塔，皆应恭敬、作礼、围绕，以诸华香而散其处。”",
+    "pinyin": "dāng zhī cǐ chù zé wèi shì tǎ， jiē yìng gōng jìng、 zuò lǐ、 wéi rào， yǐ zhū huá xiāng ér sàn qí chù。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-63-3-t-1",
@@ -18974,7 +19133,7 @@
         "id": "jingangjing-sentence-63-3-t-24",
         "hanzi": "处",
         "pinyin": "chù",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -18990,9 +19149,13 @@
     "id": "jingangjing-sentence-64-1",
     "section_id": "jingangjing-section-64",
     "sentence_no": 1,
-    "text": "复次，须菩提！",
-    "pinyin": "fù cì， xū pú tí！",
+    "text": "“复次，须菩提！",
+    "pinyin": "“ fù cì， xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-64-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-64-1-t-1",
         "hanzi": "复",
@@ -19039,8 +19202,8 @@
     "id": "jingangjing-sentence-64-2",
     "section_id": "jingangjing-section-64",
     "sentence_no": 2,
-    "text": "善男子、善女人受持、读诵此经，若为人轻贱，是人先世罪业应堕恶道，以今世人轻贱故，先世罪业则为消灭，当得阿耨多罗三藐三菩提。",
-    "pinyin": "shàn nán zǐ、 shàn nǚ rén shòu chí、 dú sòng cǐ jīng， ruò wèi rén qīng jiàn， shì rén xiān shì zuì yè yìng duò è dào， yǐ jīn shì rén qīng jiàn gù， xiān shì zuì yè zé wèi xiāo miè， dāng dé ā nòu duō luó sān miǎo sān pú tí。",
+    "text": "善男子、善女人受持、读诵此经，若为人轻贱，是人先世罪业应堕恶道，以今世人轻贱故，先世罪业则为消灭，当得阿耨多罗三藐三菩提。”",
+    "pinyin": "shàn nán zǐ、 shàn nǚ rén shòu chí、 dú sòng cǐ jīng， ruò wèi rén qīng jiàn， shì rén xiān shì zuì yè yìng duò è dào， yǐ jīn shì rén qīng jiàn gù， xiān shì zuì yè zé wèi xiāo miè， dāng dé ā nòu duō luó sān miǎo sān pú tí。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-64-2-t-1",
@@ -19318,7 +19481,7 @@
         "id": "jingangjing-sentence-64-2-t-53",
         "hanzi": "提",
         "pinyin": "tí",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -19334,9 +19497,13 @@
     "id": "jingangjing-sentence-65-1",
     "section_id": "jingangjing-section-65",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-65-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-65-1-t-1",
         "hanzi": "须",
@@ -19584,8 +19751,8 @@
     "id": "jingangjing-sentence-65-3",
     "section_id": "jingangjing-section-65",
     "sentence_no": 3,
-    "text": "若复有人，于后末世，能受持、读诵此经，所得功德，于我所供养诸佛功德，百分不及一，千万亿分乃至算数、譬喻所不能及。",
-    "pinyin": "ruò fù yǒu rén， yú hòu mò shì， néng shòu chí、 dú sòng cǐ jīng， suǒ dé gōng dé， yú wǒ suǒ gòng yǎng zhū fó gōng dé， bǎi fēn bù jí yī， qiān wàn yì fēn nǎi zhì suàn shù、 pì yù suǒ bù néng jí。",
+    "text": "若复有人，于后末世，能受持、读诵此经，所得功德，于我所供养诸佛功德，百分不及一，千万亿分乃至算数、譬喻所不能及。”",
+    "pinyin": "ruò fù yǒu rén， yú hòu mò shì， néng shòu chí、 dú sòng cǐ jīng， suǒ dé gōng dé， yú wǒ suǒ gòng yǎng zhū fó gōng dé， bǎi fēn bù jí yī， qiān wàn yì fēn nǎi zhì suàn shù、 pì yù suǒ bù néng jí。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-65-3-t-1",
@@ -19829,7 +19996,7 @@
         "id": "jingangjing-sentence-65-3-t-47",
         "hanzi": "及",
         "pinyin": "jí",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -19845,9 +20012,13 @@
     "id": "jingangjing-sentence-66-1",
     "section_id": "jingangjing-section-66",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-66-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-66-1-t-1",
         "hanzi": "须",
@@ -20141,8 +20312,8 @@
     "id": "jingangjing-sentence-66-4",
     "section_id": "jingangjing-section-66",
     "sentence_no": 4,
-    "text": "当知是经义不可思议，果报亦不可思议。",
-    "pinyin": "dāng zhī shì jīng yì bù kě sī yì， guǒ bào yì bù kě sī yì。",
+    "text": "当知是经义不可思议，果报亦不可思议。”",
+    "pinyin": "dāng zhī shì jīng yì bù kě sī yì， guǒ bào yì bù kě sī yì。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-66-4-t-1",
@@ -20224,7 +20395,7 @@
         "id": "jingangjing-sentence-66-4-t-16",
         "hanzi": "议",
         "pinyin": "yì",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -20240,8 +20411,8 @@
     "id": "jingangjing-sentence-67-1",
     "section_id": "jingangjing-section-67",
     "sentence_no": 1,
-    "text": "尔时，须菩提白佛言：世尊！",
-    "pinyin": "ěr shí， xū pú tí bái fó yán： shì zūn！",
+    "text": "尔时，须菩提白佛言：“世尊！",
+    "pinyin": "ěr shí， xū pú tí bái fó yán：“ shì zūn！",
     "tokens": [
       {
         "id": "jingangjing-sentence-67-1-t-1",
@@ -20288,7 +20459,7 @@
         "id": "jingangjing-sentence-67-1-t-8",
         "hanzi": "言",
         "pinyin": "yán",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-67-1-t-9",
@@ -20445,8 +20616,8 @@
     "id": "jingangjing-sentence-67-3",
     "section_id": "jingangjing-section-67",
     "sentence_no": 3,
-    "text": "云何降伏其心？",
-    "pinyin": "yún hé xiáng fú qí xīn？",
+    "text": "云何降伏其心？”",
+    "pinyin": "yún hé xiáng fú qí xīn？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-67-3-t-1",
@@ -20477,7 +20648,7 @@
         "id": "jingangjing-sentence-67-3-t-6",
         "hanzi": "心",
         "pinyin": "xīn",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -20493,8 +20664,8 @@
     "id": "jingangjing-sentence-68-1",
     "section_id": "jingangjing-section-68",
     "sentence_no": 1,
-    "text": "佛告须菩提：善男子、善女人发阿耨多罗三藐三菩提者，当生如是心：我应灭度一切众生。",
-    "pinyin": "fó gào xū pú tí： shàn nán zǐ、 shàn nǚ rén fā ā nòu duō luó sān miǎo sān pú tí zhě， dāng shēng rú shì xīn： wǒ yìng miè dù yí qiè zhòng shēng。",
+    "text": "佛告须菩提：“善男子、善女人发阿耨多罗三藐三菩提者，当生如是心：‘我应灭度一切众生。",
+    "pinyin": "fó gào xū pú tí：“ shàn nán zǐ、 shàn nǚ rén fā ā nòu duō luó sān miǎo sān pú tí zhě， dāng shēng rú shì xīn：‘ wǒ yìng miè dù yí qiè zhòng shēng。",
     "tokens": [
       {
         "id": "jingangjing-sentence-68-1-t-1",
@@ -20525,7 +20696,7 @@
         "id": "jingangjing-sentence-68-1-t-5",
         "hanzi": "提",
         "pinyin": "tí",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-68-1-t-6",
@@ -20643,7 +20814,7 @@
         "id": "jingangjing-sentence-68-1-t-27",
         "hanzi": "心",
         "pinyin": "xīn",
-        "punctuation": "："
+        "punctuation": "：‘"
       },
       {
         "id": "jingangjing-sentence-68-1-t-28",
@@ -20700,8 +20871,8 @@
     "id": "jingangjing-sentence-68-2",
     "section_id": "jingangjing-section-68",
     "sentence_no": 2,
-    "text": "灭度一切众生已，而无有一众生实灭度者。",
-    "pinyin": "miè dù yí qiè zhòng shēng yǐ， ér wú yǒu yí zhòng shēng shí miè dù zhě。",
+    "text": "灭度一切众生已，而无有一众生实灭度者。’",
+    "pinyin": "miè dù yí qiè zhòng shēng yǐ， ér wú yǒu yí zhòng shēng shí miè dù zhě。’",
     "tokens": [
       {
         "id": "jingangjing-sentence-68-2-t-1",
@@ -20788,7 +20959,7 @@
         "id": "jingangjing-sentence-68-2-t-17",
         "hanzi": "者",
         "pinyin": "zhě",
-        "punctuation": "。"
+        "punctuation": "。’"
       }
     ],
     "pinyin_verified": false,
@@ -21073,8 +21244,8 @@
     "id": "jingangjing-sentence-68-8",
     "section_id": "jingangjing-section-68",
     "sentence_no": 8,
-    "text": "实无有法发阿耨多罗三藐三菩提者。",
-    "pinyin": "shí wú yǒu fǎ fā ā nòu duō luó sān miǎo sān pú tí zhě。",
+    "text": "实无有法发阿耨多罗三藐三菩提者。”",
+    "pinyin": "shí wú yǒu fǎ fā ā nòu duō luó sān miǎo sān pú tí zhě。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-68-8-t-1",
@@ -21155,7 +21326,7 @@
         "id": "jingangjing-sentence-68-8-t-15",
         "hanzi": "者",
         "pinyin": "zhě",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -21171,9 +21342,13 @@
     "id": "jingangjing-sentence-69-1",
     "section_id": "jingangjing-section-69",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-69-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-69-1-t-1",
         "hanzi": "须",
@@ -21247,8 +21422,8 @@
     "id": "jingangjing-sentence-69-3",
     "section_id": "jingangjing-section-69",
     "sentence_no": 3,
-    "text": "如来于然灯佛所，有法得阿耨多罗三藐三菩提不？",
-    "pinyin": "rú lái yú rán dēng fó suǒ， yǒu fǎ dé ā nòu duō luó sān miǎo sān pú tí bù？",
+    "text": "如来于然灯佛所，有法得阿耨多罗三藐三菩提不？”",
+    "pinyin": "rú lái yú rán dēng fó suǒ， yǒu fǎ dé ā nòu duō luó sān miǎo sān pú tí bù？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-69-3-t-1",
@@ -21355,7 +21530,7 @@
         "id": "jingangjing-sentence-69-3-t-20",
         "hanzi": "不",
         "pinyin": "bù",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -21371,9 +21546,13 @@
     "id": "jingangjing-sentence-70-1",
     "section_id": "jingangjing-section-70",
     "sentence_no": 1,
-    "text": "不也，世尊！",
-    "pinyin": "bù yě， shì zūn！",
+    "text": "“不也，世尊！",
+    "pinyin": "“ bù yě， shì zūn！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-70-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-70-1-t-1",
         "hanzi": "不",
@@ -21410,8 +21589,8 @@
     "id": "jingangjing-sentence-70-2",
     "section_id": "jingangjing-section-70",
     "sentence_no": 2,
-    "text": "如我解佛所说义，佛于然灯佛所，无有法得阿耨多罗三藐三菩提。",
-    "pinyin": "rú wǒ jiě fó suǒ shuō yì， fó yú rán dēng fó suǒ， wú yǒu fǎ dé ā nòu duō luó sān miǎo sān pú tí。",
+    "text": "如我解佛所说义，佛于然灯佛所，无有法得阿耨多罗三藐三菩提。”",
+    "pinyin": "rú wǒ jiě fó suǒ shuō yì， fó yú rán dēng fó suǒ， wú yǒu fǎ dé ā nòu duō luó sān miǎo sān pú tí。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-70-2-t-1",
@@ -21549,7 +21728,7 @@
         "id": "jingangjing-sentence-70-2-t-26",
         "hanzi": "提",
         "pinyin": "tí",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -21565,8 +21744,8 @@
     "id": "jingangjing-sentence-71-1",
     "section_id": "jingangjing-section-71",
     "sentence_no": 1,
-    "text": "佛言：如是，如是！",
-    "pinyin": "fó yán： rú shì， rú shì！",
+    "text": "佛言：“如是，如是！",
+    "pinyin": "fó yán：“ rú shì， rú shì！",
     "tokens": [
       {
         "id": "jingangjing-sentence-71-1-t-1",
@@ -21577,7 +21756,7 @@
         "id": "jingangjing-sentence-71-1-t-2",
         "hanzi": "言",
         "pinyin": "yán",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-71-1-t-3",
@@ -21795,8 +21974,8 @@
     "id": "jingangjing-sentence-71-5",
     "section_id": "jingangjing-section-71",
     "sentence_no": 5,
-    "text": "若有法，如来得阿耨多罗三藐三菩提者，然灯佛则不与我受记：汝于来世当得作佛，号释迦牟尼。",
-    "pinyin": "ruò yǒu fǎ， rú lái de ā nòu duō luó sān miǎo sān pú tí zhě， rán dēng fó zé bù yǔ wǒ shòu jì： rǔ yú lái shì dāng dé zuò fó， hào shì jiā mù ní。",
+    "text": "若有法，如来得阿耨多罗三藐三菩提者，然灯佛则不与我受记：‘汝于来世当得作佛，号释迦牟尼。’",
+    "pinyin": "ruò yǒu fǎ， rú lái de ā nòu duō luó sān miǎo sān pú tí zhě， rán dēng fó zé bù yǔ wǒ shòu jì：‘ rǔ yú lái shì dāng dé zuò fó， hào shì jiā mù ní。’",
     "tokens": [
       {
         "id": "jingangjing-sentence-71-5-t-1",
@@ -21929,7 +22108,7 @@
         "id": "jingangjing-sentence-71-5-t-25",
         "hanzi": "记",
         "pinyin": "jì",
-        "punctuation": "："
+        "punctuation": "：‘"
       },
       {
         "id": "jingangjing-sentence-71-5-t-26",
@@ -21996,7 +22175,7 @@
         "id": "jingangjing-sentence-71-5-t-38",
         "hanzi": "尼",
         "pinyin": "ní",
-        "punctuation": "。"
+        "punctuation": "。’"
       }
     ],
     "pinyin_verified": false,
@@ -22012,8 +22191,8 @@
     "id": "jingangjing-sentence-71-6",
     "section_id": "jingangjing-section-71",
     "sentence_no": 6,
-    "text": "以实无有法得阿耨多罗三藐三菩提，是故然灯佛与我受记，作是言：汝于来世当得作佛，号释迦牟尼。",
-    "pinyin": "yǐ shí wú yǒu fǎ dé ā nòu duō luó sān miǎo sān pú tí， shì gù rán dēng fó yǔ wǒ shòu jì， zuò shì yán： rǔ yú lái shì dāng dé zuò fó， hào shì jiā mù ní。",
+    "text": "以实无有法得阿耨多罗三藐三菩提，是故然灯佛与我受记，作是言：‘汝于来世当得作佛，号释迦牟尼。’",
+    "pinyin": "yǐ shí wú yǒu fǎ dé ā nòu duō luó sān miǎo sān pú tí， shì gù rán dēng fó yǔ wǒ shòu jì， zuò shì yán：‘ rǔ yú lái shì dāng dé zuò fó， hào shì jiā mù ní。’",
     "tokens": [
       {
         "id": "jingangjing-sentence-71-6-t-1",
@@ -22156,7 +22335,7 @@
         "id": "jingangjing-sentence-71-6-t-27",
         "hanzi": "言",
         "pinyin": "yán",
-        "punctuation": "："
+        "punctuation": "：‘"
       },
       {
         "id": "jingangjing-sentence-71-6-t-28",
@@ -22223,7 +22402,7 @@
         "id": "jingangjing-sentence-71-6-t-40",
         "hanzi": "尼",
         "pinyin": "ní",
-        "punctuation": "。"
+        "punctuation": "。’"
       }
     ],
     "pinyin_verified": false,
@@ -22272,8 +22451,8 @@
     "id": "jingangjing-sentence-71-8",
     "section_id": "jingangjing-section-71",
     "sentence_no": 8,
-    "text": "如来者，即诸法如义。",
-    "pinyin": "rú lái zhě， jí zhū fǎ rú yì。",
+    "text": "如来者，即诸法如义。”",
+    "pinyin": "rú lái zhě， jí zhū fǎ rú yì。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-71-8-t-1",
@@ -22315,7 +22494,7 @@
         "id": "jingangjing-sentence-71-8-t-8",
         "hanzi": "义",
         "pinyin": "yì",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -22331,9 +22510,13 @@
     "id": "jingangjing-sentence-72-1",
     "section_id": "jingangjing-section-72",
     "sentence_no": 1,
-    "text": "若有人言如来得阿耨多罗三藐三菩提，须菩提！",
-    "pinyin": "ruò yǒu rén yán rú lái de ā nòu duō luó sān miǎo sān pú tí， xū pú tí！",
+    "text": "“若有人言‘如来得阿耨多罗三藐三菩提’，须菩提！",
+    "pinyin": "“ ruò yǒu rén yán‘ rú lái de ā nòu duō luó sān miǎo sān pú tí’， xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-72-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-72-1-t-1",
         "hanzi": "若",
@@ -22352,7 +22535,8 @@
       {
         "id": "jingangjing-sentence-72-1-t-4",
         "hanzi": "言",
-        "pinyin": "yán"
+        "pinyin": "yán",
+        "punctuation": "‘"
       },
       {
         "id": "jingangjing-sentence-72-1-t-5",
@@ -22418,7 +22602,7 @@
         "id": "jingangjing-sentence-72-1-t-16",
         "hanzi": "提",
         "pinyin": "tí",
-        "punctuation": "，"
+        "punctuation": "’，"
       },
       {
         "id": "jingangjing-sentence-72-1-t-17",
@@ -22592,8 +22776,8 @@
     "id": "jingangjing-sentence-72-4",
     "section_id": "jingangjing-section-72",
     "sentence_no": 4,
-    "text": "如来所得阿耨多罗三藐三菩提，于是中无实无虚，是故如来说：一切法皆是佛法。",
-    "pinyin": "rú lái suǒ dé ā nòu duō luó sān miǎo sān pú tí， yú shì zhōng wú shí wú xū， shì gù rú lái shuō： yí qiè fǎ jiē shì fó fǎ。",
+    "text": "如来所得阿耨多罗三藐三菩提，于是中无实无虚，是故如来说：‘一切法皆是佛法。’",
+    "pinyin": "rú lái suǒ dé ā nòu duō luó sān miǎo sān pú tí， yú shì zhōng wú shí wú xū， shì gù rú lái shuō：‘ yí qiè fǎ jiē shì fó fǎ。’",
     "tokens": [
       {
         "id": "jingangjing-sentence-72-4-t-1",
@@ -22726,7 +22910,7 @@
         "id": "jingangjing-sentence-72-4-t-25",
         "hanzi": "说",
         "pinyin": "shuō",
-        "punctuation": "："
+        "punctuation": "：‘"
       },
       {
         "id": "jingangjing-sentence-72-4-t-26",
@@ -22762,7 +22946,7 @@
         "id": "jingangjing-sentence-72-4-t-32",
         "hanzi": "法",
         "pinyin": "fǎ",
-        "punctuation": "。"
+        "punctuation": "。’"
       }
     ],
     "pinyin_verified": false,
@@ -22816,8 +23000,8 @@
     "id": "jingangjing-sentence-72-6",
     "section_id": "jingangjing-section-72",
     "sentence_no": 6,
-    "text": "所言一切法者，即非一切法，是故名一切法。",
-    "pinyin": "suǒ yán yí qiè fǎ zhě， jí fēi yí qiè fǎ， shì gù míng yí qiè fǎ。",
+    "text": "所言一切法者，即非一切法，是故名一切法。”",
+    "pinyin": "suǒ yán yí qiè fǎ zhě， jí fēi yí qiè fǎ， shì gù míng yí qiè fǎ。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-72-6-t-1",
@@ -22905,7 +23089,7 @@
         "id": "jingangjing-sentence-72-6-t-17",
         "hanzi": "法",
         "pinyin": "fǎ",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -22921,9 +23105,13 @@
     "id": "jingangjing-sentence-73-1",
     "section_id": "jingangjing-section-73",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-73-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-73-1-t-1",
         "hanzi": "须",
@@ -22959,8 +23147,8 @@
     "id": "jingangjing-sentence-73-2",
     "section_id": "jingangjing-section-73",
     "sentence_no": 2,
-    "text": "譬如人身长、大。",
-    "pinyin": "pì rú rén shēn cháng、 dà。",
+    "text": "譬如人身长、大。”",
+    "pinyin": "pì rú rén shēn cháng、 dà。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-73-2-t-1",
@@ -22992,7 +23180,7 @@
         "id": "jingangjing-sentence-73-2-t-6",
         "hanzi": "大",
         "pinyin": "dà",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -23008,8 +23196,8 @@
     "id": "jingangjing-sentence-74-1",
     "section_id": "jingangjing-section-74",
     "sentence_no": 1,
-    "text": "须菩提言：世尊！",
-    "pinyin": "xū pú tí yán： shì zūn！",
+    "text": "须菩提言：“世尊！",
+    "pinyin": "xū pú tí yán：“ shì zūn！",
     "tokens": [
       {
         "id": "jingangjing-sentence-74-1-t-1",
@@ -23035,7 +23223,7 @@
         "id": "jingangjing-sentence-74-1-t-4",
         "hanzi": "言",
         "pinyin": "yán",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-74-1-t-5",
@@ -23062,8 +23250,8 @@
     "id": "jingangjing-sentence-74-2",
     "section_id": "jingangjing-section-74",
     "sentence_no": 2,
-    "text": "如来说人身长、大，则为非大身，是名大身。",
-    "pinyin": "rú lái shuō rén shēn cháng、 dà， zé wèi fēi dà shēn， shì míng dà shēn。",
+    "text": "如来说人身长、大，则为非大身，是名大身。”",
+    "pinyin": "rú lái shuō rén shēn cháng、 dà， zé wèi fēi dà shēn， shì míng dà shēn。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-74-2-t-1",
@@ -23147,7 +23335,7 @@
         "id": "jingangjing-sentence-74-2-t-16",
         "hanzi": "身",
         "pinyin": "shēn",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -23163,9 +23351,13 @@
     "id": "jingangjing-sentence-75-1",
     "section_id": "jingangjing-section-75",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-75-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-75-1-t-1",
         "hanzi": "须",
@@ -23201,8 +23393,8 @@
     "id": "jingangjing-sentence-75-2",
     "section_id": "jingangjing-section-75",
     "sentence_no": 2,
-    "text": "菩萨亦如是，若作是言我当灭度无量众生，则不名菩萨。",
-    "pinyin": "pú sà yì rú shì， ruò zuò shì yán wǒ dāng miè dù wú liàng zhòng shēng， zé bù míng pú sà。",
+    "text": "菩萨亦如是，若作是言‘我当灭度无量众生’，则不名菩萨。",
+    "pinyin": "pú sà yì rú shì， ruò zuò shì yán‘ wǒ dāng miè dù wú liàng zhòng shēng’， zé bù míng pú sà。",
     "tokens": [
       {
         "id": "jingangjing-sentence-75-2-t-1",
@@ -23253,7 +23445,8 @@
       {
         "id": "jingangjing-sentence-75-2-t-9",
         "hanzi": "言",
-        "pinyin": "yán"
+        "pinyin": "yán",
+        "punctuation": "‘"
       },
       {
         "id": "jingangjing-sentence-75-2-t-10",
@@ -23294,7 +23487,7 @@
         "id": "jingangjing-sentence-75-2-t-17",
         "hanzi": "生",
         "pinyin": "shēng",
-        "punctuation": "，"
+        "punctuation": "’，"
       },
       {
         "id": "jingangjing-sentence-75-2-t-18",
@@ -23475,8 +23668,8 @@
     "id": "jingangjing-sentence-75-6",
     "section_id": "jingangjing-section-75",
     "sentence_no": 6,
-    "text": "是故，佛说：一切法无我、无人、无众生、无寿者。",
-    "pinyin": "shì gù， fó shuō： yí qiè fǎ wú wǒ、 wú rén、 wú zhòng shēng、 wú shòu zhě。",
+    "text": "是故，佛说：‘一切法无我、无人、无众生、无寿者。’",
+    "pinyin": "shì gù， fó shuō：‘ yí qiè fǎ wú wǒ、 wú rén、 wú zhòng shēng、 wú shòu zhě。’",
     "tokens": [
       {
         "id": "jingangjing-sentence-75-6-t-1",
@@ -23498,7 +23691,7 @@
         "id": "jingangjing-sentence-75-6-t-4",
         "hanzi": "说",
         "pinyin": "shuō",
-        "punctuation": "："
+        "punctuation": "：‘"
       },
       {
         "id": "jingangjing-sentence-75-6-t-5",
@@ -23567,7 +23760,7 @@
         "id": "jingangjing-sentence-75-6-t-17",
         "hanzi": "者",
         "pinyin": "zhě",
-        "punctuation": "。"
+        "punctuation": "。’"
       }
     ],
     "pinyin_verified": false,
@@ -23621,8 +23814,8 @@
     "id": "jingangjing-sentence-75-8",
     "section_id": "jingangjing-section-75",
     "sentence_no": 8,
-    "text": "若菩萨作是言我当庄严佛土，是不名菩萨。",
-    "pinyin": "ruò pú sà zuò shì yán wǒ dāng zhuāng yán fó tǔ， shì bù míng pú sà。",
+    "text": "若菩萨作是言‘我当庄严佛土’，是不名菩萨。",
+    "pinyin": "ruò pú sà zuò shì yán‘ wǒ dāng zhuāng yán fó tǔ’， shì bù míng pú sà。",
     "tokens": [
       {
         "id": "jingangjing-sentence-75-8-t-1",
@@ -23657,7 +23850,8 @@
       {
         "id": "jingangjing-sentence-75-8-t-6",
         "hanzi": "言",
-        "pinyin": "yán"
+        "pinyin": "yán",
+        "punctuation": "‘"
       },
       {
         "id": "jingangjing-sentence-75-8-t-7",
@@ -23688,7 +23882,7 @@
         "id": "jingangjing-sentence-75-8-t-12",
         "hanzi": "土",
         "pinyin": "tǔ",
-        "punctuation": "，"
+        "punctuation": "’，"
       },
       {
         "id": "jingangjing-sentence-75-8-t-13",
@@ -23906,8 +24100,8 @@
     "id": "jingangjing-sentence-75-12",
     "section_id": "jingangjing-section-75",
     "sentence_no": 12,
-    "text": "若菩萨通达无我、法者，如来说名真是菩萨。",
-    "pinyin": "ruò pú sà tōng dá wú wǒ、 fǎ zhě， rú lái shuō míng zhēn shì pú sà。",
+    "text": "若菩萨通达无我、法者，如来说名真是菩萨。”",
+    "pinyin": "ruò pú sà tōng dá wú wǒ、 fǎ zhě， rú lái shuō míng zhēn shì pú sà。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-75-12-t-1",
@@ -24005,7 +24199,7 @@
         "id": "jingangjing-sentence-75-12-t-17",
         "hanzi": "萨",
         "pinyin": "sà",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -24021,9 +24215,13 @@
     "id": "jingangjing-sentence-76-1",
     "section_id": "jingangjing-section-76",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-76-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-76-1-t-1",
         "hanzi": "须",
@@ -24097,8 +24295,8 @@
     "id": "jingangjing-sentence-76-3",
     "section_id": "jingangjing-section-76",
     "sentence_no": 3,
-    "text": "如来有肉眼不？",
-    "pinyin": "rú lái yǒu ròu yǎn bù？",
+    "text": "如来有肉眼不？”",
+    "pinyin": "rú lái yǒu ròu yǎn bù？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-76-3-t-1",
@@ -24129,7 +24327,7 @@
         "id": "jingangjing-sentence-76-3-t-6",
         "hanzi": "不",
         "pinyin": "bù",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -24145,9 +24343,13 @@
     "id": "jingangjing-sentence-77-1",
     "section_id": "jingangjing-section-77",
     "sentence_no": 1,
-    "text": "如是，世尊！",
-    "pinyin": "rú shì， shì zūn！",
+    "text": "“如是，世尊！",
+    "pinyin": "“ rú shì， shì zūn！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-77-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-77-1-t-1",
         "hanzi": "如",
@@ -24184,8 +24386,8 @@
     "id": "jingangjing-sentence-77-2",
     "section_id": "jingangjing-section-77",
     "sentence_no": 2,
-    "text": "如来有肉眼。",
-    "pinyin": "rú lái yǒu ròu yǎn。",
+    "text": "如来有肉眼。”",
+    "pinyin": "rú lái yǒu ròu yǎn。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-77-2-t-1",
@@ -24211,7 +24413,7 @@
         "id": "jingangjing-sentence-77-2-t-5",
         "hanzi": "眼",
         "pinyin": "yǎn",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -24227,9 +24429,13 @@
     "id": "jingangjing-sentence-78-1",
     "section_id": "jingangjing-section-78",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-78-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-78-1-t-1",
         "hanzi": "须",
@@ -24303,8 +24509,8 @@
     "id": "jingangjing-sentence-78-3",
     "section_id": "jingangjing-section-78",
     "sentence_no": 3,
-    "text": "如来有天眼不？",
-    "pinyin": "rú lái yǒu tiān yǎn bù？",
+    "text": "如来有天眼不？”",
+    "pinyin": "rú lái yǒu tiān yǎn bù？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-78-3-t-1",
@@ -24335,7 +24541,7 @@
         "id": "jingangjing-sentence-78-3-t-6",
         "hanzi": "不",
         "pinyin": "bù",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -24351,9 +24557,13 @@
     "id": "jingangjing-sentence-79-1",
     "section_id": "jingangjing-section-79",
     "sentence_no": 1,
-    "text": "如是，世尊！",
-    "pinyin": "rú shì， shì zūn！",
+    "text": "“如是，世尊！",
+    "pinyin": "“ rú shì， shì zūn！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-79-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-79-1-t-1",
         "hanzi": "如",
@@ -24390,8 +24600,8 @@
     "id": "jingangjing-sentence-79-2",
     "section_id": "jingangjing-section-79",
     "sentence_no": 2,
-    "text": "如来有天眼。",
-    "pinyin": "rú lái yǒu tiān yǎn。",
+    "text": "如来有天眼。”",
+    "pinyin": "rú lái yǒu tiān yǎn。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-79-2-t-1",
@@ -24417,7 +24627,7 @@
         "id": "jingangjing-sentence-79-2-t-5",
         "hanzi": "眼",
         "pinyin": "yǎn",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -24433,9 +24643,13 @@
     "id": "jingangjing-sentence-80-1",
     "section_id": "jingangjing-section-80",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-80-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-80-1-t-1",
         "hanzi": "须",
@@ -24509,8 +24723,8 @@
     "id": "jingangjing-sentence-80-3",
     "section_id": "jingangjing-section-80",
     "sentence_no": 3,
-    "text": "如来有慧眼不？",
-    "pinyin": "rú lái yǒu huì yǎn bù？",
+    "text": "如来有慧眼不？”",
+    "pinyin": "rú lái yǒu huì yǎn bù？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-80-3-t-1",
@@ -24541,7 +24755,7 @@
         "id": "jingangjing-sentence-80-3-t-6",
         "hanzi": "不",
         "pinyin": "bù",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -24557,9 +24771,13 @@
     "id": "jingangjing-sentence-81-1",
     "section_id": "jingangjing-section-81",
     "sentence_no": 1,
-    "text": "如是，世尊！",
-    "pinyin": "rú shì， shì zūn！",
+    "text": "“如是，世尊！",
+    "pinyin": "“ rú shì， shì zūn！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-81-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-81-1-t-1",
         "hanzi": "如",
@@ -24596,8 +24814,8 @@
     "id": "jingangjing-sentence-81-2",
     "section_id": "jingangjing-section-81",
     "sentence_no": 2,
-    "text": "如来有慧眼。",
-    "pinyin": "rú lái yǒu huì yǎn。",
+    "text": "如来有慧眼。”",
+    "pinyin": "rú lái yǒu huì yǎn。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-81-2-t-1",
@@ -24623,7 +24841,7 @@
         "id": "jingangjing-sentence-81-2-t-5",
         "hanzi": "眼",
         "pinyin": "yǎn",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -24639,9 +24857,13 @@
     "id": "jingangjing-sentence-82-1",
     "section_id": "jingangjing-section-82",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-82-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-82-1-t-1",
         "hanzi": "须",
@@ -24715,8 +24937,8 @@
     "id": "jingangjing-sentence-82-3",
     "section_id": "jingangjing-section-82",
     "sentence_no": 3,
-    "text": "如来有法眼不？",
-    "pinyin": "rú lái yǒu fǎ yǎn bù？",
+    "text": "如来有法眼不？”",
+    "pinyin": "rú lái yǒu fǎ yǎn bù？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-82-3-t-1",
@@ -24747,7 +24969,7 @@
         "id": "jingangjing-sentence-82-3-t-6",
         "hanzi": "不",
         "pinyin": "bù",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -24763,9 +24985,13 @@
     "id": "jingangjing-sentence-83-1",
     "section_id": "jingangjing-section-83",
     "sentence_no": 1,
-    "text": "如是，世尊！",
-    "pinyin": "rú shì， shì zūn！",
+    "text": "“如是，世尊！",
+    "pinyin": "“ rú shì， shì zūn！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-83-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-83-1-t-1",
         "hanzi": "如",
@@ -24802,8 +25028,8 @@
     "id": "jingangjing-sentence-83-2",
     "section_id": "jingangjing-section-83",
     "sentence_no": 2,
-    "text": "如来有法眼。",
-    "pinyin": "rú lái yǒu fǎ yǎn。",
+    "text": "如来有法眼。”",
+    "pinyin": "rú lái yǒu fǎ yǎn。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-83-2-t-1",
@@ -24829,7 +25055,7 @@
         "id": "jingangjing-sentence-83-2-t-5",
         "hanzi": "眼",
         "pinyin": "yǎn",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -24845,9 +25071,13 @@
     "id": "jingangjing-sentence-84-1",
     "section_id": "jingangjing-section-84",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-84-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-84-1-t-1",
         "hanzi": "须",
@@ -24921,8 +25151,8 @@
     "id": "jingangjing-sentence-84-3",
     "section_id": "jingangjing-section-84",
     "sentence_no": 3,
-    "text": "如来有佛眼不？",
-    "pinyin": "rú lái yǒu fó yǎn bù？",
+    "text": "如来有佛眼不？”",
+    "pinyin": "rú lái yǒu fó yǎn bù？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-84-3-t-1",
@@ -24953,7 +25183,7 @@
         "id": "jingangjing-sentence-84-3-t-6",
         "hanzi": "不",
         "pinyin": "bù",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -24969,9 +25199,13 @@
     "id": "jingangjing-sentence-85-1",
     "section_id": "jingangjing-section-85",
     "sentence_no": 1,
-    "text": "如是，世尊！",
-    "pinyin": "rú shì， shì zūn！",
+    "text": "“如是，世尊！",
+    "pinyin": "“ rú shì， shì zūn！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-85-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-85-1-t-1",
         "hanzi": "如",
@@ -25008,8 +25242,8 @@
     "id": "jingangjing-sentence-85-2",
     "section_id": "jingangjing-section-85",
     "sentence_no": 2,
-    "text": "如来有佛眼。",
-    "pinyin": "rú lái yǒu fó yǎn。",
+    "text": "如来有佛眼。”",
+    "pinyin": "rú lái yǒu fó yǎn。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-85-2-t-1",
@@ -25035,7 +25269,7 @@
         "id": "jingangjing-sentence-85-2-t-5",
         "hanzi": "眼",
         "pinyin": "yǎn",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -25051,9 +25285,13 @@
     "id": "jingangjing-sentence-86-1",
     "section_id": "jingangjing-section-86",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-86-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-86-1-t-1",
         "hanzi": "须",
@@ -25127,8 +25365,8 @@
     "id": "jingangjing-sentence-86-3",
     "section_id": "jingangjing-section-86",
     "sentence_no": 3,
-    "text": "恒河中所有沙，佛说是沙不？",
-    "pinyin": "héng hé zhōng suǒ yǒu shā， fó shuō shì shā bù？",
+    "text": "恒河中所有沙，佛说是沙不？”",
+    "pinyin": "héng hé zhōng suǒ yǒu shā， fó shuō shì shā bù？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-86-3-t-1",
@@ -25185,7 +25423,7 @@
         "id": "jingangjing-sentence-86-3-t-11",
         "hanzi": "不",
         "pinyin": "bù",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -25201,9 +25439,13 @@
     "id": "jingangjing-sentence-87-1",
     "section_id": "jingangjing-section-87",
     "sentence_no": 1,
-    "text": "如是，世尊！",
-    "pinyin": "rú shì， shì zūn！",
+    "text": "“如是，世尊！",
+    "pinyin": "“ rú shì， shì zūn！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-87-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-87-1-t-1",
         "hanzi": "如",
@@ -25240,8 +25482,8 @@
     "id": "jingangjing-sentence-87-2",
     "section_id": "jingangjing-section-87",
     "sentence_no": 2,
-    "text": "如来说是沙。",
-    "pinyin": "rú lái shuō shì shā。",
+    "text": "如来说是沙。”",
+    "pinyin": "rú lái shuō shì shā。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-87-2-t-1",
@@ -25267,7 +25509,7 @@
         "id": "jingangjing-sentence-87-2-t-5",
         "hanzi": "沙",
         "pinyin": "shā",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -25283,9 +25525,13 @@
     "id": "jingangjing-sentence-88-1",
     "section_id": "jingangjing-section-88",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-88-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-88-1-t-1",
         "hanzi": "须",
@@ -25359,8 +25605,8 @@
     "id": "jingangjing-sentence-88-3",
     "section_id": "jingangjing-section-88",
     "sentence_no": 3,
-    "text": "如一恒河中所有沙，有如是等恒河，是诸恒河所有沙数佛世界，如是宁为多不？",
-    "pinyin": "rú yī héng hé zhōng suǒ yǒu shā， yǒu rú shì děng héng hé， shì zhū héng hé suǒ yǒu shā shù fó shì jiè， rú shì níng wèi duō bù？",
+    "text": "如一恒河中所有沙，有如是等恒河，是诸恒河所有沙数佛世界，如是宁为多不？”",
+    "pinyin": "rú yī héng hé zhōng suǒ yǒu shā， yǒu rú shì děng héng hé， shì zhū héng hé suǒ yǒu shā shù fó shì jiè， rú shì níng wèi duō bù？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-88-3-t-1",
@@ -25519,7 +25765,7 @@
         "id": "jingangjing-sentence-88-3-t-31",
         "hanzi": "不",
         "pinyin": "bù",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -25535,9 +25781,13 @@
     "id": "jingangjing-sentence-89-1",
     "section_id": "jingangjing-section-89",
     "sentence_no": 1,
-    "text": "甚多，世尊！",
-    "pinyin": "shèn duō， shì zūn！",
+    "text": "“甚多，世尊！”",
+    "pinyin": "“ shèn duō， shì zūn！”",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-89-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-89-1-t-1",
         "hanzi": "甚",
@@ -25558,7 +25808,7 @@
         "id": "jingangjing-sentence-89-1-t-4",
         "hanzi": "尊",
         "pinyin": "zūn",
-        "punctuation": "！"
+        "punctuation": "！”"
       }
     ],
     "pinyin_verified": false,
@@ -25574,8 +25824,8 @@
     "id": "jingangjing-sentence-90-1",
     "section_id": "jingangjing-section-90",
     "sentence_no": 1,
-    "text": "佛告须菩提：尔所国土中，所有众生若干种心，如来悉知。",
-    "pinyin": "fó gào xū pú tí： ěr suǒ guó tǔ zhōng， suǒ yǒu zhòng shēng ruò gān zhǒng xīn， rú lái xī zhī。",
+    "text": "佛告须菩提：“尔所国土中，所有众生若干种心，如来悉知。",
+    "pinyin": "fó gào xū pú tí：“ ěr suǒ guó tǔ zhōng， suǒ yǒu zhòng shēng ruò gān zhǒng xīn， rú lái xī zhī。",
     "tokens": [
       {
         "id": "jingangjing-sentence-90-1-t-1",
@@ -25606,7 +25856,7 @@
         "id": "jingangjing-sentence-90-1-t-5",
         "hanzi": "提",
         "pinyin": "tí",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-90-1-t-6",
@@ -25904,8 +26154,8 @@
     "id": "jingangjing-sentence-90-6",
     "section_id": "jingangjing-section-90",
     "sentence_no": 6,
-    "text": "过去心不可得，现在心不可得，未来心不可得。",
-    "pinyin": "guò qù xīn bù kě dé， xiàn zài xīn bù kě dé， wèi lái xīn bù kě dé。",
+    "text": "过去心不可得，现在心不可得，未来心不可得。”",
+    "pinyin": "guò qù xīn bù kě dé， xiàn zài xīn bù kě dé， wèi lái xīn bù kě dé。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-90-6-t-1",
@@ -25998,7 +26248,7 @@
         "id": "jingangjing-sentence-90-6-t-18",
         "hanzi": "得",
         "pinyin": "dé",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -26014,9 +26264,13 @@
     "id": "jingangjing-sentence-91-1",
     "section_id": "jingangjing-section-91",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-91-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-91-1-t-1",
         "hanzi": "须",
@@ -26090,8 +26344,8 @@
     "id": "jingangjing-sentence-91-3",
     "section_id": "jingangjing-section-91",
     "sentence_no": 3,
-    "text": "若有人满三千大千世界七宝以用布施，是人以是因缘得福多不？",
-    "pinyin": "ruò yǒu rén mǎn sān qiān dà qiān shì jiè qī bǎo yǐ yòng bù shī， shì rén yǐ shì yīn yuán dé fú duō bù？",
+    "text": "若有人满三千大千世界七宝以用布施，是人以是因缘得福多不？”",
+    "pinyin": "ruò yǒu rén mǎn sān qiān dà qiān shì jiè qī bǎo yǐ yòng bù shī， shì rén yǐ shì yīn yuán dé fú duō bù？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-91-3-t-1",
@@ -26223,7 +26477,7 @@
         "id": "jingangjing-sentence-91-3-t-26",
         "hanzi": "不",
         "pinyin": "bù",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -26239,9 +26493,13 @@
     "id": "jingangjing-sentence-92-1",
     "section_id": "jingangjing-section-92",
     "sentence_no": 1,
-    "text": "如是，世尊！",
-    "pinyin": "rú shì， shì zūn！",
+    "text": "“如是，世尊！",
+    "pinyin": "“ rú shì， shì zūn！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-92-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-92-1-t-1",
         "hanzi": "如",
@@ -26278,8 +26536,8 @@
     "id": "jingangjing-sentence-92-2",
     "section_id": "jingangjing-section-92",
     "sentence_no": 2,
-    "text": "此人以是因缘得福甚多。",
-    "pinyin": "cǐ rén yǐ shì yīn yuán dé fú shèn duō。",
+    "text": "此人以是因缘得福甚多。”",
+    "pinyin": "cǐ rén yǐ shì yīn yuán dé fú shèn duō。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-92-2-t-1",
@@ -26330,7 +26588,7 @@
         "id": "jingangjing-sentence-92-2-t-10",
         "hanzi": "多",
         "pinyin": "duō",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -26346,9 +26604,13 @@
     "id": "jingangjing-sentence-93-1",
     "section_id": "jingangjing-section-93",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-93-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-93-1-t-1",
         "hanzi": "须",
@@ -26468,8 +26730,8 @@
     "id": "jingangjing-sentence-93-3",
     "section_id": "jingangjing-section-93",
     "sentence_no": 3,
-    "text": "以福德无故，如来说得福德多。",
-    "pinyin": "yǐ fú dé wú gù， rú lái shuō dé fú dé duō。",
+    "text": "以福德无故，如来说得福德多。”",
+    "pinyin": "yǐ fú dé wú gù， rú lái shuō dé fú dé duō。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-93-3-t-1",
@@ -26531,7 +26793,7 @@
         "id": "jingangjing-sentence-93-3-t-12",
         "hanzi": "多",
         "pinyin": "duō",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -26547,9 +26809,13 @@
     "id": "jingangjing-sentence-94-1",
     "section_id": "jingangjing-section-94",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-94-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-94-1-t-1",
         "hanzi": "须",
@@ -26623,8 +26889,8 @@
     "id": "jingangjing-sentence-94-3",
     "section_id": "jingangjing-section-94",
     "sentence_no": 3,
-    "text": "佛可以具足色身见不？",
-    "pinyin": "fó kě yǐ jù zú sè shēn jiàn bù？",
+    "text": "佛可以具足色身见不？”",
+    "pinyin": "fó kě yǐ jù zú sè shēn jiàn bù？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-94-3-t-1",
@@ -26670,7 +26936,7 @@
         "id": "jingangjing-sentence-94-3-t-9",
         "hanzi": "不",
         "pinyin": "bù",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -26686,9 +26952,13 @@
     "id": "jingangjing-sentence-95-1",
     "section_id": "jingangjing-section-95",
     "sentence_no": 1,
-    "text": "不也，世尊！",
-    "pinyin": "bù yě， shì zūn！",
+    "text": "“不也，世尊！",
+    "pinyin": "“ bù yě， shì zūn！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-95-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-95-1-t-1",
         "hanzi": "不",
@@ -26826,8 +27096,8 @@
     "id": "jingangjing-sentence-95-4",
     "section_id": "jingangjing-section-95",
     "sentence_no": 4,
-    "text": "如来说具足色身，即非具足色身，是名具足色身。",
-    "pinyin": "rú lái shuō jù zú sè shēn， jí fēi jù zú sè shēn， shì míng jù zú sè shēn。",
+    "text": "如来说具足色身，即非具足色身，是名具足色身。”",
+    "pinyin": "rú lái shuō jù zú sè shēn， jí fēi jù zú sè shēn， shì míng jù zú sè shēn。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-95-4-t-1",
@@ -26925,7 +27195,7 @@
         "id": "jingangjing-sentence-95-4-t-19",
         "hanzi": "身",
         "pinyin": "shēn",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -26941,9 +27211,13 @@
     "id": "jingangjing-sentence-96-1",
     "section_id": "jingangjing-section-96",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-96-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-96-1-t-1",
         "hanzi": "须",
@@ -27017,8 +27291,8 @@
     "id": "jingangjing-sentence-96-3",
     "section_id": "jingangjing-section-96",
     "sentence_no": 3,
-    "text": "如来可以具足诸相见不？",
-    "pinyin": "rú lái kě yǐ jù zú zhū xiāng jiàn bù？",
+    "text": "如来可以具足诸相见不？”",
+    "pinyin": "rú lái kě yǐ jù zú zhū xiāng jiàn bù？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-96-3-t-1",
@@ -27069,7 +27343,7 @@
         "id": "jingangjing-sentence-96-3-t-10",
         "hanzi": "不",
         "pinyin": "bù",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -27085,9 +27359,13 @@
     "id": "jingangjing-sentence-97-1",
     "section_id": "jingangjing-section-97",
     "sentence_no": 1,
-    "text": "不也，世尊！",
-    "pinyin": "bù yě， shì zūn！",
+    "text": "“不也，世尊！",
+    "pinyin": "“ bù yě， shì zūn！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-97-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-97-1-t-1",
         "hanzi": "不",
@@ -27225,8 +27503,8 @@
     "id": "jingangjing-sentence-97-4",
     "section_id": "jingangjing-section-97",
     "sentence_no": 4,
-    "text": "如来说诸相具足，即非具足，是名诸相具足。",
-    "pinyin": "rú lái shuō zhū xiāng jù zú， jí fēi jù zú， shì míng zhū xiāng jù zú。",
+    "text": "如来说诸相具足，即非具足，是名诸相具足。”",
+    "pinyin": "rú lái shuō zhū xiāng jù zú， jí fēi jù zú， shì míng zhū xiāng jù zú。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-97-4-t-1",
@@ -27314,7 +27592,7 @@
         "id": "jingangjing-sentence-97-4-t-17",
         "hanzi": "足",
         "pinyin": "zú",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -27330,9 +27608,13 @@
     "id": "jingangjing-sentence-98-1",
     "section_id": "jingangjing-section-98",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-98-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-98-1-t-1",
         "hanzi": "须",
@@ -27368,8 +27650,8 @@
     "id": "jingangjing-sentence-98-2",
     "section_id": "jingangjing-section-98",
     "sentence_no": 2,
-    "text": "汝勿谓如来作是念，我当有所说法。",
-    "pinyin": "rǔ wù wèi rú lái zuò shì niàn， wǒ dāng yǒu suǒ shuō fǎ。",
+    "text": "汝勿谓如来作是念，‘我当有所说法’。",
+    "pinyin": "rǔ wù wèi rú lái zuò shì niàn，‘ wǒ dāng yǒu suǒ shuō fǎ’。",
     "tokens": [
       {
         "id": "jingangjing-sentence-98-2-t-1",
@@ -27410,7 +27692,7 @@
         "id": "jingangjing-sentence-98-2-t-8",
         "hanzi": "念",
         "pinyin": "niàn",
-        "punctuation": "，"
+        "punctuation": "，‘"
       },
       {
         "id": "jingangjing-sentence-98-2-t-9",
@@ -27441,7 +27723,7 @@
         "id": "jingangjing-sentence-98-2-t-14",
         "hanzi": "法",
         "pinyin": "fǎ",
-        "punctuation": "。"
+        "punctuation": "’。"
       }
     ],
     "pinyin_verified": false,
@@ -27511,8 +27793,8 @@
     "id": "jingangjing-sentence-98-4",
     "section_id": "jingangjing-section-98",
     "sentence_no": 4,
-    "text": "若人言如来有所说法，即为谤佛，不能解我所说故。",
-    "pinyin": "ruò rén yán rú lái yǒu suǒ shuō fǎ， jí wèi bàng fó， bù néng jiě wǒ suǒ shuō gù。",
+    "text": "若人言‘如来有所说法’，即为谤佛，不能解我所说故。",
+    "pinyin": "ruò rén yán‘ rú lái yǒu suǒ shuō fǎ’， jí wèi bàng fó， bù néng jiě wǒ suǒ shuō gù。",
     "tokens": [
       {
         "id": "jingangjing-sentence-98-4-t-1",
@@ -27527,7 +27809,8 @@
       {
         "id": "jingangjing-sentence-98-4-t-3",
         "hanzi": "言",
-        "pinyin": "yán"
+        "pinyin": "yán",
+        "punctuation": "‘"
       },
       {
         "id": "jingangjing-sentence-98-4-t-4",
@@ -27558,7 +27841,7 @@
         "id": "jingangjing-sentence-98-4-t-9",
         "hanzi": "法",
         "pinyin": "fǎ",
-        "punctuation": "，"
+        "punctuation": "’，"
       },
       {
         "id": "jingangjing-sentence-98-4-t-10",
@@ -27669,8 +27952,8 @@
     "id": "jingangjing-sentence-98-6",
     "section_id": "jingangjing-section-98",
     "sentence_no": 6,
-    "text": "说法者，无法可说，是名说法。",
-    "pinyin": "shuō fǎ zhě， wú fǎ kě shuō， shì míng shuō fǎ。",
+    "text": "说法者，无法可说，是名说法。”",
+    "pinyin": "shuō fǎ zhě， wú fǎ kě shuō， shì míng shuō fǎ。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-98-6-t-1",
@@ -27728,7 +28011,7 @@
         "id": "jingangjing-sentence-98-6-t-11",
         "hanzi": "法",
         "pinyin": "fǎ",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -27744,8 +28027,8 @@
     "id": "jingangjing-sentence-99-1",
     "section_id": "jingangjing-section-99",
     "sentence_no": 1,
-    "text": "尔时，慧命须菩提白佛言：世尊！",
-    "pinyin": "ěr shí， huì mìng xū pú tí bái fó yán： shì zūn！",
+    "text": "尔时，慧命须菩提白佛言：“世尊！",
+    "pinyin": "ěr shí， huì mìng xū pú tí bái fó yán：“ shì zūn！",
     "tokens": [
       {
         "id": "jingangjing-sentence-99-1-t-1",
@@ -27802,7 +28085,7 @@
         "id": "jingangjing-sentence-99-1-t-10",
         "hanzi": "言",
         "pinyin": "yán",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-99-1-t-11",
@@ -27829,8 +28112,8 @@
     "id": "jingangjing-sentence-99-2",
     "section_id": "jingangjing-section-99",
     "sentence_no": 2,
-    "text": "颇有众生于未来世，闻说是法生信心不？",
-    "pinyin": "pō yǒu zhòng shēng yú wèi lái shì， wén shuō shì fǎ shēng xìn xīn bù？",
+    "text": "颇有众生于未来世，闻说是法生信心不？”",
+    "pinyin": "pō yǒu zhòng shēng yú wèi lái shì， wén shuō shì fǎ shēng xìn xīn bù？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-99-2-t-1",
@@ -27912,7 +28195,7 @@
         "id": "jingangjing-sentence-99-2-t-16",
         "hanzi": "不",
         "pinyin": "bù",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -27928,8 +28211,8 @@
     "id": "jingangjing-sentence-100-1",
     "section_id": "jingangjing-section-100",
     "sentence_no": 1,
-    "text": "佛言：须菩提！",
-    "pinyin": "fó yán： xū pú tí！",
+    "text": "佛言：“须菩提！",
+    "pinyin": "fó yán：“ xū pú tí！",
     "tokens": [
       {
         "id": "jingangjing-sentence-100-1-t-1",
@@ -27940,7 +28223,7 @@
         "id": "jingangjing-sentence-100-1-t-2",
         "hanzi": "言",
         "pinyin": "yán",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-100-1-t-3",
@@ -28107,8 +28390,8 @@
     "id": "jingangjing-sentence-100-5",
     "section_id": "jingangjing-section-100",
     "sentence_no": 5,
-    "text": "众生、众生者，如来说非众生，是名众生。",
-    "pinyin": "zhòng shēng、 zhòng shēng zhě， rú lái shuō fēi zhòng shēng， shì míng zhòng shēng。",
+    "text": "众生、众生者，如来说非众生，是名众生。”",
+    "pinyin": "zhòng shēng、 zhòng shēng zhě， rú lái shuō fēi zhòng shēng， shì míng zhòng shēng。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-100-5-t-1",
@@ -28187,7 +28470,7 @@
         "id": "jingangjing-sentence-100-5-t-15",
         "hanzi": "生",
         "pinyin": "shēng",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -28203,8 +28486,8 @@
     "id": "jingangjing-sentence-101-1",
     "section_id": "jingangjing-section-101",
     "sentence_no": 1,
-    "text": "须菩提白佛言：世尊！",
-    "pinyin": "xū pú tí bái fó yán： shì zūn！",
+    "text": "须菩提白佛言：“世尊！",
+    "pinyin": "xū pú tí bái fó yán：“ shì zūn！",
     "tokens": [
       {
         "id": "jingangjing-sentence-101-1-t-1",
@@ -28240,7 +28523,7 @@
         "id": "jingangjing-sentence-101-1-t-6",
         "hanzi": "言",
         "pinyin": "yán",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-101-1-t-7",
@@ -28267,8 +28550,8 @@
     "id": "jingangjing-sentence-101-2",
     "section_id": "jingangjing-section-101",
     "sentence_no": 2,
-    "text": "佛得阿耨多罗三藐三菩提，为无所得耶？",
-    "pinyin": "fó dé ā nòu duō luó sān miǎo sān pú tí， wèi wú suǒ dé yē？",
+    "text": "佛得阿耨多罗三藐三菩提，为无所得耶？”",
+    "pinyin": "fó dé ā nòu duō luó sān miǎo sān pú tí， wèi wú suǒ dé yē？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-101-2-t-1",
@@ -28355,7 +28638,7 @@
         "id": "jingangjing-sentence-101-2-t-16",
         "hanzi": "耶",
         "pinyin": "yē",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -28371,9 +28654,13 @@
     "id": "jingangjing-sentence-102-1",
     "section_id": "jingangjing-section-102",
     "sentence_no": 1,
-    "text": "如是，如是！",
-    "pinyin": "rú shì， rú shì！",
+    "text": "“如是，如是！",
+    "pinyin": "“ rú shì， rú shì！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-102-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-102-1-t-1",
         "hanzi": "如",
@@ -28448,8 +28735,8 @@
     "id": "jingangjing-sentence-102-3",
     "section_id": "jingangjing-section-102",
     "sentence_no": 3,
-    "text": "我于阿耨多罗三藐三菩提乃至无有少法可得，是名阿耨多罗三藐三菩提。",
-    "pinyin": "wǒ yú ā nòu duō luó sān miǎo sān pú tí nǎi zhì wú yǒu shǎo fǎ kě dé， shì míng ā nòu duō luó sān miǎo sān pú tí。",
+    "text": "我于阿耨多罗三藐三菩提乃至无有少法可得，是名阿耨多罗三藐三菩提。”",
+    "pinyin": "wǒ yú ā nòu duō luó sān miǎo sān pú tí nǎi zhì wú yǒu shǎo fǎ kě dé， shì míng ā nòu duō luó sān miǎo sān pú tí。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-102-3-t-1",
@@ -28611,7 +28898,7 @@
         "id": "jingangjing-sentence-102-3-t-30",
         "hanzi": "提",
         "pinyin": "tí",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -28627,9 +28914,13 @@
     "id": "jingangjing-sentence-103-1",
     "section_id": "jingangjing-section-103",
     "sentence_no": 1,
-    "text": "复次，须菩提！",
-    "pinyin": "fù cì， xū pú tí！",
+    "text": "“复次，须菩提！",
+    "pinyin": "“ fù cì， xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-103-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-103-1-t-1",
         "hanzi": "复",
@@ -28997,8 +29288,8 @@
     "id": "jingangjing-sentence-103-5",
     "section_id": "jingangjing-section-103",
     "sentence_no": 5,
-    "text": "所言善法者，如来说非善法，是名善法。",
-    "pinyin": "suǒ yán shàn fǎ zhě， rú lái shuō fēi shàn fǎ， shì míng shàn fǎ。",
+    "text": "所言善法者，如来说非善法，是名善法。”",
+    "pinyin": "suǒ yán shàn fǎ zhě， rú lái shuō fēi shàn fǎ， shì míng shàn fǎ。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-103-5-t-1",
@@ -29076,7 +29367,7 @@
         "id": "jingangjing-sentence-103-5-t-15",
         "hanzi": "法",
         "pinyin": "fǎ",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -29092,9 +29383,13 @@
     "id": "jingangjing-sentence-104-1",
     "section_id": "jingangjing-section-104",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-104-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-104-1-t-1",
         "hanzi": "须",
@@ -29285,8 +29580,8 @@
     "id": "jingangjing-sentence-104-3",
     "section_id": "jingangjing-section-104",
     "sentence_no": 3,
-    "text": "若人以此《般若波罗蜜经》，乃至四句偈等，受持、读诵、为他人说，于前福德百分不及一，百千万亿分，乃至算数、譬喻所不能及。",
-    "pinyin": "ruò rén yǐ cǐ《 bō rě bō luó mì jīng》， nǎi zhì sì jù jì děng， shòu chí、 dú sòng、 wèi tā rén shuō， yú qián fú dé bǎi fēn bù jí yī， bǎi qiān wàn yì fēn， nǎi zhì suàn shù、 pì yù suǒ bù néng jí。",
+    "text": "若人以此《般若波罗蜜经》，乃至四句偈等，受持、读诵、为他人说，于前福德百分不及一，百千万亿分，乃至算数、譬喻所不能及。”",
+    "pinyin": "ruò rén yǐ cǐ《 bō rě bō luó mì jīng》， nǎi zhì sì jù jì děng， shòu chí、 dú sòng、 wèi tā rén shuō， yú qián fú dé bǎi fēn bù jí yī， bǎi qiān wàn yì fēn， nǎi zhì suàn shù、 pì yù suǒ bù néng jí。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-104-3-t-1",
@@ -29541,7 +29836,7 @@
         "id": "jingangjing-sentence-104-3-t-48",
         "hanzi": "及",
         "pinyin": "jí",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -29557,9 +29852,13 @@
     "id": "jingangjing-sentence-105-1",
     "section_id": "jingangjing-section-105",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-105-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-105-1-t-1",
         "hanzi": "须",
@@ -29633,8 +29932,8 @@
     "id": "jingangjing-sentence-105-3",
     "section_id": "jingangjing-section-105",
     "sentence_no": 3,
-    "text": "汝等勿谓如来作是念：我当度众生。",
-    "pinyin": "rǔ děng wù wèi rú lái zuò shì niàn： wǒ dāng dù zhòng shēng。",
+    "text": "汝等勿谓如来作是念：‘我当度众生。’",
+    "pinyin": "rǔ děng wù wèi rú lái zuò shì niàn：‘ wǒ dāng dù zhòng shēng。’",
     "tokens": [
       {
         "id": "jingangjing-sentence-105-3-t-1",
@@ -29680,7 +29979,7 @@
         "id": "jingangjing-sentence-105-3-t-9",
         "hanzi": "念",
         "pinyin": "niàn",
-        "punctuation": "："
+        "punctuation": "：‘"
       },
       {
         "id": "jingangjing-sentence-105-3-t-10",
@@ -29706,7 +30005,7 @@
         "id": "jingangjing-sentence-105-3-t-14",
         "hanzi": "生",
         "pinyin": "shēng",
-        "punctuation": "。"
+        "punctuation": "。’"
       }
     ],
     "pinyin_verified": false,
@@ -30180,8 +30479,8 @@
     "id": "jingangjing-sentence-105-11",
     "section_id": "jingangjing-section-105",
     "sentence_no": 11,
-    "text": "凡夫者，如来说则非凡夫。",
-    "pinyin": "fán fū zhě， rú lái shuō zé fēi fán fū。",
+    "text": "凡夫者，如来说则非凡夫。”",
+    "pinyin": "fán fū zhě， rú lái shuō zé fēi fán fū。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-105-11-t-1",
@@ -30233,7 +30532,7 @@
         "id": "jingangjing-sentence-105-11-t-10",
         "hanzi": "夫",
         "pinyin": "fū",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -30249,9 +30548,13 @@
     "id": "jingangjing-sentence-106-1",
     "section_id": "jingangjing-section-106",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-106-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-106-1-t-1",
         "hanzi": "须",
@@ -30325,8 +30628,8 @@
     "id": "jingangjing-sentence-106-3",
     "section_id": "jingangjing-section-106",
     "sentence_no": 3,
-    "text": "可以三十二相观如来不？",
-    "pinyin": "kě yǐ sān shí èr xiāng guān rú lái bù？",
+    "text": "可以三十二相观如来不？”",
+    "pinyin": "kě yǐ sān shí èr xiāng guān rú lái bù？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-106-3-t-1",
@@ -30377,7 +30680,7 @@
         "id": "jingangjing-sentence-106-3-t-10",
         "hanzi": "不",
         "pinyin": "bù",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -30393,8 +30696,8 @@
     "id": "jingangjing-sentence-107-1",
     "section_id": "jingangjing-section-107",
     "sentence_no": 1,
-    "text": "须菩提言：如是，如是！",
-    "pinyin": "xū pú tí yán： rú shì， rú shì！",
+    "text": "须菩提言：“如是，如是！",
+    "pinyin": "xū pú tí yán：“ rú shì， rú shì！",
     "tokens": [
       {
         "id": "jingangjing-sentence-107-1-t-1",
@@ -30420,7 +30723,7 @@
         "id": "jingangjing-sentence-107-1-t-4",
         "hanzi": "言",
         "pinyin": "yán",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-107-1-t-5",
@@ -30458,8 +30761,8 @@
     "id": "jingangjing-sentence-107-2",
     "section_id": "jingangjing-section-107",
     "sentence_no": 2,
-    "text": "以三十二相观如来。",
-    "pinyin": "yǐ sān shí èr xiāng guān rú lái。",
+    "text": "以三十二相观如来。”",
+    "pinyin": "yǐ sān shí èr xiāng guān rú lái。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-107-2-t-1",
@@ -30500,7 +30803,7 @@
         "id": "jingangjing-sentence-107-2-t-8",
         "hanzi": "来",
         "pinyin": "lái",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -30516,8 +30819,8 @@
     "id": "jingangjing-sentence-108-1",
     "section_id": "jingangjing-section-108",
     "sentence_no": 1,
-    "text": "佛言：须菩提！",
-    "pinyin": "fó yán： xū pú tí！",
+    "text": "佛言：“须菩提！",
+    "pinyin": "fó yán：“ xū pú tí！",
     "tokens": [
       {
         "id": "jingangjing-sentence-108-1-t-1",
@@ -30528,7 +30831,7 @@
         "id": "jingangjing-sentence-108-1-t-2",
         "hanzi": "言",
         "pinyin": "yán",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-108-1-t-3",
@@ -30565,8 +30868,8 @@
     "id": "jingangjing-sentence-108-2",
     "section_id": "jingangjing-section-108",
     "sentence_no": 2,
-    "text": "若以三十二相观如来者，转轮圣王则是如来。",
-    "pinyin": "ruò yǐ sān shí èr xiāng guān rú lái zhě， zhuàn lún shèng wáng zé shì rú lái。",
+    "text": "若以三十二相观如来者，转轮圣王则是如来。”",
+    "pinyin": "ruò yǐ sān shí èr xiāng guān rú lái zhě， zhuàn lún shèng wáng zé shì rú lái。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-108-2-t-1",
@@ -30658,7 +30961,7 @@
         "id": "jingangjing-sentence-108-2-t-18",
         "hanzi": "来",
         "pinyin": "lái",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -30674,8 +30977,8 @@
     "id": "jingangjing-sentence-109-1",
     "section_id": "jingangjing-section-109",
     "sentence_no": 1,
-    "text": "须菩提白佛言：世尊！",
-    "pinyin": "xū pú tí bái fó yán： shì zūn！",
+    "text": "须菩提白佛言：“世尊！",
+    "pinyin": "xū pú tí bái fó yán：“ shì zūn！",
     "tokens": [
       {
         "id": "jingangjing-sentence-109-1-t-1",
@@ -30711,7 +31014,7 @@
         "id": "jingangjing-sentence-109-1-t-6",
         "hanzi": "言",
         "pinyin": "yán",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-109-1-t-7",
@@ -30738,8 +31041,8 @@
     "id": "jingangjing-sentence-109-2",
     "section_id": "jingangjing-section-109",
     "sentence_no": 2,
-    "text": "如我解佛所说义，不应以三十二相观如来。",
-    "pinyin": "rú wǒ jiě fó suǒ shuō yì， bú yìng yǐ sān shí èr xiāng guān rú lái。",
+    "text": "如我解佛所说义，不应以三十二相观如来。”",
+    "pinyin": "rú wǒ jiě fó suǒ shuō yì， bú yìng yǐ sān shí èr xiāng guān rú lái。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-109-2-t-1",
@@ -30826,7 +31129,7 @@
         "id": "jingangjing-sentence-109-2-t-17",
         "hanzi": "来",
         "pinyin": "lái",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -30901,9 +31204,13 @@
     "id": "jingangjing-sentence-111-1",
     "section_id": "jingangjing-section-111",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-111-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-111-1-t-1",
         "hanzi": "须",
@@ -30939,8 +31246,8 @@
     "id": "jingangjing-sentence-111-2",
     "section_id": "jingangjing-section-111",
     "sentence_no": 2,
-    "text": "汝若作是念：如来不以具足相故，得阿耨多罗三藐三菩提。",
-    "pinyin": "rǔ ruò zuò shì niàn： rú lái bù yǐ jù zú xiāng gù， dé ā nòu duō luó sān miǎo sān pú tí。",
+    "text": "汝若作是念：‘如来不以具足相故，得阿耨多罗三藐三菩提。’",
+    "pinyin": "rǔ ruò zuò shì niàn：‘ rú lái bù yǐ jù zú xiāng gù， dé ā nòu duō luó sān miǎo sān pú tí。’",
     "tokens": [
       {
         "id": "jingangjing-sentence-111-2-t-1",
@@ -30966,7 +31273,7 @@
         "id": "jingangjing-sentence-111-2-t-5",
         "hanzi": "念",
         "pinyin": "niàn",
-        "punctuation": "："
+        "punctuation": "：‘"
       },
       {
         "id": "jingangjing-sentence-111-2-t-6",
@@ -31063,7 +31370,7 @@
         "id": "jingangjing-sentence-111-2-t-23",
         "hanzi": "提",
         "pinyin": "tí",
-        "punctuation": "。"
+        "punctuation": "。’"
       }
     ],
     "pinyin_verified": false,
@@ -31117,8 +31424,8 @@
     "id": "jingangjing-sentence-111-4",
     "section_id": "jingangjing-section-111",
     "sentence_no": 4,
-    "text": "莫作是念：如来不以具足相故，得阿耨多罗三藐三菩提。",
-    "pinyin": "mò zuò shì niàn： rú lái bù yǐ jù zú xiāng gù， dé ā nòu duō luó sān miǎo sān pú tí。",
+    "text": "莫作是念：‘如来不以具足相故，得阿耨多罗三藐三菩提。’”",
+    "pinyin": "mò zuò shì niàn：‘ rú lái bù yǐ jù zú xiāng gù， dé ā nòu duō luó sān miǎo sān pú tí。’”",
     "tokens": [
       {
         "id": "jingangjing-sentence-111-4-t-1",
@@ -31139,7 +31446,7 @@
         "id": "jingangjing-sentence-111-4-t-4",
         "hanzi": "念",
         "pinyin": "niàn",
-        "punctuation": "："
+        "punctuation": "：‘"
       },
       {
         "id": "jingangjing-sentence-111-4-t-5",
@@ -31236,7 +31543,7 @@
         "id": "jingangjing-sentence-111-4-t-22",
         "hanzi": "提",
         "pinyin": "tí",
-        "punctuation": "。"
+        "punctuation": "。’”"
       }
     ],
     "pinyin_verified": false,
@@ -31252,9 +31559,13 @@
     "id": "jingangjing-sentence-112-1",
     "section_id": "jingangjing-section-112",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-112-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-112-1-t-1",
         "hanzi": "须",
@@ -31290,8 +31601,8 @@
     "id": "jingangjing-sentence-112-2",
     "section_id": "jingangjing-section-112",
     "sentence_no": 2,
-    "text": "汝若作是念：发阿耨多罗三藐三菩提者，说诸法断灭相。",
-    "pinyin": "rǔ ruò zuò shì niàn： fā ā nòu duō luó sān miǎo sān pú tí zhě， shuō zhū fǎ duàn miè xiāng。",
+    "text": "汝若作是念：‘发阿耨多罗三藐三菩提者，说诸法断灭相。’",
+    "pinyin": "rǔ ruò zuò shì niàn：‘ fā ā nòu duō luó sān miǎo sān pú tí zhě， shuō zhū fǎ duàn miè xiāng。’",
     "tokens": [
       {
         "id": "jingangjing-sentence-112-2-t-1",
@@ -31317,7 +31628,7 @@
         "id": "jingangjing-sentence-112-2-t-5",
         "hanzi": "念",
         "pinyin": "niàn",
-        "punctuation": "："
+        "punctuation": "：‘"
       },
       {
         "id": "jingangjing-sentence-112-2-t-6",
@@ -31409,7 +31720,7 @@
         "id": "jingangjing-sentence-112-2-t-22",
         "hanzi": "相",
         "pinyin": "xiāng",
-        "punctuation": "。"
+        "punctuation": "。’"
       }
     ],
     "pinyin_verified": false,
@@ -31496,8 +31807,8 @@
     "id": "jingangjing-sentence-112-5",
     "section_id": "jingangjing-section-112",
     "sentence_no": 5,
-    "text": "发阿耨多罗三藐三菩提心者，于法不说断灭相。",
-    "pinyin": "fā ā nòu duō luó sān miǎo sān pú tí xīn zhě， yú fǎ bù shuō duàn miè xiāng。",
+    "text": "发阿耨多罗三藐三菩提心者，于法不说断灭相。”",
+    "pinyin": "fā ā nòu duō luó sān miǎo sān pú tí xīn zhě， yú fǎ bù shuō duàn miè xiāng。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-112-5-t-1",
@@ -31599,7 +31910,7 @@
         "id": "jingangjing-sentence-112-5-t-19",
         "hanzi": "相",
         "pinyin": "xiāng",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -31615,9 +31926,13 @@
     "id": "jingangjing-sentence-113-1",
     "section_id": "jingangjing-section-113",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-113-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-113-1-t-1",
         "hanzi": "须",
@@ -31944,8 +32259,8 @@
     "id": "jingangjing-sentence-113-5",
     "section_id": "jingangjing-section-113",
     "sentence_no": 5,
-    "text": "以诸菩萨不受福德故。",
-    "pinyin": "yǐ zhū pú sà bú shòu fú dé gù。",
+    "text": "以诸菩萨不受福德故。”",
+    "pinyin": "yǐ zhū pú sà bú shòu fú dé gù。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-113-5-t-1",
@@ -31996,7 +32311,7 @@
         "id": "jingangjing-sentence-113-5-t-9",
         "hanzi": "故",
         "pinyin": "gù",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -32012,8 +32327,8 @@
     "id": "jingangjing-sentence-114-1",
     "section_id": "jingangjing-section-114",
     "sentence_no": 1,
-    "text": "须菩提白佛言：世尊！",
-    "pinyin": "xū pú tí bái fó yán： shì zūn！",
+    "text": "须菩提白佛言：“世尊！",
+    "pinyin": "xū pú tí bái fó yán：“ shì zūn！",
     "tokens": [
       {
         "id": "jingangjing-sentence-114-1-t-1",
@@ -32049,7 +32364,7 @@
         "id": "jingangjing-sentence-114-1-t-6",
         "hanzi": "言",
         "pinyin": "yán",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "jingangjing-sentence-114-1-t-7",
@@ -32076,8 +32391,8 @@
     "id": "jingangjing-sentence-114-2",
     "section_id": "jingangjing-section-114",
     "sentence_no": 2,
-    "text": "云何菩萨不受福德？",
-    "pinyin": "yún hé pú sà bú shòu fú dé？",
+    "text": "云何菩萨不受福德？”",
+    "pinyin": "yún hé pú sà bú shòu fú dé？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-114-2-t-1",
@@ -32123,7 +32438,7 @@
         "id": "jingangjing-sentence-114-2-t-8",
         "hanzi": "德",
         "pinyin": "dé",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -32139,9 +32454,13 @@
     "id": "jingangjing-sentence-115-1",
     "section_id": "jingangjing-section-115",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-115-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-115-1-t-1",
         "hanzi": "须",
@@ -32177,8 +32496,8 @@
     "id": "jingangjing-sentence-115-2",
     "section_id": "jingangjing-section-115",
     "sentence_no": 2,
-    "text": "菩萨所作福德，不应贪着，是故说不受福德。",
-    "pinyin": "pú sà suǒ zuò fú dé， bú yìng tān zhe， shì gù shuō bú shòu fú dé。",
+    "text": "菩萨所作福德，不应贪着，是故说不受福德。”",
+    "pinyin": "pú sà suǒ zuò fú dé， bú yìng tān zhe， shì gù shuō bú shòu fú dé。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-115-2-t-1",
@@ -32271,7 +32590,7 @@
         "id": "jingangjing-sentence-115-2-t-17",
         "hanzi": "德",
         "pinyin": "dé",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -32287,9 +32606,13 @@
     "id": "jingangjing-sentence-116-1",
     "section_id": "jingangjing-section-116",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-116-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-116-1-t-1",
         "hanzi": "须",
@@ -32325,8 +32648,8 @@
     "id": "jingangjing-sentence-116-2",
     "section_id": "jingangjing-section-116",
     "sentence_no": 2,
-    "text": "若有人言如来若来若去、若坐若卧，是人不解我所说义。",
-    "pinyin": "ruò yǒu rén yán rú lái ruò lái ruò qù、 ruò zuò ruò wò， shì rén bù jiě wǒ suǒ shuō yì。",
+    "text": "若有人言‘如来若来若去、若坐若卧’，是人不解我所说义。",
+    "pinyin": "ruò yǒu rén yán‘ rú lái ruò lái ruò qù、 ruò zuò ruò wò’， shì rén bù jiě wǒ suǒ shuō yì。",
     "tokens": [
       {
         "id": "jingangjing-sentence-116-2-t-1",
@@ -32346,7 +32669,8 @@
       {
         "id": "jingangjing-sentence-116-2-t-4",
         "hanzi": "言",
-        "pinyin": "yán"
+        "pinyin": "yán",
+        "punctuation": "‘"
       },
       {
         "id": "jingangjing-sentence-116-2-t-5",
@@ -32398,7 +32722,7 @@
         "id": "jingangjing-sentence-116-2-t-14",
         "hanzi": "卧",
         "pinyin": "wò",
-        "punctuation": "，"
+        "punctuation": "’，"
       },
       {
         "id": "jingangjing-sentence-116-2-t-15",
@@ -32488,8 +32812,8 @@
     "id": "jingangjing-sentence-116-4",
     "section_id": "jingangjing-section-116",
     "sentence_no": 4,
-    "text": "如来者，无所从来，亦无所去，故名如来。",
-    "pinyin": "rú lái zhě， wú suǒ cóng lái， yì wú suǒ qù， gù míng rú lái。",
+    "text": "如来者，无所从来，亦无所去，故名如来。”",
+    "pinyin": "rú lái zhě， wú suǒ cóng lái， yì wú suǒ qù， gù míng rú lái。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-116-4-t-1",
@@ -32568,7 +32892,7 @@
         "id": "jingangjing-sentence-116-4-t-15",
         "hanzi": "来",
         "pinyin": "lái",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -32584,9 +32908,13 @@
     "id": "jingangjing-sentence-117-1",
     "section_id": "jingangjing-section-117",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-117-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-117-1-t-1",
         "hanzi": "须",
@@ -32752,8 +33080,8 @@
     "id": "jingangjing-sentence-117-3",
     "section_id": "jingangjing-section-117",
     "sentence_no": 3,
-    "text": "是微尘众宁为多不？",
-    "pinyin": "shì wēi chén zhòng níng wèi duō bù？",
+    "text": "是微尘众宁为多不？”",
+    "pinyin": "shì wēi chén zhòng níng wèi duō bù？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-117-3-t-1",
@@ -32794,7 +33122,7 @@
         "id": "jingangjing-sentence-117-3-t-8",
         "hanzi": "不",
         "pinyin": "bù",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -32810,9 +33138,13 @@
     "id": "jingangjing-sentence-118-1",
     "section_id": "jingangjing-section-118",
     "sentence_no": 1,
-    "text": "甚多，世尊！",
-    "pinyin": "shèn duō， shì zūn！",
+    "text": "“甚多，世尊！",
+    "pinyin": "“ shèn duō， shì zūn！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-118-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-118-1-t-1",
         "hanzi": "甚",
@@ -33359,8 +33691,8 @@
     "id": "jingangjing-sentence-118-10",
     "section_id": "jingangjing-section-118",
     "sentence_no": 10,
-    "text": "如来说一合相，则非一合相，是名一合相。",
-    "pinyin": "rú lái shuō yì hé xiāng， zé fēi yì hé xiāng， shì míng yì hé xiāng。",
+    "text": "如来说一合相，则非一合相，是名一合相。”",
+    "pinyin": "rú lái shuō yì hé xiāng， zé fēi yì hé xiāng， shì míng yì hé xiāng。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-118-10-t-1",
@@ -33443,7 +33775,7 @@
         "id": "jingangjing-sentence-118-10-t-16",
         "hanzi": "相",
         "pinyin": "xiāng",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -33459,9 +33791,13 @@
     "id": "jingangjing-sentence-119-1",
     "section_id": "jingangjing-section-119",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-119-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-119-1-t-1",
         "hanzi": "须",
@@ -33497,8 +33833,8 @@
     "id": "jingangjing-sentence-119-2",
     "section_id": "jingangjing-section-119",
     "sentence_no": 2,
-    "text": "一合相者，则是不可说，但凡夫之人贪着其事。",
-    "pinyin": "yì hé xiāng zhě， zé shì bù kě shuō， dàn fán fū zhī rén tān zhe qí shì。",
+    "text": "一合相者，则是不可说，但凡夫之人贪着其事。”",
+    "pinyin": "yì hé xiāng zhě， zé shì bù kě shuō， dàn fán fū zhī rén tān zhe qí shì。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-119-2-t-1",
@@ -33591,7 +33927,7 @@
         "id": "jingangjing-sentence-119-2-t-18",
         "hanzi": "事",
         "pinyin": "shì",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -33607,9 +33943,13 @@
     "id": "jingangjing-sentence-120-1",
     "section_id": "jingangjing-section-120",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-120-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-120-1-t-1",
         "hanzi": "须",
@@ -33645,8 +33985,8 @@
     "id": "jingangjing-sentence-120-2",
     "section_id": "jingangjing-section-120",
     "sentence_no": 2,
-    "text": "若人言佛说我见、人见、众生见、寿者见，须菩提！",
-    "pinyin": "ruò rén yán fó shuō wǒ jiàn、 rén jiàn、 zhòng shēng jiàn、 shòu zhě jiàn， xū pú tí！",
+    "text": "若人言‘佛说我见、人见、众生见、寿者见’，须菩提！",
+    "pinyin": "ruò rén yán‘ fó shuō wǒ jiàn、 rén jiàn、 zhòng shēng jiàn、 shòu zhě jiàn’， xū pú tí！",
     "tokens": [
       {
         "id": "jingangjing-sentence-120-2-t-1",
@@ -33661,7 +34001,8 @@
       {
         "id": "jingangjing-sentence-120-2-t-3",
         "hanzi": "言",
-        "pinyin": "yán"
+        "pinyin": "yán",
+        "punctuation": "‘"
       },
       {
         "id": "jingangjing-sentence-120-2-t-4",
@@ -33725,7 +34066,7 @@
         "id": "jingangjing-sentence-120-2-t-15",
         "hanzi": "见",
         "pinyin": "jiàn",
-        "punctuation": "，"
+        "punctuation": "’，"
       },
       {
         "id": "jingangjing-sentence-120-2-t-16",
@@ -33800,8 +34141,8 @@
     "id": "jingangjing-sentence-120-4",
     "section_id": "jingangjing-section-120",
     "sentence_no": 4,
-    "text": "是人解我所说义不？",
-    "pinyin": "shì rén jiě wǒ suǒ shuō yì bù？",
+    "text": "是人解我所说义不？”",
+    "pinyin": "shì rén jiě wǒ suǒ shuō yì bù？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-120-4-t-1",
@@ -33842,7 +34183,7 @@
         "id": "jingangjing-sentence-120-4-t-8",
         "hanzi": "不",
         "pinyin": "bù",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -33858,9 +34199,13 @@
     "id": "jingangjing-sentence-121-1",
     "section_id": "jingangjing-section-121",
     "sentence_no": 1,
-    "text": "世尊！",
-    "pinyin": "shì zūn！",
+    "text": "“世尊！",
+    "pinyin": "“ shì zūn！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-121-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-121-1-t-1",
         "hanzi": "世",
@@ -33982,8 +34327,8 @@
     "id": "jingangjing-sentence-121-4",
     "section_id": "jingangjing-section-121",
     "sentence_no": 4,
-    "text": "世尊说我见、人见、众生见、寿者见，即非我见、人见、众生见、寿者见，是名我见、人见、众生见、寿者见。",
-    "pinyin": "shì zūn shuō wǒ jiàn、 rén jiàn、 zhòng shēng jiàn、 shòu zhě jiàn， jí fēi wǒ jiàn、 rén jiàn、 zhòng shēng jiàn、 shòu zhě jiàn， shì míng wǒ jiàn、 rén jiàn、 zhòng shēng jiàn、 shòu zhě jiàn。",
+    "text": "世尊说我见、人见、众生见、寿者见，即非我见、人见、众生见、寿者见，是名我见、人见、众生见、寿者见。”",
+    "pinyin": "shì zūn shuō wǒ jiàn、 rén jiàn、 zhòng shēng jiàn、 shòu zhě jiàn， jí fēi wǒ jiàn、 rén jiàn、 zhòng shēng jiàn、 shòu zhě jiàn， shì míng wǒ jiàn、 rén jiàn、 zhòng shēng jiàn、 shòu zhě jiàn。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-121-4-t-1",
@@ -34180,7 +34525,7 @@
         "id": "jingangjing-sentence-121-4-t-37",
         "hanzi": "见",
         "pinyin": "jiàn",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -34196,9 +34541,13 @@
     "id": "jingangjing-sentence-122-1",
     "section_id": "jingangjing-section-122",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-122-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-122-1-t-1",
         "hanzi": "须",
@@ -34455,8 +34804,8 @@
     "id": "jingangjing-sentence-122-4",
     "section_id": "jingangjing-section-122",
     "sentence_no": 4,
-    "text": "所言法相者，如来说即非法相，是名法相。",
-    "pinyin": "suǒ yán fǎ xiàng zhě， rú lái shuō jí fēi fǎ xiàng， shì míng fǎ xiàng。",
+    "text": "所言法相者，如来说即非法相，是名法相。”",
+    "pinyin": "suǒ yán fǎ xiàng zhě， rú lái shuō jí fēi fǎ xiàng， shì míng fǎ xiàng。”",
     "tokens": [
       {
         "id": "jingangjing-sentence-122-4-t-1",
@@ -34539,7 +34888,7 @@
         "id": "jingangjing-sentence-122-4-t-16",
         "hanzi": "相",
         "pinyin": "xiàng",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -34555,9 +34904,13 @@
     "id": "jingangjing-sentence-123-1",
     "section_id": "jingangjing-section-123",
     "sentence_no": 1,
-    "text": "须菩提！",
-    "pinyin": "xū pú tí！",
+    "text": "“须菩提！",
+    "pinyin": "“ xū pú tí！",
     "tokens": [
+      {
+        "id": "jingangjing-sentence-123-1-open",
+        "hanzi": "“"
+      },
       {
         "id": "jingangjing-sentence-123-1-t-1",
         "hanzi": "须",
@@ -34995,8 +35348,8 @@
     "id": "jingangjing-sentence-123-5",
     "section_id": "jingangjing-section-123",
     "sentence_no": 5,
-    "text": "何以故？",
-    "pinyin": "hé yǐ gù？",
+    "text": "何以故？”",
+    "pinyin": "hé yǐ gù？”",
     "tokens": [
       {
         "id": "jingangjing-sentence-123-5-t-1",
@@ -35012,7 +35365,7 @@
         "id": "jingangjing-sentence-123-5-t-3",
         "hanzi": "故",
         "pinyin": "gù",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,

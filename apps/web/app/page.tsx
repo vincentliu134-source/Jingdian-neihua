@@ -13,10 +13,13 @@ import type {
 } from "@jingdian/types";
 import clsx from "clsx";
 import {
+  Bell,
+  BellOff,
   BookOpen,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
+  ChevronUp,
   Edit,
   Headphones,
   Home,
@@ -24,14 +27,17 @@ import {
   List,
   MessageCircle,
   Mic,
-  Pause,
   Play,
+  SlidersHorizontal,
   Sparkles,
+  Square,
   TrendingUp,
   UserRound
 } from "lucide-react";
 import type { ReactNode } from "react";
-import { forwardRef, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { ReaderDialog } from "../components/reader/ReaderDialog";
+import { useReadingClock, useReminderChime } from "../components/reader/useReadingClock";
 import { PinyinText } from "../components/classic/PinyinText";
 import {
   activeClassics,
@@ -49,7 +55,7 @@ type MainTab = "today" | "classic" | "journey" | "mine";
 type Screen = "main" | "reader" | "cycle-complete" | "focus";
 type ImmersiveReadingMode = "SELF_READ" | "FOLLOW_READ" | "LISTEN";
 type RecordableReadingMode = "SELF_READ" | "FOLLOW_READ";
-type ReaderTopPanel = "text" | "toc" | null;
+type ReaderPanel = "text" | "toc" | "sound" | "record" | null;
 
 interface DailyReadingSession {
   id: string;
@@ -108,8 +114,9 @@ interface LocalState {
   readingPositionsByClassic: Record<string, StoredReadingPosition>;
 }
 
-const STORAGE_KEY = "jingdian-neihua-v3-personal";
-const FEEDBACK_FORM_URL = "https://v.wjx.cn/vm/w0QDCYl.aspx";
+const rehearsal = process.env.NEXT_PUBLIC_REHEARSAL === "true";
+const STORAGE_KEY = rehearsal ? "jingdian-rehearsal" : "jingdian-neihua-v3-personal";
+const FEEDBACK_FORM_URL = rehearsal ? "" : "https://v.wjx.cn/vm/w0QDCYl.aspx";
 
 const defaultPreferences: UserPreferences = {
   pinyin_mode: "pinyin",
@@ -120,8 +127,39 @@ const defaultPreferences: UserPreferences = {
   playback_speed: 1,
   voice_gender: "male",
   theme: "light",
-  reminder_enabled: false
+  holding_hand: "left",
+  reminder_enabled: true
 };
+
+const handChoices: Array<[UserPreferences["holding_hand"], string]> = [
+  ["left", "左手持机 · 点右翻"],
+  ["right", "右手持机 · 点左翻"]
+];
+
+const goalChoices: Array<[string, string]> = [
+  ["5", "5分钟"],
+  ["10", "10分钟"],
+  ["15", "15分钟"],
+  ["20", "20分钟"],
+  ["free", "不设时长"],
+  ["custom", "自定义"]
+];
+
+function chooseGoal(value: string, preferences: UserPreferences, update: (next: Partial<UserPreferences>) => void) {
+  if (value === "free") {
+    update({ daily_goal_minutes: "free", reminder_enabled: false });
+    return;
+  }
+  const current = preferences.daily_goal_minutes;
+  const input = value === "custom" ? window.prompt("想诵读几分钟？（1–180）", current === "free" ? "10" : String(current)) : value;
+  if (!input?.trim()) return;
+  const minutes = Math.round(Number(input));
+  if (!Number.isFinite(minutes) || minutes < 1 || minutes > 180) {
+    window.alert("请输入 1 到 180 之间的分钟数。");
+    return;
+  }
+  update({ daily_goal_minutes: minutes, reminder_enabled: true });
+}
 
 const defaultSectionProgress: SectionProgress = {
   section_id: `${defaultClassicId}-section-1`,
@@ -465,6 +503,7 @@ function readStoredState(): LocalState {
 function formatActiveDuration(totalSeconds: number) {
   const hours = Math.floor(totalSeconds / 3600);
   const minutes = Math.floor((totalSeconds % 3600) / 60);
+  if (totalSeconds < 60) return `${totalSeconds}秒`;
   if (hours <= 0) return `${minutes}分钟`;
   return `${hours}小时${minutes}分`;
 }
@@ -539,7 +578,7 @@ function applyAudioPlaybackRate(audio: HTMLAudioElement, speed: UserPreferences[
 }
 
 function excerpt(text: string, maxLength = 12) {
-  const compact = text.replace(/\s+/g, "");
+  const compact = text.replace(/[\s“”‘’「」『』]/g, "");
   if (compact.length <= maxLength) return compact;
   return `${compact.slice(0, maxLength)}……`;
 }
@@ -556,17 +595,20 @@ function getPageCapacity(preferences: UserPreferences, width: number, height: nu
   const fontSize = preferences.font_size === "extra" ? "large" : preferences.font_size;
   const sizeFactor = fontSize === "large" ? 1.16 : fontSize === "small" ? 0.9 : 1;
   const spacingFactor = preferences.line_spacing === "wide" ? 1.16 : preferences.line_spacing === "compact" ? 0.92 : 1;
-  const averageTokenWidth = (mode === "pinyin" ? 43 : 27) * sizeFactor;
-  const rowHeight = (mode === "pinyin" ? 96 : 42) * sizeFactor * spacingFactor;
-  const tokensPerRow = Math.max(mode === "pinyin" ? 6 : 10, Math.floor(contentWidth / averageTokenWidth));
-  const rowsPerPage = Math.max(mode === "pinyin" ? 4 : 5, Math.floor(usableHeight / rowHeight));
-  const rawCapacity = tokensPerRow * rowsPerPage;
-  if (mode === "pinyin") {
-    const safeMax = Math.round((width < 520 ? 36 : 50) / sizeFactor / spacingFactor);
-    const safeMin = Math.min(safeMax, width < 520 ? 28 : 34);
-    return Math.max(safeMin, Math.min(safeMax, rawCapacity));
+  if (mode === "original") {
+    // Leave room for punctuation, short sentence endings and the open player.
+    const pixelSize = (fontSize === "large" ? 36 : fontSize === "small" ? 25 : 29) + (width >= 640 ? 3 : 0);
+    const lines = Math.max(2, Math.floor((height - 245) / (pixelSize * 2.05 * spacingFactor)));
+    return Math.min(220, Math.floor(lines * (contentWidth / pixelSize) * 0.65));
   }
-  return Math.max(width < 520 ? 82 : 100, Math.min(width < 520 ? 160 : 260, rawCapacity));
+  const averageTokenWidth = 43 * sizeFactor;
+  const rowHeight = 96 * sizeFactor * spacingFactor;
+  const tokensPerRow = Math.max(6, Math.floor(contentWidth / averageTokenWidth));
+  const rowsPerPage = Math.max(4, Math.floor(usableHeight / rowHeight));
+  const rawCapacity = tokensPerRow * rowsPerPage;
+  const safeMax = Math.round((width < 520 ? 36 : 50) / sizeFactor / spacingFactor);
+  const safeMin = Math.min(safeMax, width < 520 ? 28 : 34);
+  return Math.max(safeMin, Math.min(safeMax, rawCapacity));
 }
 
 function buildReadingPages(dataset: ClassicDataset, preferences: UserPreferences, width: number, height: number): ReadingPage[] {
@@ -577,7 +619,9 @@ function buildReadingPages(dataset: ClassicDataset, preferences: UserPreferences
 
   for (const sentence of dataset.sentences) {
     const tokenCount = sentence.tokens.length;
-    const shouldStartNewPage = current.length > 0 && currentTokenCount + tokenCount > capacity;
+    const shouldStartNewPage = rehearsal
+      ? current.length === 4
+      : current.length > 0 && currentTokenCount + tokenCount > capacity;
     if (shouldStartNewPage) {
       pages.push(makeReadingPage(dataset, current));
       current = [];
@@ -644,10 +688,18 @@ export default function HomePage() {
   const [activeTab, setActiveTab] = useState<MainTab>("today");
   const [state, setState] = useState<LocalState>(defaultState);
   const [hydrated, setHydrated] = useState(false);
-  const [activeSentenceId, setActiveSentenceId] = useState<string | null>(null);
   const [cycleJustCompleted, setCycleJustCompleted] = useState<ReadingCycle | null>(null);
   const [selectedFocusSectionId, setSelectedFocusSectionId] = useState(firstSectionId);
   const viewport = useViewportSize();
+  const chime = useReminderChime(screen === "reader");
+  const sessionSeconds = useRef(0);
+
+  function startReading() {
+    if (screen !== "cycle-complete") sessionSeconds.current = 0;
+    if (state.preferences.reminder_enabled && state.preferences.daily_goal_minutes !== "free") chime.prepare();
+    setScreen("reader");
+  }
+
   const currentDataset = getClassicDataset(state.currentClassicId);
 
   const pages = useMemo(
@@ -699,7 +751,6 @@ export default function HomePage() {
   }
 
   function clearReadingHistory() {
-    setActiveSentenceId(null);
     setCycleJustCompleted(null);
     setSelectedFocusSectionId(firstSectionId);
     setState((current) => createClearedHistoryState(current.preferences));
@@ -711,7 +762,6 @@ export default function HomePage() {
     const firstSection = dataset.sections[0];
     const now = new Date().toISOString();
     if (!firstSentence || !firstSection) return;
-    setActiveSentenceId(null);
     setCycleJustCompleted(null);
     setSelectedFocusSectionId(firstSection.id);
     setState((current) => {
@@ -774,9 +824,9 @@ export default function HomePage() {
     });
   }
 
-  function savePosition(pageIndex: number) {
+  function savePosition(pageIndex: number, sentenceIndex = 0) {
     const page = pages[pageIndex] ?? pages[0]!;
-    const sentence = page.sentences[0]!;
+    const sentence = page.sentences[sentenceIndex] ?? page.sentences[0]!;
     setState((current) => ({
       ...current,
       currentSentenceId: sentence.id,
@@ -813,7 +863,8 @@ export default function HomePage() {
     }));
   }
 
-  function addActiveSecond() {
+  function addActiveSeconds(seconds: number) {
+    sessionSeconds.current += seconds;
     setState((current) => {
       const now = new Date();
       const nowIso = now.toISOString();
@@ -821,12 +872,12 @@ export default function HomePage() {
       const classicId = current.currentClassicId;
       const dailyActiveSeconds = {
         ...current.dailyActiveSeconds,
-        [todayKey]: (current.dailyActiveSeconds[todayKey] ?? 0) + 1
+        [todayKey]: (current.dailyActiveSeconds[todayKey] ?? 0) + seconds
       };
       const currentClassicDailyRecords = current.dailyActiveSecondsByClassic[classicId] ?? {};
       const nextClassicDailyRecords = {
         ...currentClassicDailyRecords,
-        [todayKey]: (currentClassicDailyRecords[todayKey] ?? 0) + 1
+        [todayKey]: (currentClassicDailyRecords[todayKey] ?? 0) + seconds
       };
       const dailyActiveSecondsByClassic = {
         ...current.dailyActiveSecondsByClassic,
@@ -842,7 +893,7 @@ export default function HomePage() {
         shouldContinueLastSession && lastSession
           ? current.dailyReadingSessions.map((session) =>
               session.id === lastSession.id
-                ? { ...session, endedAt: nowIso, durationSeconds: session.durationSeconds + 1 }
+                ? { ...session, endedAt: nowIso, durationSeconds: session.durationSeconds + seconds }
                 : session
             )
           : [
@@ -853,14 +904,14 @@ export default function HomePage() {
                 date: todayKey,
                 startedAt: nowIso,
                 endedAt: nowIso,
-                durationSeconds: 1
+                durationSeconds: seconds
               }
             ];
       const nextCycles = current.cycles.map((cycle) =>
         cycle.classic_id === classicId && cycle.cycle_no === current.currentCycleNo
           ? {
               ...cycle,
-              active_duration_seconds: cycle.active_duration_seconds + 1,
+              active_duration_seconds: cycle.active_duration_seconds + seconds,
               progress_percent: progressPercent
             }
           : cycle
@@ -872,7 +923,7 @@ export default function HomePage() {
         dailyActiveSecondsByClassic,
         dailyReadingSessions,
         todayActiveSeconds: nextClassicDailyRecords[todayKey] ?? 0,
-        totalActiveSeconds: current.totalActiveSeconds + 1,
+        totalActiveSeconds: current.totalActiveSeconds + seconds,
         streakDays: calculateStreakDays(nextClassicDailyRecords),
         lastReadAt: nowIso
       };
@@ -980,17 +1031,21 @@ export default function HomePage() {
   }
 
   const appClassName = clsx(
-    "min-h-screen",
+    screen === "reader" ? "h-dvh overflow-hidden" : "min-h-screen",
     state.preferences.theme === "dark" && "dark-app bg-[#1f2722] text-[#f4f0e7]"
   );
 
   return (
     <main className={appClassName}>
-      <div className="mx-auto flex min-h-screen w-full max-w-[720px] flex-col px-4 pb-20 pt-5 sm:px-6">
+      <div className={clsx(
+        "mx-auto flex w-full max-w-[720px] flex-col",
+        screen === "reader" ? "h-full" : "min-h-screen px-4 pb-20 pt-5 sm:px-6"
+      )}>
         {screen === "reader" ? (
           <ContinuousReader
-            activeSentenceId={activeSentenceId}
-            addActiveSecond={addActiveSecond}
+            addActiveSeconds={addActiveSeconds}
+            initialSeconds={sessionSeconds.current}
+            onTimeReached={chime.ring}
             chapters={currentDataset.chapters}
             classic={currentDataset.classic}
             currentCycleNo={state.currentCycleNo}
@@ -1005,19 +1060,18 @@ export default function HomePage() {
             progressPercent={progressPercent}
             todayActiveSeconds={state.todayActiveSeconds}
             updatePreferences={updatePreferences}
-            setActiveSentenceId={setActiveSentenceId}
           />
         ) : screen === "cycle-complete" && cycleJustCompleted ? (
           <CycleCompleteScreen
             classic={currentDataset.classic}
             cycle={cycleJustCompleted}
-            onContinue={() => setScreen("reader")}
+            onContinue={startReading}
             onExit={() => setScreen("main")}
           />
         ) : screen === "focus" ? (
           <FocusReadingView
             classicId={state.currentClassicId}
-            onBack={() => setScreen("reader")}
+            onBack={startReading}
             onRepeat={() => repeatFocusSection(selectedFocusSectionId)}
             progress={state.focusProgressBySection[selectedFocusSectionId] ?? defaultSectionProgress}
             sectionId={selectedFocusSectionId}
@@ -1026,10 +1080,10 @@ export default function HomePage() {
           <>
             <header className="mb-5 flex items-center justify-between">
               <div>
-                <p className="text-sm text-muted">经典内化</p>
+                <p className="text-sm text-muted">经典内化{rehearsal && " · 唐诗试读"}</p>
                 <h1 className="mt-1 text-2xl font-semibold tracking-[0]">熟读经典，让理解自然发生</h1>
               </div>
-              <FeedbackLink compact />
+              {!rehearsal && <FeedbackLink compact />}
             </header>
 
             {activeTab === "today" && (
@@ -1039,7 +1093,7 @@ export default function HomePage() {
                 currentCycleNo={state.currentCycleNo}
                 currentSentenceText={currentPage.sentences[0]?.text ?? ""}
                 fullReadCount={currentClassicFullReadCount}
-                onStart={() => setScreen("reader")}
+                onStart={startReading}
                 preferences={state.preferences}
                 progressPercent={progressPercent}
                 companionDays={currentClassicCompanionDays}
@@ -1061,9 +1115,9 @@ export default function HomePage() {
                 onJumpChapter={(chapterId) => {
                   const targetPageIndex = pages.findIndex((page) => page.chapterId === chapterId);
                   jumpToPage(Math.max(0, targetPageIndex));
-                  setScreen("reader");
+                  startReading();
                 }}
-                onStart={() => setScreen("reader")}
+                onStart={startReading}
                 progressPercent={progressPercent}
               />
             )}
@@ -1134,31 +1188,9 @@ function TodayView({
   todayActiveSeconds: number;
   updatePreferences: (next: Partial<UserPreferences>) => void;
 }) {
-  const cycleLabel = fullReadCount > 0 ? `第 ${currentCycleNo} 遍` : `第 ${currentCycleNo} 遍进行中`;
+  const cycleLabel = `第 ${currentCycleNo} 遍`;
   const goalLabel = preferences.daily_goal_minutes === "free" ? "不设时长" : `${preferences.daily_goal_minutes}分钟`;
   const [goalMenuOpen, setGoalMenuOpen] = useState(false);
-  const goalChoices: Array<[string, string]> = [
-    ["5", "5分钟"],
-    ["10", "10分钟"],
-    ["15", "15分钟"],
-    ["20", "20分钟"],
-    ["free", "不设时长"],
-    ["custom", "自定义"]
-  ];
-
-  function chooseGoal(value: string) {
-    setGoalMenuOpen(false);
-    if (value === "custom") {
-      const input = window.prompt("想诵读几分钟？", preferences.daily_goal_minutes === "free" ? "10" : String(preferences.daily_goal_minutes));
-      if (!input) return;
-      const minutes = Math.max(1, Math.min(180, Math.round(Number(input))));
-      if (!Number.isFinite(minutes)) return;
-      updatePreferences({ daily_goal_minutes: minutes });
-      return;
-    }
-    updatePreferences({ daily_goal_minutes: value === "free" ? "free" : Number(value) });
-  }
-
   return (
     <section className="flex min-h-0 flex-1 flex-col gap-2">
       <div className="shrink-0 rounded-lg border border-line bg-card p-5 shadow-calm">
@@ -1167,13 +1199,13 @@ function TodayView({
         <p className="mt-2 text-muted">
           当前：{currentChapter.title} · {currentChapter.subtitle}
         </p>
-        <p className="mt-1 text-muted">继续：{currentChapter.subtitle} ·「{excerpt(currentSentenceText)}」</p>
+        <p className="mt-1 text-muted">接着读「{excerpt(currentSentenceText)}」</p>
         <div className="mt-5 grid grid-cols-3 gap-3 border-t border-line pt-5">
-          <Metric label="今日相伴" value={todayActiveSeconds > 0 ? formatActiveDuration(todayActiveSeconds) : "还未开始"} />
+          <Metric label="今日相伴" value={todayActiveSeconds > 0 ? formatActiveDuration(todayActiveSeconds) : "未开始"} />
           <Metric label={cycleLabel} value={`${progressPercent}%`} />
           <Metric label="同行" value={`${companionDays}天`} />
         </div>
-        <div className="mt-5 grid grid-cols-[0.92fr_1.08fr] gap-3">
+        <div className="mt-5 grid grid-cols-[0.92fr_1.08fr] gap-2">
           <div className="relative min-w-0" data-reader-control="true">
             <button
               aria-expanded={goalMenuOpen}
@@ -1182,43 +1214,53 @@ function TodayView({
               onClick={() => setGoalMenuOpen((open) => !open)}
               type="button"
             >
-              <span className="min-w-0 truncate">
-                <span className="hidden min-[390px]:inline">本次</span>相伴
-              </span>
+              <span className="hidden whitespace-nowrap min-[380px]:inline">本次</span>
               <span className="shrink-0 whitespace-nowrap font-semibold">{goalLabel}</span>
               <ChevronDown className="shrink-0" size={16} />
             </button>
-            {goalMenuOpen ? (
-              <div className="absolute left-0 right-0 top-[56px] z-30 overflow-hidden rounded-lg border border-line bg-card shadow-calm">
-                {goalChoices.map(([value, label]) => (
-                  <button
-                    className={clsx(
-                      "flex h-11 w-full items-center justify-center text-sm text-muted",
-                      String(preferences.daily_goal_minutes) === value && "bg-[#eef1ea] font-medium text-moss"
-                    )}
-                    key={value}
-                    onClick={() => chooseGoal(value)}
-                    type="button"
-                  >
-                    {label}
-                  </button>
-                ))}
-                {!["5", "10", "15", "20", "free"].includes(String(preferences.daily_goal_minutes)) ? (
-                  <button className="flex h-11 w-full items-center justify-center bg-[#eef1ea] text-sm font-medium text-moss" type="button">
-                    {goalLabel}
-                  </button>
-                ) : null}
-              </div>
-            ) : null}
+            {goalMenuOpen && (
+              <ReaderDialog title="本次相伴时间" onClose={() => setGoalMenuOpen(false)}>
+                <div className="grid grid-cols-2 gap-2">
+                  {goalChoices.map(([value, label]) => (
+                    <button
+                      className={clsx(
+                        "h-11 rounded-lg border border-line text-sm",
+                        String(preferences.daily_goal_minutes) === value ? "bg-moss/90 text-white" : "text-moss"
+                      )}
+                      key={value}
+                      onClick={() => {
+                        setGoalMenuOpen(false);
+                        chooseGoal(value, preferences, updatePreferences);
+                      }}
+                      type="button"
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                <p className="text-sm leading-6 text-muted">选择时长会开启提醒。进入阅读页开始计时，切到后台时暂停。</p>
+              </ReaderDialog>
+            )}
           </div>
           <button
-            className="flex h-12 min-w-0 items-center justify-center gap-2 rounded-lg bg-moss/90 px-3 text-base font-medium text-white shadow-sm transition hover:bg-[#526459]"
+            className="flex h-12 min-w-0 items-center justify-center gap-1.5 rounded-lg bg-moss/90 px-2 text-base font-medium text-white shadow-sm transition hover:bg-[#526459]"
             onClick={onStart}
           >
             <BookOpen className="shrink-0" size={19} />
             <span className="truncate">继续诵读</span>
           </button>
         </div>
+        {preferences.daily_goal_minutes !== "free" && (
+          <button
+            aria-pressed={preferences.reminder_enabled}
+            className="mt-2 flex min-h-10 w-full items-center justify-center gap-2 text-sm text-moss"
+            onClick={() => updatePreferences({ reminder_enabled: !preferences.reminder_enabled })}
+            type="button"
+          >
+            {preferences.reminder_enabled ? <Bell size={15} /> : <BellOff size={15} />}
+            {preferences.reminder_enabled ? "到时提醒已开启" : "提醒已关闭，点此开启"}
+          </button>
+        )}
         {fullReadCount > 0 ? <p className="mt-4 text-center text-sm text-muted">已完整诵读 {fullReadCount} 遍</p> : null}
       </div>
 
@@ -1228,7 +1270,9 @@ function TodayView({
           今天只需要继续
         </p>
         <p className="mt-3 max-w-[560px] leading-8 text-muted">
-          不必赶进度，也不必完成几遍。读到哪里，就与经典相伴到哪里。
+          {rehearsal
+            ? "先跟读一句，再关掉拼音自己读。切换到「经典」可以换诗。示范朗读使用浏览器的中文语音，记录保存在本机。"
+            : "不必赶进度，也不必完成几遍。读到哪里，就与经典相伴到哪里。"}
         </p>
       </div>
 
@@ -1237,8 +1281,9 @@ function TodayView({
 }
 
 function ContinuousReader({
-  activeSentenceId,
-  addActiveSecond,
+  addActiveSeconds,
+  initialSeconds,
+  onTimeReached,
   chapters,
   classic,
   currentCycleNo,
@@ -1251,12 +1296,12 @@ function ContinuousReader({
   pages,
   preferences,
   progressPercent,
-  setActiveSentenceId,
   todayActiveSeconds,
   updatePreferences
 }: {
-  activeSentenceId: string | null;
-  addActiveSecond: () => void;
+  addActiveSeconds: (seconds: number) => void;
+  initialSeconds: number;
+  onTimeReached: () => void;
   chapters: Chapter[];
   classic: Classic;
   currentCycleNo: number;
@@ -1264,70 +1309,74 @@ function ContinuousReader({
   onBack: () => void;
   onCompleteCycle: () => void;
   onJumpToPage: (pageIndex: number) => void;
-  onSavePosition: (pageIndex: number) => void;
+  onSavePosition: (pageIndex: number, sentenceIndex?: number) => void;
   onSaveRecording: (recording: Omit<SavedRecording, "id" | "createdAt" | "classicId">) => void;
   pages: ReadingPage[];
   preferences: UserPreferences;
   progressPercent: number;
-  setActiveSentenceId: (sentenceId: string | null) => void;
   todayActiveSeconds: number;
   updatePreferences: (next: Partial<UserPreferences>) => void;
 }) {
+  const [activeSentenceId, setActiveSentenceId] = useState<string | null>(null);
   const [activeReadingMode, setActiveReadingMode] = useState<ImmersiveReadingMode>("SELF_READ");
   const [modePanelOpen, setModePanelOpen] = useState(false);
-  const [topPanel, setTopPanel] = useState<ReaderTopPanel>(null);
+  const [panel, setPanel] = useState<ReaderPanel>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [playbackMode, setPlaybackMode] = useState<"FOLLOW_READ" | "LISTEN" | null>(null);
   const [readerNotice, setReaderNotice] = useState<string | null>(null);
   const [speechMessage, setSpeechMessage] = useState<string | null>(null);
-  const [followCursor, setFollowCursor] = useState({ pageIndex: currentPageIndex, sentenceIndex: 0 });
   const [recordingMessage, setRecordingMessage] = useState<string | null>(null);
   const [recordingMode, setRecordingMode] = useState<RecordableReadingMode | null>(null);
+  const [recordPanelMode, setRecordPanelMode] = useState<RecordableReadingMode>("SELF_READ");
   const [recordingDrafts, setRecordingDrafts] = useState<Partial<Record<RecordableReadingMode, RecordingResult>>>({});
   const [recordingSeconds, setRecordingSeconds] = useState(0);
   const [recordingStartedAt, setRecordingStartedAt] = useState<number | null>(null);
   const [listenScope, setListenScope] = useState<"page" | "continuous" | null>(null);
-  const [goalNoticeOpen, setGoalNoticeOpen] = useState(false);
-  const [goalNoticeDismissed, setGoalNoticeDismissed] = useState(false);
-  const [followNextFeedback, setFollowNextFeedback] = useState(false);
-  const [touchStartX, setTouchStartX] = useState<number | null>(null);
-  const followCursorRef = useRef(followCursor);
-  const lastActivityRef = useRef(Date.now());
-  const modePanelRef = useRef<HTMLDivElement | null>(null);
+  const articleRef = useRef<HTMLElement | null>(null);
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
+  const ignoreTap = useRef(false);
   const noticeTimerRef = useRef<number | null>(null);
   const recordingProviderRef = useRef(new WebMediaRecorderProvider());
   const recordingSessionRef = useRef<RecordingSession | null>(null);
   const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
+  const playbackPreferences = useRef(preferences);
   const localAudioRef = useRef<HTMLAudioElement | null>(null);
   const localAudioUrlRef = useRef<string | null>(null);
   const speechStartTimerRef = useRef<number | null>(null);
-  const followFeedbackTimerRef = useRef<number | null>(null);
   const speechRunIdRef = useRef(0);
   const currentPage = pages[currentPageIndex] ?? pages[0]!;
   const chapter = chapters.find((item) => item.id === currentPage.chapterId) ?? chapters[0]!;
-  const activeSentenceIndex = activeSentenceId
-    ? currentPage.sentences.findIndex((sentence) => sentence.id === activeSentenceId)
-    : -1;
+  const selectedIndex = currentPage.sentences.findIndex((sentence) => sentence.id === activeSentenceId);
+  const activeSentenceIndex = activeReadingMode === "FOLLOW_READ" ? Math.max(0, selectedIndex) : selectedIndex;
   const chapterProgress = getChapterProgress(chapters, pages, currentPageIndex, progressPercent > 0);
   const displayMode = getDisplayMode(preferences);
-  const goalSeconds = preferences.daily_goal_minutes === "free" ? null : preferences.daily_goal_minutes * 60;
+  const nextOnRight = preferences.holding_hand !== "right";
+  const goalSeconds = preferences.reminder_enabled && preferences.daily_goal_minutes !== "free"
+    ? preferences.daily_goal_minutes * 60
+    : null;
+  const clock = useReadingClock(initialSeconds, goalSeconds, addActiveSeconds, () => {
+    setPanel(null);
+    stopSpeech(true);
+    if (recordingMode) return;
+    onTimeReached();
+    navigator.vibrate?.([160, 100, 160]);
+  });
 
-  useEffect(() => {
-    const interval = window.setInterval(() => {
-      if (document.visibilityState !== "visible") return;
-      if (Date.now() - lastActivityRef.current > ACTIVE_READING_WINDOW_MS) return;
-      addActiveSecond();
-    }, 1000);
+  useLayoutEffect(() => {
+    if (articleRef.current) articleRef.current.scrollTop = 0;
+  }, [currentPage.id]);
 
-    const saveOnVisibilityChange = () => {
-      if (document.visibilityState === "hidden") onSavePosition(currentPageIndex);
-    };
-    document.addEventListener("visibilitychange", saveOnVisibilityChange);
-    return () => {
-      window.clearInterval(interval);
-      document.removeEventListener("visibilitychange", saveOnVisibilityChange);
-    };
-  }, [addActiveSecond, currentPageIndex, onSavePosition]);
+  useLayoutEffect(() => {
+    const article = articleRef.current;
+    const line = article?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (!article || !line) return;
+    const area = article.getBoundingClientRect();
+    const rect = line.getBoundingClientRect();
+    if (rect.top < area.top || rect.bottom > area.bottom) {
+      const inset = Math.max(8, (area.height - rect.height) / 2);
+      article.scrollTop += rect.top - area.top - inset;
+    }
+  }, [activeSentenceIndex, currentPage.id, modePanelOpen, preferences, isPlaying]);
 
   useEffect(() => {
     return () => {
@@ -1336,39 +1385,15 @@ function ContinuousReader({
       window.speechSynthesis?.cancel();
       utteranceRef.current = null;
       if (speechStartTimerRef.current) window.clearTimeout(speechStartTimerRef.current);
-      if (followFeedbackTimerRef.current) window.clearTimeout(followFeedbackTimerRef.current);
       if (noticeTimerRef.current) window.clearTimeout(noticeTimerRef.current);
       recordingSessionRef.current?.discard();
     };
   }, []);
 
   useEffect(() => {
-    followCursorRef.current = followCursor;
-  }, [followCursor]);
-
-  useEffect(() => {
-    if (!localAudioRef.current) return;
-    applyAudioPlaybackRate(localAudioRef.current, preferences.playback_speed);
-  }, [preferences.playback_speed]);
-
-  useEffect(() => {
-    const nextCursor = { pageIndex: currentPageIndex, sentenceIndex: 0 };
-    followCursorRef.current = nextCursor;
-    setFollowCursor(nextCursor);
-  }, [currentPageIndex]);
-
-  useEffect(() => {
-    if (!modePanelOpen) return;
-    const target = modePanelRef.current;
-    if (!target) return;
-    window.requestAnimationFrame(() => {
-      const rect = target.getBoundingClientRect();
-      const margin = 18;
-      if (rect.bottom > window.innerHeight - margin || rect.top < margin) {
-        target.scrollIntoView({ behavior: "smooth", block: "end" });
-      }
-    });
-  }, [activeReadingMode, modePanelOpen]);
+    playbackPreferences.current = preferences;
+    if (localAudioRef.current) applyAudioPlaybackRate(localAudioRef.current, preferences.playback_speed);
+  }, [preferences]);
 
   useEffect(() => {
     if (!recordingStartedAt) return;
@@ -1386,27 +1411,10 @@ function ContinuousReader({
     };
   }, [recordingDrafts]);
 
-  useEffect(() => {
-    if (!preferences.reminder_enabled || !goalSeconds || goalNoticeDismissed || goalNoticeOpen) return;
-    if (todayActiveSeconds >= goalSeconds) {
-      setGoalNoticeOpen(true);
-    }
-  }, [goalNoticeDismissed, goalNoticeOpen, goalSeconds, preferences.reminder_enabled, todayActiveSeconds]);
-
-  function markActivity() {
-    lastActivityRef.current = Date.now();
-  }
-
   function showReaderNotice(message: string) {
     setReaderNotice(message);
     if (noticeTimerRef.current) window.clearTimeout(noticeTimerRef.current);
     noticeTimerRef.current = window.setTimeout(() => setReaderNotice(null), 1800);
-  }
-
-  function flashFollowNextFeedback() {
-    setFollowNextFeedback(true);
-    if (followFeedbackTimerRef.current) window.clearTimeout(followFeedbackTimerRef.current);
-    followFeedbackTimerRef.current = window.setTimeout(() => setFollowNextFeedback(false), 650);
   }
 
   function clearLocalAudio() {
@@ -1418,7 +1426,7 @@ function ContinuousReader({
     localAudioUrlRef.current = null;
   }
 
-  function stopSpeech() {
+  function stopSpeech(keepSentence = false) {
     speechRunIdRef.current += 1;
     clearLocalAudio();
     if (window.speechSynthesis?.speaking || window.speechSynthesis?.pending || utteranceRef.current) {
@@ -1431,15 +1439,17 @@ function ContinuousReader({
     }
     setIsPlaying(false);
     setPlaybackMode(null);
-    setActiveSentenceId(null);
+    if (!keepSentence) setActiveSentenceId(null);
     setListenScope(null);
   }
 
   function goToPage(nextPageIndex: number) {
-    markActivity();
+    if (nextPageIndex < 0) {
+      showReaderNotice("已经是第一页");
+      return;
+    }
     stopSpeech();
     setSpeechMessage(null);
-    if (nextPageIndex < 0) return;
     if (nextPageIndex >= pages.length) {
       onCompleteCycle();
       return;
@@ -1448,26 +1458,35 @@ function ContinuousReader({
   }
 
   function handleReaderClick(event: React.MouseEvent<HTMLElement>) {
-    const target = event.target as HTMLElement;
-    if (target.closest("[data-reader-control='true']")) return;
-    const ratio = event.clientX / window.innerWidth;
-    if (ratio < 0.33) {
-      goToPage(currentPageIndex - 1);
+    if (ignoreTap.current || (event.target as HTMLElement).closest("button, [data-reader-control]")) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const ratio = (event.clientX - rect.left) / rect.width;
+    if (ratio >= 1 / 3 && ratio <= 2 / 3) {
+      setModePanelOpen(false);
       return;
     }
-    if (ratio > 0.67) {
-      goToPage(currentPageIndex + 1);
-      return;
-    }
-    markActivity();
+    goToPage(currentPageIndex + ((ratio > 0.5) === nextOnRight ? 1 : -1));
+  }
+
+  function handleTouchStart(event: React.TouchEvent<HTMLElement>) {
+    const touch = event.touches[0];
+    ignoreTap.current = false;
+    touchStart.current = touch && event.touches.length === 1 && !(event.target as HTMLElement).closest("[data-reader-control]")
+      ? { x: touch.clientX, y: touch.clientY }
+      : null;
   }
 
   function handleTouchEnd(event: React.TouchEvent<HTMLElement>) {
-    if (touchStartX === null) return;
-    const delta = event.changedTouches[0]!.clientX - touchStartX;
-    setTouchStartX(null);
-    if (Math.abs(delta) < 48) return;
-    goToPage(delta < 0 ? currentPageIndex + 1 : currentPageIndex - 1);
+    const start = touchStart.current;
+    const end = event.changedTouches[0];
+    touchStart.current = null;
+    if (!start || !end) return;
+    const dx = end.clientX - start.x;
+    const dy = end.clientY - start.y;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) > 10) ignoreTap.current = true;
+    if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      goToPage(currentPageIndex + (dx < 0 ? 1 : -1));
+    }
   }
 
   function playFromPage(
@@ -1475,43 +1494,26 @@ function ContinuousReader({
     singlePage = false,
     startPageIndex = currentPageIndex,
     startSentenceIndex = 0,
-    onSentenceFinished?: () => void,
     nextListenScope: "page" | "continuous" | null = null
   ) {
-    markActivity();
     if (typeof window === "undefined") {
-        setIsPlaying(false);
-        setPlaybackMode(null);
-        return;
-      }
+      setIsPlaying(false);
+      setPlaybackMode(null);
+      return;
+    }
     const synthesis = "speechSynthesis" in window ? window.speechSynthesis : null;
     const supportsBrowserSpeech = Boolean(synthesis && "SpeechSynthesisUtterance" in window);
-    const hadActiveSpeech =
-      Boolean(localAudioRef.current && !localAudioRef.current.paused) ||
-      Boolean(synthesis?.speaking || synthesis?.pending || utteranceRef.current);
-    if (hadActiveSpeech) {
-      stopSpeech();
-    } else {
-      speechRunIdRef.current += 1;
-      if (speechStartTimerRef.current) {
-        window.clearTimeout(speechStartTimerRef.current);
-        speechStartTimerRef.current = null;
-      }
-      utteranceRef.current = null;
-      setIsPlaying(false);
-      setActiveSentenceId(null);
-      setListenScope(null);
-    }
-    const speechRunId = speechRunIdRef.current + 1;
-    speechRunIdRef.current = speechRunId;
-      setListenScope(nextListenScope);
-      setPlaybackMode(follow ? "FOLLOW_READ" : "LISTEN");
-      setSpeechMessage(null);
+    const hadActiveSpeech = Boolean(synthesis?.speaking || synthesis?.pending || utteranceRef.current);
+    stopSpeech();
+    const speechRunId = speechRunIdRef.current;
+    setListenScope(nextListenScope);
+    setPlaybackMode(follow ? "FOLLOW_READ" : "LISTEN");
+    setSpeechMessage(null);
     let pageIndex = startPageIndex;
     let sentenceIndex = startSentenceIndex;
 
     const selectVoice = () => {
-      return selectPreferredChineseVoice(window.speechSynthesis.getVoices(), preferences.voice_gender);
+      return selectPreferredChineseVoice(window.speechSynthesis.getVoices(), playbackPreferences.current.voice_gender);
     };
 
     const speakUtterance = (utterance: SpeechSynthesisUtterance) => {
@@ -1534,7 +1536,7 @@ function ContinuousReader({
         setListenScope(null);
         return;
       }
-      if (pageIndex !== currentPageIndex) onSavePosition(pageIndex);
+      if (retryCount === 0) onSavePosition(pageIndex, sentenceIndex);
       setActiveSentenceId(sentence.id);
 
       const finishSentence = () => {
@@ -1547,7 +1549,6 @@ function ContinuousReader({
         if (follow) {
           setIsPlaying(false);
           setPlaybackMode(null);
-          onSentenceFinished?.();
           return;
         }
         sentenceIndex += 1;
@@ -1572,7 +1573,7 @@ function ContinuousReader({
         speakNext();
       };
 
-      const staticAudioUrl = sentenceAudioUrl(sentence, preferences);
+      const staticAudioUrl = sentenceAudioUrl(sentence, playbackPreferences.current);
       if (retryCount === 0 && staticAudioUrl) {
         let handled = false;
         const handleAudioFailure = () => {
@@ -1587,14 +1588,14 @@ function ContinuousReader({
         localAudioRef.current = audio;
         localAudioUrlRef.current = staticAudioUrl;
         audio.preload = "auto";
-        applyAudioPlaybackRate(audio, preferences.playback_speed);
+        applyAudioPlaybackRate(audio, playbackPreferences.current.playback_speed);
         audio.onplaying = () => {
           if (speechRunIdRef.current !== speechRunId) return;
           setIsPlaying(true);
           setSpeechMessage(null);
         };
         audio.onended = () => {
-          if (handled) return;
+          if (handled || speechRunIdRef.current !== speechRunId) return;
           handled = true;
           clearLocalAudio();
           finishSentence();
@@ -1619,7 +1620,7 @@ function ContinuousReader({
       const utterance = new SpeechSynthesisUtterance(sentence.text);
       utteranceRef.current = utterance;
       utterance.lang = "zh-CN";
-      utterance.rate = Math.max(0.78, Math.min(1.08, preferences.playback_speed * 0.92));
+      utterance.rate = Math.max(0.78, Math.min(1.08, playbackPreferences.current.playback_speed * 0.92));
       utterance.pitch = 1;
       utterance.volume = 1;
       const voice = retryCount === 0 ? selectVoice() : null;
@@ -1666,65 +1667,28 @@ function ContinuousReader({
     }
   }
 
-  function setFollowCursorPosition(position: { pageIndex: number; sentenceIndex: number }) {
-    followCursorRef.current = position;
-    setFollowCursor(position);
-  }
-
-  function getNextFollowPosition(position = followCursorRef.current) {
-    const page = pages[position.pageIndex];
-    if (!page) return null;
-    if (position.sentenceIndex + 1 < page.sentences.length) {
-      return { pageIndex: position.pageIndex, sentenceIndex: position.sentenceIndex + 1 };
-    }
-    if (position.pageIndex + 1 < pages.length) {
-      return { pageIndex: position.pageIndex + 1, sentenceIndex: 0 };
-    }
-    return null;
-  }
-
-  function playFollowAt(position = followCursorRef.current) {
-    setFollowCursorPosition(position);
-    playFromPage(true, true, position.pageIndex, position.sentenceIndex, undefined, null);
-  }
-
-  function advanceFollow(playAfterMove = false) {
-    markActivity();
-    const next = getNextFollowPosition();
-    if (!next) {
+  function advanceFollow() {
+    if (activeSentenceIndex + 1 < currentPage.sentences.length) {
+      playFromPage(true, true, currentPageIndex, activeSentenceIndex + 1);
+    } else if (currentPageIndex + 1 < pages.length) {
+      playFromPage(true, true, currentPageIndex + 1, 0);
+    } else {
       showReaderNotice("已经读到这一遍末尾");
-      setActiveSentenceId(null);
-      return;
-    }
-    const nextSentence = pages[next.pageIndex]?.sentences[next.sentenceIndex];
-    flashFollowNextFeedback();
-    setFollowCursorPosition(next);
-    setActiveSentenceId(nextSentence?.id ?? null);
-    showReaderNotice("已到下一句");
-    onSavePosition(next.pageIndex);
-    if (playAfterMove) {
-      playFollowAt(next);
     }
   }
 
   function handleReadingModeClick(mode: ImmersiveReadingMode) {
-    markActivity();
-    setTopPanel(null);
-    setSpeechMessage(null);
-    if (isPlaying && activeReadingMode !== mode) stopSpeech();
-    if (activeReadingMode === mode) {
+    if (mode === activeReadingMode) {
       setModePanelOpen((open) => !open);
       return;
     }
+    stopSpeech();
+    setSpeechMessage(null);
     setActiveReadingMode(mode);
-    setModePanelOpen(true);
-    if (mode === "FOLLOW_READ") {
-      setFollowCursorPosition({ pageIndex: currentPageIndex, sentenceIndex: 0 });
-    }
+    setModePanelOpen(mode !== "SELF_READ");
   }
 
   async function startRecording(mode: RecordableReadingMode) {
-    markActivity();
     setRecordingMessage(null);
     if (recordingMode && recordingMode !== mode) {
       setRecordingMessage("请先结束当前记录。");
@@ -1740,6 +1704,7 @@ function ContinuousReader({
       setRecordingDrafts((current) => ({ ...current, [mode]: undefined }));
       const session = await recordingProviderRef.current.start();
       recordingSessionRef.current = session;
+      setPanel(null);
       setRecordingMode(mode);
       setRecordingStartedAt(session.startedAt);
       setRecordingSeconds(1);
@@ -1784,6 +1749,7 @@ function ContinuousReader({
         mode,
         pageLabel: `${chapter.subtitle} · 第 ${currentPageIndex + 1} 页`
       });
+      setPanel(null);
       showReaderNotice("录音已保存到历程");
     } catch {
       setRecordingMessage("录音保存失败，请稍后再试。");
@@ -1854,19 +1820,34 @@ function ContinuousReader({
     { icon: <Headphones size={17} />, label: "听诵", mode: "LISTEN" }
   ];
   const followPlaying = playbackMode === "FOLLOW_READ" && isPlaying;
+  function openRecordingPanel() {
+    setRecordPanelMode(recordingMode ?? (activeReadingMode === "FOLLOW_READ" ? "FOLLOW_READ" : "SELF_READ"));
+    setPanel("record");
+  }
+  const buttonClass = "flex h-11 min-w-0 items-center justify-center gap-1 rounded-xl border border-line bg-card px-2 text-sm text-moss";
+  const closePanel = () => setPanel(null);
+
+  function renderPageButton(side: "left" | "right") {
+    const forward = nextOnRight === (side === "right");
+    return (
+      <button
+        aria-label={forward ? "下一页" : "上一页"}
+        className="flex h-10 items-center gap-0.5 px-1 text-moss disabled:opacity-40"
+        disabled={!forward && currentPageIndex === 0}
+        onClick={() => goToPage(currentPageIndex + (forward ? 1 : -1))}
+        type="button"
+      >
+        {side === "left" && <ChevronLeft size={15} />}
+        {forward ? "下页" : "上页"}
+        {side === "right" && <ChevronRight size={15} />}
+      </button>
+    );
+  }
 
   return (
-    <section
-      className="relative -mx-4 -mb-24 -mt-5 flex min-h-[100dvh] flex-col overflow-y-auto bg-paper px-5 pb-8 pt-5 sm:-mx-6 sm:px-8"
-      onClick={handleReaderClick}
-      onTouchEnd={handleTouchEnd}
-      onTouchStart={(event) => setTouchStartX(event.touches[0]?.clientX ?? null)}
-    >
-      <header
-        className="grid shrink-0 grid-cols-[84px_1fr_84px] items-start gap-2 text-sm text-muted"
-        data-reader-control="true"
-      >
-        <button className="flex h-11 items-center gap-1 rounded-full px-1" data-reader-control="true" onClick={onBack}>
+    <section className="flex h-full min-h-0 flex-col bg-paper pb-[max(0.625rem,env(safe-area-inset-bottom))] pt-2">
+      <header className="grid shrink-0 grid-cols-[76px_1fr_88px] items-center gap-1 px-3 text-sm text-muted sm:px-6">
+        <button className="flex h-11 items-center gap-1" onClick={onBack} type="button">
           <ChevronLeft size={18} />
           退出
         </button>
@@ -1874,30 +1855,19 @@ function ContinuousReader({
           <p className="truncate text-base font-medium text-ink">{classic.title} · {chapter.subtitle}</p>
           <p className="mt-1 text-xs">第 {currentCycleNo} 遍 · {progressPercent}%</p>
         </div>
-        <div className="flex justify-end gap-1">
+        <div className="flex justify-end">
           <button
             aria-label="文字设置"
-            className={clsx("grid size-11 place-items-center rounded-full", topPanel === "text" ? "bg-moss/90 text-white" : "text-moss")}
-            onClick={() => {
-              markActivity();
-              setModePanelOpen(false);
-              setTopPanel((panel) => (panel === "text" ? null : "text"));
-            }}
+            className="grid size-11 place-items-center text-moss"
+            onClick={() => setPanel("text")}
             type="button"
           >
-            <span className="text-sm font-semibold tracking-[0]">Aa</span>
+            <span className="text-base font-semibold">Aa</span>
           </button>
           <button
             aria-label="目录"
-            className={clsx(
-              "grid size-11 place-items-center rounded-full",
-              topPanel === "toc" ? "bg-moss/90 text-white" : "text-moss"
-            )}
-            onClick={() => {
-              markActivity();
-              setModePanelOpen(false);
-              setTopPanel((panel) => (panel === "toc" ? null : "toc"));
-            }}
+            className="grid size-11 place-items-center text-moss"
+            onClick={() => setPanel("toc")}
             type="button"
           >
             <List size={20} />
@@ -1905,72 +1875,20 @@ function ContinuousReader({
         </div>
       </header>
 
-      {topPanel ? (
-        <div className="absolute left-5 right-5 top-[76px] z-30 sm:left-8 sm:right-8" data-reader-control="true">
-          <ReaderPanelContainer dataReaderControl>
-            {topPanel === "text" ? (
-              <div className="space-y-3">
-                <ReaderOptionGrid
-                  label="拼音"
-                  onChange={(value) => updatePreferences({ pinyin_mode: value as PinyinMode })}
-                  options={[
-                    ["pinyin", "开"],
-                    ["original", "关"]
-                  ]}
-                  value={displayMode}
-                />
-                <ReaderOptionGrid
-                  label="字号"
-                  onChange={(value) => updatePreferences({ font_size: value as UserPreferences["font_size"] })}
-                  options={[
-                    ["small", "小"],
-                    ["comfortable", "舒适"],
-                    ["large", "大"]
-                  ]}
-                  value={preferences.font_size === "extra" ? "large" : preferences.font_size}
-                />
-                <ReaderOptionGrid
-                  label="行距"
-                  onChange={(value) => updatePreferences({ line_spacing: value as UserPreferences["line_spacing"] })}
-                  options={[
-                    ["compact", "紧凑"],
-                    ["comfortable", "舒适"],
-                    ["wide", "宽松"]
-                  ]}
-                  value={preferences.line_spacing}
-                />
-              </div>
-            ) : (
-              <div className="space-y-2">
-                {chapters.map((item, index) => {
-                  const targetPageIndex = pages.findIndex((page) => page.chapterId === item.id);
-                  const isCurrent = item.id === chapter.id;
-                  return (
-                    <button
-                      className="flex h-12 w-full items-center justify-between rounded-lg border border-line px-4 text-left text-sm"
-                      key={item.id}
-                      onClick={() => {
-                        if (targetPageIndex >= 0) onJumpToPage(targetPageIndex);
-                        setTopPanel(null);
-                      }}
-                      type="button"
-                    >
-                      <span className={isCurrent ? "text-moss" : "text-ink"}>{item.subtitle}</span>
-                      <span className="text-muted">{isCurrent ? "当前" : `${chapterProgress[index] ?? 0}%`}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-          </ReaderPanelContainer>
-        </div>
-      ) : null}
-
-      <article className="flex min-h-[calc(100dvh-230px)] shrink-0 items-center overflow-visible py-4">
-        <div className="w-full overflow-visible transition duration-200">
+      <article
+        aria-label="诵读原文"
+        className="flex min-h-0 flex-1 touch-pan-y flex-col overflow-y-auto overscroll-contain px-4 sm:px-8"
+        onClick={handleReaderClick}
+        onTouchCancel={() => { touchStart.current = null; }}
+        onTouchEnd={handleTouchEnd}
+        onTouchStart={handleTouchStart}
+        ref={articleRef}
+      >
+        <div className={clsx("my-auto w-full shrink-0 py-3", rehearsal && "reader-poem")}>
           <PinyinText
             activeSentenceIndex={activeSentenceIndex}
             fontSize={preferences.font_size}
+            key={currentPage.id}
             lineSpacing={preferences.line_spacing}
             mode={displayMode}
             sentences={currentPage.sentences}
@@ -1979,203 +1897,223 @@ function ContinuousReader({
         </div>
       </article>
 
-      <footer className="shrink-0 border-t border-line/70 pt-3 text-xs text-muted" data-reader-control="true">
-        <div className="flex items-center justify-between">
+      <footer className="shrink-0 px-3 text-xs text-muted sm:px-6">
+        <div className="h-px bg-line">
+          <div className="h-px bg-moss/60" style={{ minWidth: progressPercent > 0 ? 14 : 0, width: `${progressPercent}%` }} />
+        </div>
+        <div className="flex items-center justify-between gap-1 tabular-nums">
+          {renderPageButton("left")}
           <span>{currentPageIndex + 1} / {pages.length}</span>
-          <span>今日 {formatActiveDuration(todayActiveSeconds)}</span>
-          <span>{chapter.subtitle}</span>
+          {goalSeconds !== null && clock.seconds < goalSeconds ? (
+            <span className="flex items-center gap-1 text-moss" role="timer">
+              <Bell size={13} />剩余 {formatClock(goalSeconds - clock.seconds)}
+            </span>
+          ) : (
+            <span role="timer">本次 {formatClock(clock.seconds)}</span>
+          )}
+          <span className="hidden min-[375px]:inline">今日 {formatActiveDuration(todayActiveSeconds)}</span>
+          {renderPageButton("right")}
         </div>
-        <div className="mt-3 h-px rounded-full bg-[#e8e4da]">
-          <div className="h-px rounded-full bg-moss/60" style={{ minWidth: progressPercent > 0 ? 14 : 0, width: `${progressPercent}%` }} />
+        <div className="flex items-center gap-1">
+          <div className="grid flex-1 grid-cols-3 rounded-full border border-line bg-card p-1 shadow-sm">
+            {readingModes.map((item) => (
+              <button
+                aria-pressed={activeReadingMode === item.mode}
+                className={clsx(
+                  "flex h-10 min-w-0 items-center justify-center gap-1 rounded-full text-sm transition",
+                  activeReadingMode === item.mode ? "bg-moss/90 text-white" : "text-moss"
+                )}
+                key={item.mode}
+                onClick={() => handleReadingModeClick(item.mode)}
+                type="button"
+              >
+                {item.icon}
+                {item.label}
+              </button>
+            ))}
+          </div>
+          <button
+            aria-expanded={modePanelOpen}
+            className="flex h-11 items-center gap-0.5 px-1 text-moss"
+            onClick={() => setModePanelOpen((open) => !open)}
+            type="button"
+          >
+            {modePanelOpen ? <>收起 <ChevronDown size={15} /></> : <>展开 <ChevronUp size={15} /></>}
+          </button>
         </div>
+        {modePanelOpen && (
+          <div className="mt-2 flex items-center gap-1.5">
+            {activeReadingMode === "SELF_READ" ? (
+              <span className="flex-1 pl-2">点{nextOnRight ? "右" : "左"}侧翻到下一页，点中间收起</span>
+            ) : activeReadingMode === "FOLLOW_READ" ? (
+              <>
+                <button
+                  className={clsx(buttonClass, "flex-1")}
+                  onClick={() => {
+                    if (followPlaying) {
+                      stopSpeech(true);
+                    } else {
+                      playFromPage(true, true, currentPageIndex, activeSentenceIndex);
+                    }
+                  }}
+                  type="button"
+                >
+                  {followPlaying ? <Square size={14} /> : <Play size={16} />}
+                  {followPlaying ? "停止" : activeSentenceId ? "再听本句" : "开始跟读"}
+                </button>
+                <button className={clsx(buttonClass, "flex-1")} onClick={advanceFollow} type="button">
+                  下一句 <ChevronRight size={16} />
+                </button>
+              </>
+            ) : (
+              <>
+                {(["page", "continuous"] as const).map((scope) => {
+                  const playing = listenScope === scope;
+                  return (
+                    <button
+                      className={clsx(buttonClass, "flex-1")}
+                      key={scope}
+                      onClick={() => playing ? stopSpeech() : playFromPage(false, scope === "page", currentPageIndex, 0, scope)}
+                      type="button"
+                    >
+                      {playing ? <Square size={14} /> : <Play size={16} />}
+                      {playing ? "停止播放" : scope === "page" ? "只听当前页" : "连续听"}
+                    </button>
+                  );
+                })}
+              </>
+            )}
+            {activeReadingMode !== "LISTEN" && !recordingMode && (
+              <button aria-label="记录声音" className={clsx(buttonClass, "min-w-11")} onClick={openRecordingPanel} type="button">
+                <Mic size={17} />{activeReadingMode === "SELF_READ" && "录音"}
+              </button>
+            )}
+            {activeReadingMode !== "SELF_READ" && (
+              <button aria-label="语速和声音设置" className={clsx(buttonClass, "w-11")} onClick={() => setPanel("sound")} type="button">
+                <SlidersHorizontal size={17} />
+              </button>
+            )}
+          </div>
+        )}
+        {recordingMode && (
+          <button className="mt-1 flex h-9 w-full items-center justify-center gap-2 text-moss" onClick={openRecordingPanel} type="button">
+            <span className="size-2 rounded-full bg-red-500" /> 录音中 {formatClock(recordingSeconds)} · 管理录音
+          </button>
+        )}
+        {speechMessage && <p className="mt-1 leading-5" role="status">{speechMessage}</p>}
       </footer>
 
-      <div className="mt-3 shrink-0 rounded-full border border-line bg-card/85 p-1.5 shadow-sm backdrop-blur" data-reader-control="true">
-        <div className="grid grid-cols-3 gap-1">
-          {readingModes.map((item) => (
-            <button
-              className={clsx(
-                "flex h-11 min-w-0 items-center justify-center gap-2 rounded-full px-2 text-sm transition",
-                activeReadingMode === item.mode ? "bg-moss/90 text-white" : "text-moss"
-              )}
-              key={item.mode}
-              onClick={() => handleReadingModeClick(item.mode)}
-              type="button"
-            >
-              {item.icon}
-              {item.label}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {readerNotice ? (
-        <div className="pointer-events-none fixed inset-x-0 bottom-28 z-40 mx-auto w-fit rounded-full border border-line bg-card/95 px-4 py-2 text-sm text-moss shadow-calm">
+      {readerNotice && (
+        <div className="pointer-events-none fixed inset-x-0 top-16 z-40 mx-auto w-fit rounded-full border border-line bg-card px-4 py-2 text-sm text-moss shadow-calm" role="status">
           {readerNotice}
         </div>
-      ) : null}
+      )}
 
-      {goalNoticeOpen ? (
-        <div className="fixed inset-x-5 bottom-28 z-50 mx-auto max-w-[420px] rounded-lg border border-line bg-card p-4 shadow-calm" data-reader-control="true">
-          <p className="font-medium text-ink">本次时间到了</p>
-          <p className="mt-2 text-sm leading-6 text-muted">
-            已相伴 {preferences.daily_goal_minutes} 分钟。可以继续读，也可以今天先停在这里。
+      {panel === "text" && (
+        <ReaderDialog title="阅读设置" onClose={closePanel}>
+          <ReaderOptionGrid
+            label="拼音"
+            onChange={(value) => updatePreferences({ pinyin_mode: value as PinyinMode })}
+            options={[["pinyin", "开"], ["original", "关"]]}
+            value={displayMode}
+          />
+          <ReaderOptionGrid
+            label="字号"
+            onChange={(value) => updatePreferences({ font_size: value as UserPreferences["font_size"] })}
+            options={[["small", "小"], ["comfortable", "舒适"], ["large", "大"]]}
+            value={preferences.font_size === "extra" ? "large" : preferences.font_size}
+          />
+          <ReaderOptionGrid
+            label="行距"
+            onChange={(value) => updatePreferences({ line_spacing: value as UserPreferences["line_spacing"] })}
+            options={[["compact", "紧凑"], ["comfortable", "舒适"], ["wide", "宽松"]]}
+            value={preferences.line_spacing}
+          />
+          <ReaderOptionGrid
+            label="持机习惯 · 下一页"
+            onChange={(value) => updatePreferences({ holding_hand: value as UserPreferences["holding_hand"] })}
+            options={handChoices}
+            value={preferences.holding_hand}
+          />
+          <button className="h-11 w-full rounded-xl bg-moss/90 text-sm text-white" onClick={closePanel} type="button">
+            完成
+          </button>
+        </ReaderDialog>
+      )}
+      {panel === "toc" && (
+        <ReaderDialog title="目录" onClose={closePanel}>
+          {chapters.map((item, index) => {
+            const targetPageIndex = pages.findIndex((page) => page.chapterId === item.id);
+            const isCurrent = item.id === chapter.id;
+            return (
+              <button
+                className="flex h-12 w-full items-center justify-between rounded-lg border border-line px-4 text-left text-sm"
+                key={item.id}
+                onClick={() => {
+                  stopSpeech();
+                  if (targetPageIndex >= 0) onJumpToPage(targetPageIndex);
+                  closePanel();
+                }}
+                type="button"
+              >
+                <span className={isCurrent ? "text-moss" : "text-ink"}>{item.subtitle}</span>
+                <span className="text-muted">{isCurrent ? "当前" : `${chapterProgress[index] ?? 0}%`}</span>
+              </button>
+            );
+          })}
+        </ReaderDialog>
+      )}
+      {panel === "sound" && (
+        <ReaderDialog title="语速和声音" onClose={closePanel}>
+          <ReaderOptionGrid
+            label="语速"
+            onChange={(value) => updatePreferences({ playback_speed: Number(value) as UserPreferences["playback_speed"] })}
+            options={[["0.8", "0.8x"], ["1", "1.0x"], ["1.2", "1.2x"]]}
+            value={String(preferences.playback_speed)}
+          />
+          <ReaderOptionGrid
+            label="声音"
+            onChange={(value) => updatePreferences({ voice_gender: value as UserPreferences["voice_gender"] })}
+            options={[["male", "男声"], ["female", "女声"]]}
+            value={preferences.voice_gender}
+          />
+          <button className="h-11 w-full rounded-xl bg-moss/90 text-sm text-white" onClick={closePanel} type="button">
+            完成
+          </button>
+        </ReaderDialog>
+      )}
+      {panel === "record" && (
+        <ReaderDialog title={`${recordingModeLabel(recordPanelMode)}录音`} onClose={closePanel}>
+          {renderRecordingControls(recordPanelMode)}
+        </ReaderDialog>
+      )}
+      {clock.noticeOpen && (
+        <ReaderDialog title="本次时间到了" onClose={clock.dismiss} reminder>
+          <p className="text-sm leading-6 text-muted">
+            本次已诵读 {preferences.daily_goal_minutes} 分钟。{recordingMode ? "录音仍在继续，请先结束并保存录音。" : "可以继续读，也可以停在这里。"}
           </p>
-          <div className="mt-4 grid grid-cols-2 gap-2">
+          <div className="grid grid-cols-2 gap-2">
+            <button className={buttonClass} onClick={clock.dismiss} type="button">继续诵读</button>
             <button
-              className="h-11 rounded-lg border border-line text-sm text-moss"
+              className="h-11 rounded-xl bg-moss/90 text-sm text-white"
               onClick={() => {
-                setGoalNoticeDismissed(true);
-                setGoalNoticeOpen(false);
+                if (recordingMode) {
+                  clock.dismiss();
+                  openRecordingPanel();
+                } else {
+                  onBack();
+                }
               }}
               type="button"
             >
-              继续
-            </button>
-            <button className="h-11 rounded-lg bg-moss/90 text-sm text-white" onClick={onBack} type="button">
-              停止
+              {recordingMode ? "管理录音" : "结束本次"}
             </button>
           </div>
-        </div>
-      ) : null}
-
-      {modePanelOpen ? (
-        <ReaderPanelContainer className="mt-2 shrink-0" dataReaderControl ref={modePanelRef}>
-          {activeReadingMode === "SELF_READ" ? (
-            <div className="space-y-3">
-              <p className="text-sm leading-6 text-muted">自读时不播放声音。读完这一页，可从右侧翻到下一页继续。</p>
-              {renderRecordingControls("SELF_READ")}
-            </div>
-          ) : activeReadingMode === "FOLLOW_READ" ? (
-            <div className="space-y-3">
-              <div className="grid grid-cols-2 gap-2">
-                <button
-                  className={clsx(
-                    "flex h-11 items-center justify-center gap-2 rounded-lg border text-sm transition active:scale-[0.98]",
-                    followPlaying ? "border-moss bg-moss/90 text-white" : "border-line text-moss"
-                  )}
-                  onClick={() => playFollowAt()}
-                  type="button"
-                >
-                  <Play size={17} />
-                  {followPlaying ? "跟读中" : "开始跟读"}
-                </button>
-                <button
-                  className={clsx(
-                    "flex h-11 items-center justify-center gap-1 rounded-lg border text-sm transition active:scale-[0.98]",
-                    followNextFeedback ? "border-moss bg-[#eef1ea] text-moss shadow-inner" : "border-line text-moss"
-                  )}
-                  onClick={() => advanceFollow(true)}
-                  type="button"
-                >
-                  {followNextFeedback ? "已到下一句" : "下一句"}
-                  <ChevronRight size={16} />
-                </button>
-              </div>
-              <ReaderOptionGrid
-                label="语速"
-                onChange={(value) => updatePreferences({ playback_speed: Number(value) as 0.8 | 1 | 1.2 })}
-                options={[
-                  ["0.8", "0.8x"],
-                  ["1", "1.0x"],
-                  ["1.2", "1.2x"]
-                ]}
-                value={String(preferences.playback_speed)}
-              />
-              <ReaderOptionGrid
-                label="声音"
-                onChange={(value) => updatePreferences({ voice_gender: value as UserPreferences["voice_gender"] })}
-                options={[
-                  ["male", "男声"],
-                  ["female", "女声"]
-                ]}
-                value={preferences.voice_gender}
-              />
-              {renderRecordingControls("FOLLOW_READ")}
-              {speechMessage ? <p className="text-sm leading-6 text-muted">{speechMessage}</p> : null}
-            </div>
-          ) : (
-            <div className="space-y-3">
-              <div className="grid grid-cols-2 gap-2">
-                <button
-                  className={clsx(
-                    "flex h-11 items-center justify-center gap-2 rounded-lg text-sm",
-                    listenScope === "page" ? "bg-moss/90 text-white" : "border border-line text-moss"
-                  )}
-                  onClick={() => {
-                    playFromPage(false, true, currentPageIndex, 0, undefined, "page");
-                  }}
-                  type="button"
-                >
-                  <Play size={17} />
-                  只听当前页
-                </button>
-                <button
-                  className={clsx(
-                    "flex h-11 items-center justify-center gap-2 rounded-lg text-sm",
-                    listenScope === "continuous" ? "bg-moss/90 text-white" : "border border-line text-moss"
-                  )}
-                  onClick={() => {
-                    playFromPage(false, false, currentPageIndex, 0, undefined, "continuous");
-                  }}
-                  type="button"
-                >
-                  <Headphones size={17} />
-                  从当前页连续听
-                </button>
-              </div>
-              <ReaderOptionGrid
-                label="语速"
-                onChange={(value) => updatePreferences({ playback_speed: Number(value) as 0.8 | 1 | 1.2 })}
-                options={[
-                  ["0.8", "0.8x"],
-                  ["1", "1.0x"],
-                  ["1.2", "1.2x"]
-                ]}
-                value={String(preferences.playback_speed)}
-              />
-              <ReaderOptionGrid
-                label="声音"
-                onChange={(value) => updatePreferences({ voice_gender: value as UserPreferences["voice_gender"] })}
-                options={[
-                  ["male", "男声"],
-                  ["female", "女声"]
-                ]}
-                value={preferences.voice_gender}
-              />
-              {isPlaying ? (
-                <button className="flex h-11 w-full items-center justify-center gap-2 rounded-lg border border-line text-sm text-muted" onClick={stopSpeech} type="button">
-                  <Pause size={17} />
-                  暂停
-                </button>
-              ) : null}
-              {speechMessage ? <p className="text-sm leading-6 text-muted">{speechMessage}</p> : null}
-            </div>
-          )}
-        </ReaderPanelContainer>
-      ) : null}
+        </ReaderDialog>
+      )}
     </section>
   );
 }
-
-const readerPanelBaseClass = "rounded-lg border border-line bg-card/95 p-3 shadow-calm backdrop-blur";
-
-interface ReaderPanelContainerProps {
-  children: ReactNode;
-  className?: string;
-  dataReaderControl?: boolean;
-}
-
-const ReaderPanelContainer = forwardRef<HTMLDivElement, ReaderPanelContainerProps>(function ReaderPanelContainer(
-  { children, className, dataReaderControl },
-  ref
-) {
-  return (
-    <div className={clsx(readerPanelBaseClass, className)} data-reader-control={dataReaderControl ? "true" : undefined} ref={ref}>
-      {children}
-    </div>
-  );
-});
 
 function ReaderOptionGrid({
   label,
@@ -2195,6 +2133,7 @@ function ReaderOptionGrid({
         {options.map(([optionValue, optionLabel]) => (
           <button
             className={clsx("h-10 rounded-md text-sm", value === optionValue ? "bg-moss/90 text-white" : "text-muted")}
+            aria-pressed={value === optionValue}
             key={optionValue}
             onClick={() => onChange(optionValue)}
             type="button"
@@ -2341,16 +2280,18 @@ function ClassicView({
         <p className="mt-3 text-xs leading-5 text-muted">从目录跳读不会计入完整整本遍数。</p>
       </div>
 
-      <div className="rounded-lg border border-line bg-card p-5">
-        <p className="mb-3 text-sm text-muted">即将开放</p>
-        <div className="grid grid-cols-2 gap-3">
-          {comingSoonClassics.map((title) => (
-            <div className="rounded-lg border border-line px-4 py-3 text-muted" key={title}>
-              {title}
-            </div>
-          ))}
+      {comingSoonClassics.length > 0 && (
+        <div className="rounded-lg border border-line bg-card p-5">
+          <p className="mb-3 text-sm text-muted">即将开放</p>
+          <div className="grid grid-cols-2 gap-3">
+            {comingSoonClassics.map((title) => (
+              <div className="rounded-lg border border-line px-4 py-3 text-muted" key={title}>
+                {title}
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
     </section>
   );
 }
@@ -2570,6 +2511,7 @@ function MineView({
   totalActiveSeconds: number;
   updatePreferences: (next: Partial<UserPreferences>) => void;
 }) {
+  const [settingsOpen, setSettingsOpen] = useState(true);
   const [historyNotice, setHistoryNotice] = useState<string | null>(null);
   const [editingName, setEditingName] = useState(false);
   const [draftName, setDraftName] = useState(displayName);
@@ -2658,80 +2600,105 @@ function MineView({
       </div>
 
       <div className="space-y-3 rounded-lg border border-line bg-card p-5">
-        <h2 className="font-medium">阅读设置</h2>
-        <SelectRow
-          label="每日相伴时间"
-          onChange={(value) => updatePreferences({ daily_goal_minutes: value === "free" ? "free" : Number(value) })}
-          options={[
-            ["5", "5分钟"],
-            ["10", "10分钟"],
-            ["15", "15分钟"],
-            ["20", "20分钟"],
-            ["free", "不设目标"]
-          ]}
-          value={String(preferences.daily_goal_minutes)}
-        />
-        <SelectRow
-          label="拼音"
-          onChange={(value) => updatePreferences({ pinyin_mode: value as PinyinMode })}
-          options={[
-            ["pinyin", "显示"],
-            ["original", "隐藏"]
-          ]}
-          value={getDisplayMode(preferences)}
-        />
-        <SelectRow
-          label="字号"
-          onChange={(value) => updatePreferences({ font_size: value as UserPreferences["font_size"] })}
-          options={[
-            ["small", "小"],
-            ["comfortable", "舒适"],
-            ["large", "大"]
-          ]}
-          value={preferences.font_size === "extra" ? "large" : preferences.font_size}
-        />
-        <SelectRow
-          label="行距"
-          onChange={(value) => updatePreferences({ line_spacing: value as UserPreferences["line_spacing"] })}
-          options={[
-            ["compact", "紧凑"],
-            ["comfortable", "舒适"],
-            ["wide", "宽松"]
-          ]}
-          value={preferences.line_spacing}
-        />
-        <SelectRow
-          label="播放语速"
-          onChange={(value) => updatePreferences({ playback_speed: Number(value) as 0.8 | 1 | 1.2 })}
-          options={[
-            ["0.8", "0.8x"],
-            ["1", "1.0x"],
-            ["1.2", "1.2x"]
-          ]}
-          value={String(preferences.playback_speed)}
-        />
-        <SelectRow
-          label="朗读声音"
-          onChange={(value) => updatePreferences({ voice_gender: value as UserPreferences["voice_gender"] })}
-          options={[
-            ["male", "男声"],
-            ["female", "女声"]
-          ]}
-          value={preferences.voice_gender}
-        />
-        <ToggleRow
-          checked={preferences.theme === "dark"}
-          label="深色模式"
-          onChange={(checked) => updatePreferences({ theme: checked ? "dark" : "light" })}
-        />
-        <ToggleRow
-          checked={preferences.reminder_enabled}
-          label="到时提醒"
-          onChange={(checked) => updatePreferences({ reminder_enabled: checked })}
-        />
-        <p className="rounded-lg bg-[#f5f2ea] px-4 py-3 text-sm leading-6 text-muted">
-          到时提醒会在本次诵读达到所选时长后出现。你可以继续读，也可以停在这里。
-        </p>
+        <button
+          aria-expanded={settingsOpen}
+          className="flex w-full items-center justify-between font-medium"
+          onClick={() => setSettingsOpen(!settingsOpen)}
+          type="button"
+        >
+          阅读设置
+          <span className="flex items-center gap-1 text-sm text-moss">
+            {settingsOpen ? <>收起 <ChevronUp size={16} /></> : <>展开 <ChevronDown size={16} /></>}
+          </span>
+        </button>
+        {settingsOpen && (
+          <div className="space-y-3">
+            <SelectRow
+              label="本次相伴时间"
+              onChange={(value) => chooseGoal(value, preferences, updatePreferences)}
+              options={goalChoices.some(([value]) => value === String(preferences.daily_goal_minutes))
+                ? goalChoices
+                : [[String(preferences.daily_goal_minutes), `${preferences.daily_goal_minutes}分钟`], ...goalChoices]}
+              value={String(preferences.daily_goal_minutes)}
+            />
+            <SelectRow
+              label="翻页习惯"
+              onChange={(value) => updatePreferences({ holding_hand: value as UserPreferences["holding_hand"] })}
+              options={handChoices}
+              value={preferences.holding_hand}
+            />
+            <SelectRow
+              label="拼音"
+              onChange={(value) => updatePreferences({ pinyin_mode: value as PinyinMode })}
+              options={[
+                ["pinyin", "显示"],
+                ["original", "隐藏"]
+              ]}
+              value={getDisplayMode(preferences)}
+            />
+            <SelectRow
+              label="字号"
+              onChange={(value) => updatePreferences({ font_size: value as UserPreferences["font_size"] })}
+              options={[
+                ["small", "小"],
+                ["comfortable", "舒适"],
+                ["large", "大"]
+              ]}
+              value={preferences.font_size === "extra" ? "large" : preferences.font_size}
+            />
+            <SelectRow
+              label="行距"
+              onChange={(value) => updatePreferences({ line_spacing: value as UserPreferences["line_spacing"] })}
+              options={[
+                ["compact", "紧凑"],
+                ["comfortable", "舒适"],
+                ["wide", "宽松"]
+              ]}
+              value={preferences.line_spacing}
+            />
+            <SelectRow
+              label="播放语速"
+              onChange={(value) => updatePreferences({ playback_speed: Number(value) as 0.8 | 1 | 1.2 })}
+              options={[
+                ["0.8", "0.8x"],
+                ["1", "1.0x"],
+                ["1.2", "1.2x"]
+              ]}
+              value={String(preferences.playback_speed)}
+            />
+            <SelectRow
+              label="朗读声音"
+              onChange={(value) => updatePreferences({ voice_gender: value as UserPreferences["voice_gender"] })}
+              options={[
+                ["male", "男声"],
+                ["female", "女声"]
+              ]}
+              value={preferences.voice_gender}
+            />
+            <ToggleRow
+              checked={preferences.theme === "dark"}
+              label="深色模式"
+              onChange={(checked) => updatePreferences({ theme: checked ? "dark" : "light" })}
+            />
+            <ToggleRow
+              checked={preferences.daily_goal_minutes !== "free" && preferences.reminder_enabled}
+              label="到时提醒"
+              onChange={(checked) => {
+                if (checked && preferences.daily_goal_minutes === "free") {
+                  chooseGoal("custom", preferences, updatePreferences);
+                } else {
+                  updatePreferences({ reminder_enabled: checked });
+                }
+              }}
+            />
+            <p className="rounded-lg bg-[#f5f2ea] px-4 py-3 text-sm leading-6 text-muted">
+              选择时长会开启提醒。切到后台暂停，接着读下一遍会延续计时。退出后再进入，从头计时。
+            </p>
+            <button className="h-11 w-full rounded-lg border border-line text-sm text-moss" onClick={() => setSettingsOpen(false)} type="button">
+              收起阅读设置
+            </button>
+          </div>
+        )}
       </div>
 
       <div className="rounded-lg border border-line bg-card p-5">
@@ -2741,24 +2708,26 @@ function MineView({
         </p>
       </div>
 
-      <div className="rounded-lg border border-line bg-card p-5">
-        <div className="flex items-start justify-between gap-4">
-          <div className="min-w-0">
-            <h2 className="font-medium">反馈建议</h2>
-            <p className="mt-2 leading-7 text-muted">遇到音频、拼音、页面显示或使用体验问题，可以把建议发给我们。</p>
+      {feedbackUrl && (
+        <div className="rounded-lg border border-line bg-card p-5">
+          <div className="flex items-start justify-between gap-4">
+            <div className="min-w-0">
+              <h2 className="font-medium">反馈建议</h2>
+              <p className="mt-2 leading-7 text-muted">遇到音频、拼音、页面显示或使用体验问题，可以把建议发给我们。</p>
+            </div>
+            <MessageCircle className="mt-1 shrink-0 text-moss" size={22} />
           </div>
-          <MessageCircle className="mt-1 shrink-0 text-moss" size={22} />
+          <a
+            className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-moss/90 px-4 text-sm font-medium text-white transition hover:bg-[#526459]"
+            href={feedbackUrl}
+            rel="noreferrer"
+            target="_blank"
+          >
+            <MessageCircle size={17} />
+            填写反馈建议
+          </a>
         </div>
-        <a
-          className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-moss/90 px-4 text-sm font-medium text-white transition hover:bg-[#526459]"
-          href={feedbackUrl}
-          rel="noreferrer"
-          target="_blank"
-        >
-          <MessageCircle size={17} />
-          填写反馈建议
-        </a>
-      </div>
+      )}
 
       <div className="rounded-lg border border-line bg-card p-5">
         <div className="flex items-start justify-between gap-4">
@@ -2827,9 +2796,9 @@ function BottomNav({ activeTab, setActiveTab }: { activeTab: MainTab; setActiveT
 
 function Metric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-line bg-card p-4">
+    <div className="rounded-lg border border-line bg-card px-2 py-3 sm:p-4">
       <p className="text-xs text-muted">{label}</p>
-      <p className="mt-1 text-lg font-semibold">{value}</p>
+      <p className="mt-1 text-base font-semibold min-[400px]:text-lg">{value}</p>
     </div>
   );
 }
@@ -2849,7 +2818,7 @@ function SelectRow({
     <label className="flex items-center justify-between gap-4 rounded-lg border border-line bg-card p-4">
       <span>{label}</span>
       <select
-        className="rounded-md border border-line bg-card px-3 py-2 text-muted"
+        className="min-w-0 max-w-[65%] rounded-md border border-line bg-card px-2 py-2 text-sm text-muted"
         onChange={(event) => onChange(event.target.value)}
         value={value}
       >

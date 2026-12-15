@@ -101,3 +101,20 @@ button {
 .dark-app audio {
   filter: invert(0.88) hue-rotate(160deg) saturate(0.65);
 }
+
+.reader-current {
+  background-color: #e6ece2;
+  box-shadow: inset 3px 0 #718672;
+}
+
+.dark-app .reader-current {
+  background-color: #2d4035;
+  box-shadow: inset 3px 0 #b8cdbf;
+}
+
+.reader-poem [data-sentence-id] {
+  justify-content: center;
+  text-align: center;
+  max-width: 24rem;
+  margin-inline: auto;
+}

@@ -3900,14 +3900,14 @@
     "id": "liaofan-sentence-15-2",
     "section_id": "liaofan-section-15",
     "sentence_no": 2,
-    "text": "曰：““命由我作，福自己求。”",
-    "pinyin": "yuē：““ mìng yóu wǒ zuò， fú zì jǐ qiú。”",
+    "text": "曰：“‘命由我作，福自己求。’",
+    "pinyin": "yuē：“‘ mìng yóu wǒ zuò， fú zì jǐ qiú。’",
     "tokens": [
       {
         "id": "15-2-1",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "：““"
+        "punctuation": "：“‘"
       },
       {
         "id": "15-2-2",
@@ -3949,7 +3949,7 @@
         "id": "15-2-9",
         "hanzi": "求",
         "pinyin": "qiú",
-        "punctuation": "。”"
+        "punctuation": "。’"
       }
     ],
     "pinyin_verified": false,
@@ -4024,8 +4024,8 @@
     "id": "liaofan-sentence-15-4",
     "section_id": "liaofan-section-15",
     "sentence_no": 4,
-    "text": "我教典中说：“求富贵得富贵，求男女得男女，求长寿得长寿。”",
-    "pinyin": "wǒ jiào diǎn zhōng shuō：“ qiú fù guì dé fù guì， qiú nán nǚ dé nán nǚ， qiú cháng shòu dé cháng shòu。”",
+    "text": "我教典中说：‘求富贵得富贵，求男女得男女，求长寿得长寿。’",
+    "pinyin": "wǒ jiào diǎn zhōng shuō：‘ qiú fù guì dé fù guì， qiú nán nǚ dé nán nǚ， qiú cháng shòu dé cháng shòu。’",
     "tokens": [
       {
         "id": "15-4-1",
@@ -4051,7 +4051,7 @@
         "id": "15-4-5",
         "hanzi": "说",
         "pinyin": "shuō",
-        "punctuation": "：“"
+        "punctuation": "：‘"
       },
       {
         "id": "15-4-6",
@@ -4144,7 +4144,7 @@
         "id": "15-4-23",
         "hanzi": "寿",
         "pinyin": "shòu",
-        "punctuation": "。”"
+        "punctuation": "。’"
       }
     ],
     "pinyin_verified": false,
@@ -4265,8 +4265,8 @@
     "id": "liaofan-sentence-16-1",
     "section_id": "liaofan-section-16",
     "sentence_no": 1,
-    "text": "余进曰：“孟子言：“求则得之，是求在我者也。”",
-    "pinyin": "yú jìn yuē：“ mèng zi yán：“ qiú zé dé zhī， shì qiú zài wǒ zhě yě。”",
+    "text": "余进曰：“孟子言：‘求则得之，是求在我者也。’",
+    "pinyin": "yú jìn yuē：“ mèng zi yán：‘ qiú zé dé zhī， shì qiú zài wǒ zhě yě。’",
     "tokens": [
       {
         "id": "16-1-1",
@@ -4298,7 +4298,7 @@
         "id": "16-1-6",
         "hanzi": "言",
         "pinyin": "yán",
-        "punctuation": "：“"
+        "punctuation": "：‘"
       },
       {
         "id": "16-1-7",
@@ -4350,7 +4350,7 @@
         "id": "16-1-16",
         "hanzi": "也",
         "pinyin": "yě",
-        "punctuation": "。”"
+        "punctuation": "。’"
       }
     ],
     "pinyin_verified": false,
@@ -4557,8 +4557,8 @@
     "id": "liaofan-sentence-17-2",
     "section_id": "liaofan-section-17",
     "sentence_no": 2,
-    "text": "汝不见六祖说：“一切福田，不离方寸；从心而觅，感无不通。”",
-    "pinyin": "rǔ bú jiàn liù zǔ shuō：“ yī qiè fú tián， bù lí fāng cùn； cóng xīn ér mì， gǎn wú bù tōng。”",
+    "text": "汝不见六祖说：‘一切福田，不离方寸；从心而觅，感无不通。’",
+    "pinyin": "rǔ bú jiàn liù zǔ shuō：‘ yī qiè fú tián， bù lí fāng cùn； cóng xīn ér mì， gǎn wú bù tōng。’",
     "tokens": [
       {
         "id": "17-2-1",
@@ -4589,7 +4589,7 @@
         "id": "17-2-6",
         "hanzi": "说",
         "pinyin": "shuō",
-        "punctuation": "：“"
+        "punctuation": "：‘"
       },
       {
         "id": "17-2-7",
@@ -4673,7 +4673,7 @@
         "id": "17-2-22",
         "hanzi": "通",
         "pinyin": "tōng",
-        "punctuation": "。”"
+        "punctuation": "。’"
       }
     ],
     "pinyin_verified": false,
@@ -5560,8 +5560,8 @@
     "id": "liaofan-sentence-19-3",
     "section_id": "liaofan-section-19",
     "sentence_no": 3,
-    "text": "凡此皆薄福之相也，岂宜科第哉？",
-    "pinyin": "fán cǐ jiē báo fú zhī xiāng yě， qǐ yí kē dì zāi？",
+    "text": "凡此皆薄福之相也，岂宜科第哉？”",
+    "pinyin": "fán cǐ jiē báo fú zhī xiāng yě， qǐ yí kē dì zāi？”",
     "tokens": [
       {
         "id": "19-3-1",
@@ -5628,7 +5628,7 @@
         "id": "19-3-13",
         "hanzi": "哉",
         "pinyin": "zāi",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -6408,8 +6408,8 @@
     "id": "liaofan-sentence-21-2",
     "section_id": "liaofan-section-21",
     "sentence_no": 2,
-    "text": "世间享千金之产者，定是千金人物；享百金之产者，定是百金人物；应饿死者，定是饿死人物；天不过因材而笃，几曾加纤毫意思？",
-    "pinyin": "shì jiān xiǎng qiān jīn zhī chǎn zhě， dìng shì qiān jīn rén wù； xiǎng bǎi jīn zhī chǎn zhě， dìng shì bǎi jīn rén wù； yīng è sǐ zhě， dìng shì è sǐ rén wù； tiān bù guò yīn cái ér dǔ， jǐ zēng jiā xiān háo yì si？",
+    "text": "世间享千金之产者，定是千金人物；享百金之产者，定是百金人物；应饿死者，定是饿死人物；天不过因材而笃，几曾加纤毫意思？”",
+    "pinyin": "shì jiān xiǎng qiān jīn zhī chǎn zhě， dìng shì qiān jīn rén wù； xiǎng bǎi jīn zhī chǎn zhě， dìng shì bǎi jīn rén wù； yīng è sǐ zhě， dìng shì è sǐ rén wù； tiān bù guò yīn cái ér dǔ， jǐ zēng jiā xiān háo yì si？”",
     "tokens": [
       {
         "id": "21-2-1",
@@ -6667,7 +6667,7 @@
         "id": "21-2-50",
         "hanzi": "思",
         "pinyin": "si",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -6683,8 +6683,8 @@
     "id": "liaofan-sentence-22-1",
     "section_id": "liaofan-section-22",
     "sentence_no": 1,
-    "text": "“即如生子，有百世之德者，定有百世子孙保之；有十世之德者，定有十世子孙保之；有三世二世之德者，定有三世二世子孙保之；其斩焉无后者，德至薄也。",
-    "pinyin": "jí rú shēng zi， yǒu bǎi shì zhī dé zhě， dìng yǒu bǎi shì zǐ sūn bǎo zhī； yǒu shí shì zhī dé zhě， dìng yǒu shí shì zǐ sūn bǎo zhī； yǒu sān shì èr shì zhī dé zhě， dìng yǒu sān shì èr shì zǐ sūn bǎo zhī； qí zhǎn yān wú hòu zhě， dé zhì báo yě。",
+    "text": "“即如生子，有百世之德者，定有百世子孙保之；有十世之德者，定有十世子孙保之；有三世二世之德者，定有三世二世子孙保之；其斩焉无后者，德至薄也。”",
+    "pinyin": "“ jí rú shēng zi， yǒu bǎi shì zhī dé zhě， dìng yǒu bǎi shì zǐ sūn bǎo zhī； yǒu shí shì zhī dé zhě， dìng yǒu shí shì zǐ sūn bǎo zhī； yǒu sān shì èr shì zhī dé zhě， dìng yǒu sān shì èr shì zǐ sūn bǎo zhī； qí zhǎn yān wú hòu zhě， dé zhì báo yě。”",
     "tokens": [
       {
         "id": "22-1-1",
@@ -6997,7 +6997,7 @@
         "id": "22-1-61",
         "hanzi": "也",
         "pinyin": "yě",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -7377,8 +7377,8 @@
     "id": "liaofan-sentence-23-5",
     "section_id": "liaofan-section-23",
     "sentence_no": 5,
-    "text": "此义理再生之身也。",
-    "pinyin": "cǐ yì lǐ zài shēng zhī shēn yě。",
+    "text": "此义理再生之身也。”",
+    "pinyin": "cǐ yì lǐ zài shēng zhī shēn yě。”",
     "tokens": [
       {
         "id": "23-5-1",
@@ -7419,7 +7419,7 @@
         "id": "23-5-8",
         "hanzi": "也",
         "pinyin": "yě",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -7561,8 +7561,8 @@
     "id": "liaofan-sentence-24-2",
     "section_id": "liaofan-section-24",
     "sentence_no": 2,
-    "text": "太甲曰：“天作孽，犹可违；自作孽，不可活。”",
-    "pinyin": "tài jiǎ yuē：“ tiān zuò niè， yóu kě wéi； zì zuò niè， bù kě huó。”",
+    "text": "太甲曰：‘天作孽，犹可违；自作孽，不可活。’",
+    "pinyin": "tài jiǎ yuē：‘ tiān zuò niè， yóu kě wéi； zì zuò niè， bù kě huó。’",
     "tokens": [
       {
         "id": "24-2-1",
@@ -7578,7 +7578,7 @@
         "id": "24-2-3",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "：“"
+        "punctuation": "：‘"
       },
       {
         "id": "24-2-4",
@@ -7642,7 +7642,7 @@
         "id": "24-2-15",
         "hanzi": "活",
         "pinyin": "huó",
-        "punctuation": "。”"
+        "punctuation": "。’"
       }
     ],
     "pinyin_verified": false,
@@ -7658,8 +7658,8 @@
     "id": "liaofan-sentence-24-3",
     "section_id": "liaofan-section-24",
     "sentence_no": 3,
-    "text": "诗云：“永言配命，自求多福。”",
-    "pinyin": "shī yún：“ yǒng yán pèi mìng， zì qiú duō fú。”",
+    "text": "诗云：‘永言配命，自求多福。’",
+    "pinyin": "shī yún：‘ yǒng yán pèi mìng， zì qiú duō fú。’",
     "tokens": [
       {
         "id": "24-3-1",
@@ -7670,7 +7670,7 @@
         "id": "24-3-2",
         "hanzi": "云",
         "pinyin": "yún",
-        "punctuation": "：“"
+        "punctuation": "：‘"
       },
       {
         "id": "24-3-3",
@@ -7712,7 +7712,7 @@
         "id": "24-3-10",
         "hanzi": "福",
         "pinyin": "fú",
-        "punctuation": "。”"
+        "punctuation": "。’"
       }
     ],
     "pinyin_verified": false,
@@ -7864,8 +7864,8 @@
     "id": "liaofan-sentence-24-5",
     "section_id": "liaofan-section-24",
     "sentence_no": 5,
-    "text": "汝今扩充德性，力行善事，多积阴德；此自己所作之福也，安得而不受享乎？",
-    "pinyin": "rǔ jīn kuò chōng dé xìng， lì xíng shàn shì， duō jī yīn dé； cǐ zì jǐ suǒ zuò zhī fú yě， ān dé ér bù shòu xiǎng hū？",
+    "text": "汝今扩充德性，力行善事，多积阴德；此自己所作之福也，安得而不受享乎？”",
+    "pinyin": "rǔ jīn kuò chōng dé xìng， lì xíng shàn shì， duō jī yīn dé； cǐ zì jǐ suǒ zuò zhī fú yě， ān dé ér bù shòu xiǎng hū？”",
     "tokens": [
       {
         "id": "24-5-1",
@@ -8015,7 +8015,7 @@
         "id": "24-5-29",
         "hanzi": "乎",
         "pinyin": "hū",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -8189,8 +8189,8 @@
     "id": "liaofan-sentence-25-3",
     "section_id": "liaofan-section-25",
     "sentence_no": 3,
-    "text": "开章第一义，便说：“积善之家，必有余庆。”",
-    "pinyin": "kāi zhāng dì yī yì， biàn shuō：“ jī shàn zhī jiā， bì yǒu yú qìng。”",
+    "text": "开章第一义，便说：‘积善之家，必有余庆。’",
+    "pinyin": "kāi zhāng dì yī yì， biàn shuō：‘ jī shàn zhī jiā， bì yǒu yú qìng。’",
     "tokens": [
       {
         "id": "25-3-1",
@@ -8227,7 +8227,7 @@
         "id": "25-3-7",
         "hanzi": "说",
         "pinyin": "shuō",
-        "punctuation": "：“"
+        "punctuation": "：‘"
       },
       {
         "id": "25-3-8",
@@ -8269,7 +8269,7 @@
         "id": "25-3-15",
         "hanzi": "庆",
         "pinyin": "qìng",
-        "punctuation": "。”"
+        "punctuation": "。’"
       }
     ],
     "pinyin_verified": false,
@@ -8795,8 +8795,8 @@
     "id": "liaofan-sentence-28-1",
     "section_id": "liaofan-section-28",
     "sentence_no": 1,
-    "text": "语余曰：“符箓家有云：“不会书符，被鬼神笑；此有秘传，只是不动念也。”",
-    "pinyin": "yù yú yuē：“ fú lù jiā yǒu yún：“ bú huì shū fú， bèi guǐ shén xiào； cǐ yǒu mì chuán， zhǐ shì bù dòng niàn yě。”",
+    "text": "语余曰：“符箓家有云：‘不会书符，被鬼神笑；此有秘传，只是不动念也。’",
+    "pinyin": "yù yú yuē：“ fú lù jiā yǒu yún：‘ bú huì shū fú， bèi guǐ shén xiào； cǐ yǒu mì chuán， zhǐ shì bù dòng niàn yě。’",
     "tokens": [
       {
         "id": "28-1-1",
@@ -8843,7 +8843,7 @@
         "id": "28-1-8",
         "hanzi": "云",
         "pinyin": "yún",
-        "punctuation": "：“"
+        "punctuation": "：‘"
       },
       {
         "id": "28-1-9",
@@ -8937,7 +8937,7 @@
         "id": "28-1-26",
         "hanzi": "也",
         "pinyin": "yě",
-        "punctuation": "。”"
+        "punctuation": "。’"
       }
     ],
     "pinyin_verified": false,
@@ -9244,8 +9244,8 @@
     "id": "liaofan-sentence-28-5",
     "section_id": "liaofan-section-28",
     "sentence_no": 5,
-    "text": "凡祈天立命，都要从无思无虑处感格。",
-    "pinyin": "fán qí tiān lì mìng， dōu yào cóng wú sī wú lǜ chù gǎn gé。",
+    "text": "凡祈天立命，都要从无思无虑处感格。”",
+    "pinyin": "fán qí tiān lì mìng， dōu yào cóng wú sī wú lǜ chù gǎn gé。”",
     "tokens": [
       {
         "id": "28-5-1",
@@ -9322,7 +9322,7 @@
         "id": "28-5-15",
         "hanzi": "格",
         "pinyin": "gé",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -9338,8 +9338,8 @@
     "id": "liaofan-sentence-29-1",
     "section_id": "liaofan-section-29",
     "sentence_no": 1,
-    "text": "“孟子论立命之学，而曰：“夭寿不贰。”",
-    "pinyin": "mèng zi lùn lì mìng zhī xué， ér yuē：“ yāo shòu bù èr。”",
+    "text": "“孟子论立命之学，而曰：‘夭寿不贰。’",
+    "pinyin": "“ mèng zi lùn lì mìng zhī xué， ér yuē：‘ yāo shòu bù èr。’",
     "tokens": [
       {
         "id": "29-1-1",
@@ -9390,7 +9390,7 @@
         "id": "29-1-10",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "：“"
+        "punctuation": "：‘"
       },
       {
         "id": "29-1-11",
@@ -9411,7 +9411,7 @@
         "id": "29-1-14",
         "hanzi": "贰",
         "pinyin": "èr",
-        "punctuation": "。”"
+        "punctuation": "。’"
       }
     ],
     "pinyin_verified": false,
@@ -9802,8 +9802,8 @@
     "id": "liaofan-sentence-29-6",
     "section_id": "liaofan-section-29",
     "sentence_no": 6,
-    "text": "人生世间，惟死生为重，曰夭寿，则一切顺逆皆该之矣。",
-    "pinyin": "rén shēng shì jiān， wéi sǐ shēng wèi zhòng， yuē yāo shòu， zé yī qiè shùn nì jiē gāi zhī yǐ。",
+    "text": "人生世间，惟死生为重，曰夭寿，则一切顺逆皆该之矣。”",
+    "pinyin": "rén shēng shì jiān， wéi sǐ shēng wèi zhòng， yuē yāo shòu， zé yī qiè shùn nì jiē gāi zhī yǐ。”",
     "tokens": [
       {
         "id": "29-6-1",
@@ -9912,7 +9912,7 @@
         "id": "29-6-21",
         "hanzi": "矣",
         "pinyin": "yǐ",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -10016,20 +10016,20 @@
     "id": "liaofan-sentence-30-2",
     "section_id": "liaofan-section-30",
     "sentence_no": 2,
-    "text": "曰“修”，则身有过恶，皆当治而去之；曰“俟”，则一毫觊觎，一毫将迎，皆当斩绝之矣。",
-    "pinyin": "yuē“ xiū”， zé shēn yǒu guò è， jiē dāng zhì ér qù zhī； yuē“ qí”， zé yī háo jì yú， yī háo jiāng yíng， jiē dāng zhǎn jué zhī yǐ。",
+    "text": "曰‘修’，则身有过恶，皆当治而去之；曰‘俟’，则一毫觊觎，一毫将迎，皆当斩绝之矣。",
+    "pinyin": "yuē‘ xiū’， zé shēn yǒu guò è， jiē dāng zhì ér qù zhī； yuē‘ qí’， zé yī háo jì yú， yī háo jiāng yíng， jiē dāng zhǎn jué zhī yǐ。",
     "tokens": [
       {
         "id": "30-2-1",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "“"
+        "punctuation": "‘"
       },
       {
         "id": "30-2-2",
         "hanzi": "修",
         "pinyin": "xiū",
-        "punctuation": "”，"
+        "punctuation": "’，"
       },
       {
         "id": "30-2-3",
@@ -10092,13 +10092,13 @@
         "id": "30-2-14",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "“"
+        "punctuation": "‘"
       },
       {
         "id": "30-2-15",
         "hanzi": "俟",
         "pinyin": "qí",
-        "punctuation": "”，"
+        "punctuation": "’，"
       },
       {
         "id": "30-2-16",
@@ -10192,8 +10192,8 @@
     "id": "liaofan-sentence-30-3",
     "section_id": "liaofan-section-30",
     "sentence_no": 3,
-    "text": "到此地位，直造先天之境，即此便是实学。",
-    "pinyin": "dào cǐ dì wèi， zhí zào xiān tiān zhī jìng， jí cǐ biàn shì shí xué。",
+    "text": "到此地位，直造先天之境，即此便是实学。”",
+    "pinyin": "dào cǐ dì wèi， zhí zào xiān tiān zhī jìng， jí cǐ biàn shì shí xué。”",
     "tokens": [
       {
         "id": "30-3-1",
@@ -10276,7 +10276,7 @@
         "id": "30-3-16",
         "hanzi": "学",
         "pinyin": "xué",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -25701,8 +25701,8 @@
     "id": "liaofan-sentence-72-4",
     "section_id": "liaofan-section-72",
     "sentence_no": 4,
-    "text": "自惩叩首曰：““上失其道，民散久矣。",
-    "pinyin": "zì chéng kòu shǒu yuē：““ shàng shī qí dào， mín sàn jiǔ yǐ。",
+    "text": "自惩叩首曰：“‘上失其道，民散久矣。",
+    "pinyin": "zì chéng kòu shǒu yuē：“‘ shàng shī qí dào， mín sàn jiǔ yǐ。",
     "tokens": [
       {
         "id": "72-4-1",
@@ -25728,7 +25728,7 @@
         "id": "72-4-5",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "：““"
+        "punctuation": "：“‘"
       },
       {
         "id": "72-4-6",
@@ -25786,8 +25786,8 @@
     "id": "liaofan-sentence-72-5",
     "section_id": "liaofan-section-72",
     "sentence_no": 5,
-    "text": "如得其情，哀矜勿喜。”",
-    "pinyin": "rú dé qí qíng， āi jīn wù xǐ。”",
+    "text": "如得其情，哀矜勿喜。’",
+    "pinyin": "rú dé qí qíng， āi jīn wù xǐ。’",
     "tokens": [
       {
         "id": "72-5-1",
@@ -25829,7 +25829,7 @@
         "id": "72-5-8",
         "hanzi": "喜",
         "pinyin": "xǐ",
-        "punctuation": "。”"
+        "punctuation": "。’"
       }
     ],
     "pinyin_verified": false,
@@ -29331,8 +29331,8 @@
     "id": "liaofan-sentence-78-1",
     "section_id": "liaofan-section-78",
     "sentence_no": 1,
-    "text": "公又闻鬼语曰：“我当得代，奈此秀才坏吾事”。",
-    "pinyin": "gōng yòu wén guǐ yǔ yuē：“ wǒ dāng dé dài， nài cǐ xiù cái huài wú shì”。",
+    "text": "公又闻鬼语曰：“我当得代，奈此秀才坏吾事。”",
+    "pinyin": "gōng yòu wén guǐ yǔ yuē：“ wǒ dāng dé dài， nài cǐ xiù cái huài wú shì。”",
     "tokens": [
       {
         "id": "78-1-1",
@@ -29420,7 +29420,7 @@
         "id": "78-1-17",
         "hanzi": "事",
         "pinyin": "shì",
-        "punctuation": "”。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -31228,8 +31228,8 @@
     "id": "liaofan-sentence-80-6",
     "section_id": "liaofan-section-80",
     "sentence_no": 6,
-    "text": "公复禀曰：辇毂之下，尚多冤民，四海之广，兆民之众，岂无枉者？",
-    "pinyin": "gōng fù bǐng yuē： niǎn gǔ zhī xià， shàng duō yuān mín， sì hǎi zhī guǎng， zhào mín zhī zhòng， qǐ wú wǎng zhě？",
+    "text": "公复禀曰：“辇毂之下，尚多冤民，四海之广，兆民之众，岂无枉者？",
+    "pinyin": "gōng fù bǐng yuē：“ niǎn gǔ zhī xià， shàng duō yuān mín， sì hǎi zhī guǎng， zhào mín zhī zhòng， qǐ wú wǎng zhě？",
     "tokens": [
       {
         "id": "80-6-1",
@@ -31250,7 +31250,7 @@
         "id": "80-6-4",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "80-6-5",
@@ -31371,8 +31371,8 @@
     "id": "liaofan-sentence-80-7",
     "section_id": "liaofan-section-80",
     "sentence_no": 7,
-    "text": "宜五年差一减刑官，核实而平反之。",
-    "pinyin": "yí wǔ nián chà yī jiǎn xíng guān， hé shí ér píng fǎn zhī。",
+    "text": "宜五年差一减刑官，核实而平反之。”",
+    "pinyin": "yí wǔ nián chà yī jiǎn xíng guān， hé shí ér píng fǎn zhī。”",
     "tokens": [
       {
         "id": "80-7-1",
@@ -31444,7 +31444,7 @@
         "id": "80-7-14",
         "hanzi": "之",
         "pinyin": "zhī",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -31514,8 +31514,8 @@
     "id": "liaofan-sentence-80-9",
     "section_id": "liaofan-section-80",
     "sentence_no": 9,
-    "text": "时公亦差减刑之列，梦一神告之曰：汝命无子，今减刑之议，深合天心，上帝赐汝三子，皆衣紫腰金。",
-    "pinyin": "shí gōng yì chà jiǎn xíng zhī liè， mèng yī shén gào zhī yuē： rǔ mìng wú zi， jīn jiǎn xíng zhī yì， shēn hé tiān xīn， shàng dì cì rǔ sān zi， jiē yī zǐ yāo jīn。",
+    "text": "时公亦差减刑之列，梦一神告之曰：“汝命无子，今减刑之议，深合天心，上帝赐汝三子，皆衣紫腰金。”",
+    "pinyin": "shí gōng yì chà jiǎn xíng zhī liè， mèng yī shén gào zhī yuē：“ rǔ mìng wú zi， jīn jiǎn xíng zhī yì， shēn hé tiān xīn， shàng dì cì rǔ sān zi， jiē yī zǐ yāo jīn。”",
     "tokens": [
       {
         "id": "80-9-1",
@@ -31587,7 +31587,7 @@
         "id": "80-9-14",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "80-9-15",
@@ -31712,7 +31712,7 @@
         "id": "80-9-38",
         "hanzi": "金",
         "pinyin": "jīn",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -32473,8 +32473,8 @@
     "id": "liaofan-sentence-81-3",
     "section_id": "liaofan-section-81",
     "sentence_no": 3,
-    "text": "凭曰：但得圣像无恙，吾虽裸裎何伤？",
-    "pinyin": "píng yuē： dàn dé shèng xiàng wú yàng， wú suī luǒ chéng hé shāng？",
+    "text": "凭曰：“但得圣像无恙，吾虽裸裎何伤？”",
+    "pinyin": "píng yuē：“ dàn dé shèng xiàng wú yàng， wú suī luǒ chéng hé shāng？”",
     "tokens": [
       {
         "id": "81-3-1",
@@ -32485,7 +32485,7 @@
         "id": "81-3-2",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "81-3-3",
@@ -32547,7 +32547,7 @@
         "id": "81-3-14",
         "hanzi": "伤",
         "pinyin": "shāng",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -32563,8 +32563,8 @@
     "id": "liaofan-sentence-81-4",
     "section_id": "liaofan-section-81",
     "sentence_no": 4,
-    "text": "僧垂泪曰：舍银及衣布，犹非难事。",
-    "pinyin": "sēng chuí lèi yuē： shě yín jí yī bù， yóu fēi nàn shì。",
+    "text": "僧垂泪曰：“舍银及衣布，犹非难事。",
+    "pinyin": "sēng chuí lèi yuē：“ shě yín jí yī bù， yóu fēi nàn shì。",
     "tokens": [
       {
         "id": "81-4-1",
@@ -32585,7 +32585,7 @@
         "id": "81-4-4",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "81-4-5",
@@ -32648,8 +32648,8 @@
     "id": "liaofan-sentence-81-5",
     "section_id": "liaofan-section-81",
     "sentence_no": 5,
-    "text": "只此一点心，如何易得。",
-    "pinyin": "zhī cǐ yì diǎn xīn， rú hé yì dé。",
+    "text": "只此一点心，如何易得。”",
+    "pinyin": "zhī cǐ yì diǎn xīn， rú hé yì dé。”",
     "tokens": [
       {
         "id": "81-5-1",
@@ -32696,7 +32696,7 @@
         "id": "81-5-9",
         "hanzi": "得",
         "pinyin": "dé",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -32787,8 +32787,8 @@
     "id": "liaofan-sentence-81-7",
     "section_id": "liaofan-section-81",
     "sentence_no": 7,
-    "text": "公梦伽蓝来谢曰：汝子当享世禄矣。",
-    "pinyin": "gōng mèng qié lán lái xiè yuē： rǔ zi dāng xiǎng shì lù yǐ。",
+    "text": "公梦伽蓝来谢曰：“汝子当享世禄矣。”",
+    "pinyin": "gōng mèng qié lán lái xiè yuē：“ rǔ zi dāng xiǎng shì lù yǐ。”",
     "tokens": [
       {
         "id": "81-7-1",
@@ -32824,7 +32824,7 @@
         "id": "81-7-7",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "81-7-8",
@@ -32860,7 +32860,7 @@
         "id": "81-7-14",
         "hanzi": "矣",
         "pinyin": "yǐ",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -33099,8 +33099,8 @@
     "id": "liaofan-sentence-82-2",
     "section_id": "liaofan-section-82",
     "sentence_no": 2,
-    "text": "囚语其妻曰：支公嘉意，愧无以报，明日延之下乡，汝以身事之，彼或肯用意，则我可生也。",
-    "pinyin": "qiú yǔ qí qī yuē： zhī gōng jiā yì， kuì wú yǐ bào， míng rì yán zhī xià xiāng， rǔ yǐ shēn shì zhī， bǐ huò kěn yòng yì， zé wǒ kě shēng yě。",
+    "text": "囚语其妻曰：“支公嘉意，愧无以报，明日延之下乡，汝以身事之，彼或肯用意，则我可生也。”",
+    "pinyin": "qiú yǔ qí qī yuē：“ zhī gōng jiā yì， kuì wú yǐ bào， míng rì yán zhī xià xiāng， rǔ yǐ shēn shì zhī， bǐ huò kěn yòng yì， zé wǒ kě shēng yě。”",
     "tokens": [
       {
         "id": "82-2-1",
@@ -33126,7 +33126,7 @@
         "id": "82-2-5",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "82-2-6",
@@ -33277,7 +33277,7 @@
         "id": "82-2-34",
         "hanzi": "也",
         "pinyin": "yě",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -33490,8 +33490,8 @@
     "id": "liaofan-sentence-82-6",
     "section_id": "liaofan-section-82",
     "sentence_no": 6,
-    "text": "囚出狱，夫妻登门叩谢曰：公如此厚德，晚世所稀，今无子，吾有弱女，送为箕帚妾，此则礼之可通者。",
-    "pinyin": "qiú chū yù， fū qī dēng mén kòu xiè yuē： gōng rú cǐ hòu dé， wǎn shì suǒ xī， jīn wú zi， wú yǒu ruò nǚ， sòng wèi jī zhǒu qiè， cǐ zé lǐ zhī kě tōng zhě。",
+    "text": "囚出狱，夫妻登门叩谢曰：“公如此厚德，晚世所稀，今无子，吾有弱女，送为箕帚妾，此则礼之可通者。”",
+    "pinyin": "qiú chū yù， fū qī dēng mén kòu xiè yuē：“ gōng rú cǐ hòu dé， wǎn shì suǒ xī， jīn wú zi， wú yǒu ruò nǚ， sòng wèi jī zhǒu qiè， cǐ zé lǐ zhī kě tōng zhě。”",
     "tokens": [
       {
         "id": "82-6-1",
@@ -33543,7 +33543,7 @@
         "id": "82-6-10",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "82-6-11",
@@ -33689,7 +33689,7 @@
         "id": "82-6-38",
         "hanzi": "者",
         "pinyin": "zhě",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -34443,8 +34443,8 @@
     "id": "liaofan-sentence-84-2",
     "section_id": "liaofan-section-84",
     "sentence_no": 2,
-    "text": "昔有儒生数辈，谒中峰和尚，问曰：佛氏论善恶报应，如影随形。",
-    "pinyin": "xī yǒu rú shēng shù bèi， yè zhōng fēng hé shàng， wèn yuē： fú shì lùn shàn è bào yìng， rú yǐng suí xíng。",
+    "text": "昔有儒生数辈，谒中峰和尚，问曰：“佛氏论善恶报应，如影随形。",
+    "pinyin": "xī yǒu rú shēng shù bèi， yè zhōng fēng hé shàng， wèn yuē：“ fú shì lùn shàn è bào yìng， rú yǐng suí xíng。",
     "tokens": [
       {
         "id": "84-2-1",
@@ -34517,7 +34517,7 @@
         "id": "84-2-13",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "84-2-14",
@@ -34596,8 +34596,8 @@
     "id": "liaofan-sentence-84-3",
     "section_id": "liaofan-section-84",
     "sentence_no": 3,
-    "text": "今某人善，而子孙不兴；某人恶，而家门隆盛；佛说无稽矣。",
-    "pinyin": "jīn mǒu rén shàn， ér zǐ sūn bù xīng； mǒu rén è， ér jiā mén lóng shèng； fú shuō wú jī yǐ。",
+    "text": "今某人善，而子孙不兴；某人恶，而家门隆盛；佛说无稽矣。”",
+    "pinyin": "jīn mǒu rén shàn， ér zǐ sūn bù xīng； mǒu rén è， ér jiā mén lóng shèng； fú shuō wú jī yǐ。”",
     "tokens": [
       {
         "id": "84-3-1",
@@ -34712,7 +34712,7 @@
         "id": "84-3-22",
         "hanzi": "矣",
         "pinyin": "yǐ",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -34728,8 +34728,8 @@
     "id": "liaofan-sentence-84-4",
     "section_id": "liaofan-section-84",
     "sentence_no": 4,
-    "text": "中峰云：凡情未涤，正眼未开，认善为恶，指恶为善，往往有之。",
-    "pinyin": "zhōng fēng yún： fán qíng wèi dí， zhèng yǎn wèi kāi， rèn shàn wèi è， zhǐ è wèi shàn， wǎng wǎng yǒu zhī。",
+    "text": "中峰云：“凡情未涤，正眼未开，认善为恶，指恶为善，往往有之。",
+    "pinyin": "zhōng fēng yún：“ fán qíng wèi dí， zhèng yǎn wèi kāi， rèn shàn wèi è， zhǐ è wèi shàn， wǎng wǎng yǒu zhī。",
     "tokens": [
       {
         "id": "84-4-1",
@@ -34745,7 +34745,7 @@
         "id": "84-4-3",
         "hanzi": "云",
         "pinyin": "yún",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "84-4-4",
@@ -34866,8 +34866,8 @@
     "id": "liaofan-sentence-84-5",
     "section_id": "liaofan-section-84",
     "sentence_no": 5,
-    "text": "不憾己之是非颠倒，而反怨天之报应有差乎？",
-    "pinyin": "bù hàn jǐ zhī shì fēi diān dǎo， ér fǎn yuàn tiān zhī bào yìng yǒu chà hū？",
+    "text": "不憾己之是非颠倒，而反怨天之报应有差乎？”",
+    "pinyin": "bù hàn jǐ zhī shì fēi diān dǎo， ér fǎn yuàn tiān zhī bào yìng yǒu chà hū？”",
     "tokens": [
       {
         "id": "84-5-1",
@@ -34959,7 +34959,7 @@
         "id": "84-5-18",
         "hanzi": "乎",
         "pinyin": "hū",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -34975,8 +34975,8 @@
     "id": "liaofan-sentence-84-6",
     "section_id": "liaofan-section-84",
     "sentence_no": 6,
-    "text": "众曰：善恶何致相反？",
-    "pinyin": "zhòng yuē： shàn è hé zhì xiāng fǎn？",
+    "text": "众曰：“善恶何致相反？”",
+    "pinyin": "zhòng yuē：“ shàn è hé zhì xiāng fǎn？”",
     "tokens": [
       {
         "id": "84-6-1",
@@ -34987,7 +34987,7 @@
         "id": "84-6-2",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "84-6-3",
@@ -35018,7 +35018,7 @@
         "id": "84-6-8",
         "hanzi": "反",
         "pinyin": "fǎn",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -35181,8 +35181,8 @@
     "id": "liaofan-sentence-84-9",
     "section_id": "liaofan-section-84",
     "sentence_no": 9,
-    "text": "中峰云：未必然也。",
-    "pinyin": "zhōng fēng yún： wèi bì rán yě。",
+    "text": "中峰云：“未必然也。”",
+    "pinyin": "zhōng fēng yún：“ wèi bì rán yě。”",
     "tokens": [
       {
         "id": "84-9-1",
@@ -35198,7 +35198,7 @@
         "id": "84-9-3",
         "hanzi": "云",
         "pinyin": "yún",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "84-9-4",
@@ -35219,7 +35219,7 @@
         "id": "84-9-7",
         "hanzi": "也",
         "pinyin": "yě",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -35329,8 +35329,8 @@
     "id": "liaofan-sentence-84-11",
     "section_id": "liaofan-section-84",
     "sentence_no": 11,
-    "text": "中峰云：未必然也。",
-    "pinyin": "zhōng fēng yún： wèi bì rán yě。",
+    "text": "中峰云：“未必然也。”",
+    "pinyin": "zhōng fēng yún：“ wèi bì rán yě。”",
     "tokens": [
       {
         "id": "84-11-1",
@@ -35346,7 +35346,7 @@
         "id": "84-11-3",
         "hanzi": "云",
         "pinyin": "yún",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "84-11-4",
@@ -35367,7 +35367,7 @@
         "id": "84-11-7",
         "hanzi": "也",
         "pinyin": "yě",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -35495,8 +35495,8 @@
     "id": "liaofan-sentence-85-2",
     "section_id": "liaofan-section-85",
     "sentence_no": 2,
-    "text": "中峰告之曰：有益于人，是善；有益于己，是恶。",
-    "pinyin": "zhōng fēng gào zhī yuē： yǒu yì yú rén， shì shàn； yǒu yì yú jǐ， shì è。",
+    "text": "中峰告之曰：“有益于人，是善；有益于己，是恶。",
+    "pinyin": "zhōng fēng gào zhī yuē：“ yǒu yì yú rén， shì shàn； yǒu yì yú jǐ， shì è。",
     "tokens": [
       {
         "id": "85-2-1",
@@ -35522,7 +35522,7 @@
         "id": "85-2-5",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "85-2-6",
@@ -35877,8 +35877,8 @@
     "id": "liaofan-sentence-85-5",
     "section_id": "liaofan-section-85",
     "sentence_no": 5,
-    "text": "又根心者真，袭迹者假；又无为而为者真，有为而为者假；皆当自考。",
-    "pinyin": "yòu gēn xīn zhě zhēn， xí jì zhě jiǎ； yòu wú wéi ér wèi zhě zhēn， yǒu wéi ér wèi zhě jiǎ； jiē dāng zì kǎo。",
+    "text": "又根心者真，袭迹者假；又无为而为者真，有为而为者假；皆当自考。”",
+    "pinyin": "yòu gēn xīn zhě zhēn， xí jì zhě jiǎ； yòu wú wéi ér wèi zhě zhēn， yǒu wéi ér wèi zhě jiǎ； jiē dāng zì kǎo。”",
     "tokens": [
       {
         "id": "85-5-1",
@@ -36013,7 +36013,7 @@
         "id": "85-5-26",
         "hanzi": "考",
         "pinyin": "kǎo",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -37733,8 +37733,8 @@
     "id": "liaofan-sentence-88-3",
     "section_id": "liaofan-section-88",
     "sentence_no": 3,
-    "text": "孔子闻而恶之曰：赐失之矣。",
-    "pinyin": "kǒng zi wén ér è zhī yuē： cì shī zhī yǐ。",
+    "text": "孔子闻而恶之曰：“赐失之矣。",
+    "pinyin": "kǒng zi wén ér è zhī yuē：“ cì shī zhī yǐ。",
     "tokens": [
       {
         "id": "88-3-1",
@@ -37770,7 +37770,7 @@
         "id": "88-3-7",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "88-3-8",
@@ -38083,8 +38083,8 @@
     "id": "liaofan-sentence-88-6",
     "section_id": "liaofan-section-88",
     "sentence_no": 6,
-    "text": "自今以后，不复赎人于诸侯矣。",
-    "pinyin": "zì jīn yǐ hòu， bù fù shú rén yú zhū hóu yǐ。",
+    "text": "自今以后，不复赎人于诸侯矣。”",
+    "pinyin": "zì jīn yǐ hòu， bù fù shú rén yú zhū hóu yǐ。”",
     "tokens": [
       {
         "id": "88-6-1",
@@ -38146,7 +38146,7 @@
         "id": "88-6-12",
         "hanzi": "矣",
         "pinyin": "yǐ",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -38262,8 +38262,8 @@
     "id": "liaofan-sentence-89-2",
     "section_id": "liaofan-section-89",
     "sentence_no": 2,
-    "text": "孔子喜曰：自今鲁国多拯人于溺矣。",
-    "pinyin": "kǒng zi xǐ yuē： zì jīn lǔ guó duō zhěng rén yú nì yǐ。",
+    "text": "孔子喜曰：“自今鲁国多拯人于溺矣。”",
+    "pinyin": "kǒng zi xǐ yuē：“ zì jīn lǔ guó duō zhěng rén yú nì yǐ。”",
     "tokens": [
       {
         "id": "89-2-1",
@@ -38284,7 +38284,7 @@
         "id": "89-2-4",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "89-2-5",
@@ -38335,7 +38335,7 @@
         "id": "89-2-14",
         "hanzi": "矣",
         "pinyin": "yǐ",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -39229,8 +39229,8 @@
     "id": "liaofan-sentence-90-3",
     "section_id": "liaofan-section-90",
     "sentence_no": 3,
-    "text": "有一乡人，醉而詈之，吕公不动，谓其仆曰：醉者勿与较也。",
-    "pinyin": "yǒu yī xiāng rén， zuì ér lì zhī， lǚ gōng bù dòng， wèi qí pū yuē： zuì zhě wù yǔ jiào yě。",
+    "text": "有一乡人，醉而詈之，吕公不动，谓其仆曰：“醉者勿与较也。”",
+    "pinyin": "yǒu yī xiāng rén， zuì ér lì zhī， lǚ gōng bù dòng， wèi qí pū yuē：“ zuì zhě wù yǔ jiào yě。”",
     "tokens": [
       {
         "id": "90-3-1",
@@ -39314,7 +39314,7 @@
         "id": "90-3-16",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "90-3-17",
@@ -39345,7 +39345,7 @@
         "id": "90-3-22",
         "hanzi": "也",
         "pinyin": "yě",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -39463,8 +39463,8 @@
     "id": "liaofan-sentence-90-6",
     "section_id": "liaofan-section-90",
     "sentence_no": 6,
-    "text": "吕公始悔之曰：使当时稍与计较，送公家责治，可以小惩而大戒；吾当时只欲存心于厚，不谓养成其恶，以至于此。",
-    "pinyin": "lǚ gōng shǐ huǐ zhī yuē： shǐ dāng shí shāo yǔ jì jiào， sòng gōng jiā zé zhì， kě yǐ xiǎo chéng ér dà jiè； wú dāng shí zhǐ yù cún xīn yú hòu， bù wèi yǎng chéng qí è， yǐ zhì yú cǐ。",
+    "text": "吕公始悔之曰：“使当时稍与计较，送公家责治，可以小惩而大戒；吾当时只欲存心于厚，不谓养成其恶，以至于此。”",
+    "pinyin": "lǚ gōng shǐ huǐ zhī yuē：“ shǐ dāng shí shāo yǔ jì jiào， sòng gōng jiā zé zhì， kě yǐ xiǎo chéng ér dà jiè； wú dāng shí zhǐ yù cún xīn yú hòu， bù wèi yǎng chéng qí è， yǐ zhì yú cǐ。”",
     "tokens": [
       {
         "id": "90-6-1",
@@ -39495,7 +39495,7 @@
         "id": "90-6-6",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "90-6-7",
@@ -39691,7 +39691,7 @@
         "id": "90-6-44",
         "hanzi": "此",
         "pinyin": "cǐ",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -40353,8 +40353,8 @@
     "id": "liaofan-sentence-92-2",
     "section_id": "liaofan-section-92",
     "sentence_no": 2,
-    "text": "易曰：善不积，不足以成名，恶不积，不足以灭身。",
-    "pinyin": "yì yuē： shàn bù jī， bù zú yǐ chéng míng， è bù jī， bù zú yǐ miè shēn。",
+    "text": "易曰：“善不积，不足以成名，恶不积，不足以灭身。”",
+    "pinyin": "yì yuē：“ shàn bù jī， bù zú yǐ chéng míng， è bù jī， bù zú yǐ miè shēn。”",
     "tokens": [
       {
         "id": "92-2-1",
@@ -40365,7 +40365,7 @@
         "id": "92-2-2",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "92-2-3",
@@ -40449,7 +40449,7 @@
         "id": "92-2-18",
         "hanzi": "身",
         "pinyin": "shēn",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -40465,8 +40465,8 @@
     "id": "liaofan-sentence-92-3",
     "section_id": "liaofan-section-92",
     "sentence_no": 3,
-    "text": "书曰：商罪贯盈，如贮物于器。",
-    "pinyin": "shū yuē： shāng zuì guàn yíng， rú zhù wù yú qì。",
+    "text": "书曰：“商罪贯盈，如贮物于器。”",
+    "pinyin": "shū yuē：“ shāng zuì guàn yíng， rú zhù wù yú qì。”",
     "tokens": [
       {
         "id": "92-3-1",
@@ -40477,7 +40477,7 @@
         "id": "92-3-2",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "92-3-3",
@@ -40524,7 +40524,7 @@
         "id": "92-3-11",
         "hanzi": "器",
         "pinyin": "qì",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -40960,8 +40960,8 @@
     "id": "liaofan-sentence-93-2",
     "section_id": "liaofan-section-93",
     "sentence_no": 2,
-    "text": "因问曰：吾前施钱二文，师亲为忏悔，今施数千金，而师不回向，何也？",
-    "pinyin": "yīn wèn yuē： wú qián shī qián èr wén， shī qīn wéi chàn huǐ， jīn shī shù qiān jīn， ér shī bù huí xiàng， hé yě？",
+    "text": "因问曰：“吾前施钱二文，师亲为忏悔，今施数千金，而师不回向，何也？”",
+    "pinyin": "yīn wèn yuē：“ wú qián shī qián èr wén， shī qīn wéi chàn huǐ， jīn shī shù qiān jīn， ér shī bù huí xiàng， hé yě？”",
     "tokens": [
       {
         "id": "93-2-1",
@@ -40977,7 +40977,7 @@
         "id": "93-2-3",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "93-2-4",
@@ -41102,7 +41102,7 @@
         "id": "93-2-26",
         "hanzi": "也",
         "pinyin": "yě",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -41124,14 +41124,14 @@
     "id": "liaofan-sentence-93-3",
     "section_id": "liaofan-section-93",
     "sentence_no": 3,
-    "text": "曰：前者物虽薄，而施心甚真，非老僧亲忏，不足报德；今物虽厚，而施心不若前日之切，令人代忏足矣。",
-    "pinyin": "yuē： qián zhě wù suī báo， ér shī xīn shèn zhēn， fēi lǎo sēng qīn chàn， bù zú bào dé； jīn wù suī hòu， ér shī xīn bù ruò qián rì zhī qiè， lìng rén dài chàn zú yǐ。",
+    "text": "曰：“前者物虽薄，而施心甚真，非老僧亲忏，不足报德；今物虽厚，而施心不若前日之切，令人代忏足矣。”",
+    "pinyin": "yuē：“ qián zhě wù suī báo， ér shī xīn shèn zhēn， fēi lǎo sēng qīn chàn， bù zú bào dé； jīn wù suī hòu， ér shī xīn bù ruò qián rì zhī qiè， lìng rén dài chàn zú yǐ。”",
     "tokens": [
       {
         "id": "93-3-1",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "93-3-2",
@@ -41328,7 +41328,7 @@
         "id": "93-3-39",
         "hanzi": "矣",
         "pinyin": "yǐ",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -41513,8 +41513,8 @@
     "id": "liaofan-sentence-93-6",
     "section_id": "liaofan-section-93",
     "sentence_no": 6,
-    "text": "吕问曰：终变否？",
-    "pinyin": "lǚ wèn yuē： zhōng biàn fǒu？",
+    "text": "吕问曰：“终变否？”",
+    "pinyin": "lǚ wèn yuē：“ zhōng biàn fǒu？”",
     "tokens": [
       {
         "id": "93-6-1",
@@ -41530,7 +41530,7 @@
         "id": "93-6-3",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "93-6-4",
@@ -41546,7 +41546,7 @@
         "id": "93-6-6",
         "hanzi": "否",
         "pinyin": "fǒu",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -41562,14 +41562,14 @@
     "id": "liaofan-sentence-93-7",
     "section_id": "liaofan-section-93",
     "sentence_no": 7,
-    "text": "曰：五百年后，当复本质。",
-    "pinyin": "yuē： wǔ bǎi nián hòu， dāng fù běn zhì。",
+    "text": "曰：“五百年后，当复本质。”",
+    "pinyin": "yuē：“ wǔ bǎi nián hòu， dāng fù běn zhì。”",
     "tokens": [
       {
         "id": "93-7-1",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "93-7-2",
@@ -41611,7 +41611,7 @@
         "id": "93-7-9",
         "hanzi": "质",
         "pinyin": "zhì",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -41627,8 +41627,8 @@
     "id": "liaofan-sentence-93-8",
     "section_id": "liaofan-section-93",
     "sentence_no": 8,
-    "text": "吕曰：如此则害五百年后人矣，吾不愿为也。",
-    "pinyin": "lǚ yuē： rú cǐ zé hài wǔ bǎi nián hòu rén yǐ， wú bù yuàn wèi yě。",
+    "text": "吕曰：“如此则害五百年后人矣，吾不愿为也。”",
+    "pinyin": "lǚ yuē：“ rú cǐ zé hài wǔ bǎi nián hòu rén yǐ， wú bù yuàn wèi yě。”",
     "tokens": [
       {
         "id": "93-8-1",
@@ -41639,7 +41639,7 @@
         "id": "93-8-2",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "93-8-3",
@@ -41716,7 +41716,7 @@
         "id": "93-8-17",
         "hanzi": "也",
         "pinyin": "yě",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -41732,14 +41732,14 @@
     "id": "liaofan-sentence-93-9",
     "section_id": "liaofan-section-93",
     "sentence_no": 9,
-    "text": "曰：修仙要积三千功行，汝此一言，三千功行已满矣。",
-    "pinyin": "yuē： xiū xiān yào jī sān qiān gōng xíng， rǔ cǐ yī yán， sān qiān gōng xíng yǐ mǎn yǐ。",
+    "text": "曰：“修仙要积三千功行，汝此一言，三千功行已满矣。”",
+    "pinyin": "yuē：“ xiū xiān yào jī sān qiān gōng xíng， rǔ cǐ yī yán， sān qiān gōng xíng yǐ mǎn yǐ。”",
     "tokens": [
       {
         "id": "93-9-1",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "93-9-2",
@@ -41837,7 +41837,7 @@
         "id": "93-9-20",
         "hanzi": "矣",
         "pinyin": "yǐ",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -42849,8 +42849,8 @@
     "id": "liaofan-sentence-95-4",
     "section_id": "liaofan-section-95",
     "sentence_no": 4,
-    "text": "仲达曰：某年未四十，安得过恶如是多乎？",
-    "pinyin": "zhòng dá yuē： mǒu nián wèi sì shí， ān dé guò è rú shì duō hū？",
+    "text": "仲达曰：“某年未四十，安得过恶如是多乎？”",
+    "pinyin": "zhòng dá yuē：“ mǒu nián wèi sì shí， ān dé guò è rú shì duō hū？”",
     "tokens": [
       {
         "id": "95-4-1",
@@ -42866,7 +42866,7 @@
         "id": "95-4-3",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "95-4-4",
@@ -42933,7 +42933,7 @@
         "id": "95-4-16",
         "hanzi": "乎",
         "pinyin": "hū",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -42949,14 +42949,14 @@
     "id": "liaofan-sentence-95-5",
     "section_id": "liaofan-section-95",
     "sentence_no": 5,
-    "text": "曰：一念不正即是，不待犯也。",
-    "pinyin": "yuē： yī niàn bù zhèng jí shì， bù dài fàn yě。",
+    "text": "曰：“一念不正即是，不待犯也。”",
+    "pinyin": "yuē：“ yī niàn bù zhèng jí shì， bù dài fàn yě。”",
     "tokens": [
       {
         "id": "95-5-1",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "95-5-2",
@@ -43008,7 +43008,7 @@
         "id": "95-5-11",
         "hanzi": "也",
         "pinyin": "yě",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -43082,14 +43082,14 @@
     "id": "liaofan-sentence-95-7",
     "section_id": "liaofan-section-95",
     "sentence_no": 7,
-    "text": "曰：朝廷尝兴大工，修三山石桥，君上疏谏之，此疏稿也。",
-    "pinyin": "yuē： cháo tíng cháng xīng dà gōng， xiū sān shān shí qiáo， jūn shàng shū jiàn zhī， cǐ shū gǎo yě。",
+    "text": "曰：“朝廷尝兴大工，修三山石桥，君上疏谏之，此疏稿也。”",
+    "pinyin": "yuē：“ cháo tíng cháng xīng dà gōng， xiū sān shān shí qiáo， jūn shàng shū jiàn zhī， cǐ shū gǎo yě。”",
     "tokens": [
       {
         "id": "95-7-1",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "95-7-2",
@@ -43193,7 +43193,7 @@
         "id": "95-7-21",
         "hanzi": "也",
         "pinyin": "yě",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -43209,8 +43209,8 @@
     "id": "liaofan-sentence-95-8",
     "section_id": "liaofan-section-95",
     "sentence_no": 8,
-    "text": "仲达曰：某虽言，朝廷不从，于事无补，而能有如是之力。",
-    "pinyin": "zhòng dá yuē： mǒu suī yán， cháo tíng bù cóng， yú shì wú bǔ， ér néng yǒu rú shì zhī lì。",
+    "text": "仲达曰：“某虽言，朝廷不从，于事无补，而能有如是之力。”",
+    "pinyin": "zhòng dá yuē：“ mǒu suī yán， cháo tíng bù cóng， yú shì wú bǔ， ér néng yǒu rú shì zhī lì。”",
     "tokens": [
       {
         "id": "95-8-1",
@@ -43226,7 +43226,7 @@
         "id": "95-8-3",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "95-8-4",
@@ -43320,7 +43320,7 @@
         "id": "95-8-21",
         "hanzi": "力",
         "pinyin": "lì",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -43336,14 +43336,14 @@
     "id": "liaofan-sentence-95-9",
     "section_id": "liaofan-section-95",
     "sentence_no": 9,
-    "text": "曰：朝廷虽不从，君之一念，已在万民；向使听从，善力更大矣。",
-    "pinyin": "yuē： cháo tíng suī bù cóng， jūn zhī yī niàn， yǐ zài wàn mín； xiàng shǐ tīng cóng， shàn lì gèng dà yǐ。",
+    "text": "曰：“朝廷虽不从，君之一念，已在万民；向使听从，善力更大矣。”",
+    "pinyin": "yuē：“ cháo tíng suī bù cóng， jūn zhī yī niàn， yǐ zài wàn mín； xiàng shǐ tīng cóng， shàn lì gèng dà yǐ。”",
     "tokens": [
       {
         "id": "95-9-1",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "95-9-2",
@@ -43458,7 +43458,7 @@
         "id": "95-9-23",
         "hanzi": "矣",
         "pinyin": "yǐ",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -46470,8 +46470,8 @@
     "id": "liaofan-sentence-100-3",
     "section_id": "liaofan-section-100",
     "sentence_no": 3,
-    "text": "故曰：君子所以异于人者，以其存心也。",
-    "pinyin": "gù yuē： jūn zǐ suǒ yǐ yì yú rén zhě， yǐ qí cún xīn yě。",
+    "text": "故曰：“君子所以异于人者，以其存心也。”",
+    "pinyin": "gù yuē：“ jūn zǐ suǒ yǐ yì yú rén zhě， yǐ qí cún xīn yě。”",
     "tokens": [
       {
         "id": "100-3-1",
@@ -46482,7 +46482,7 @@
         "id": "100-3-2",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "100-3-3",
@@ -46549,7 +46549,7 @@
         "id": "100-3-15",
         "hanzi": "也",
         "pinyin": "yě",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -48445,8 +48445,8 @@
     "id": "liaofan-sentence-103-6",
     "section_id": "liaofan-section-103",
     "sentence_no": 6,
-    "text": "韩愈云：一时劝人以口，百世劝人以书。",
-    "pinyin": "hán yù yún： yī shí quàn rén yǐ kǒu， bǎi shì quàn rén yǐ shū。",
+    "text": "韩愈云：“一时劝人以口，百世劝人以书。”",
+    "pinyin": "hán yù yún：“ yī shí quàn rén yǐ kǒu， bǎi shì quàn rén yǐ shū。”",
     "tokens": [
       {
         "id": "103-6-1",
@@ -48462,7 +48462,7 @@
         "id": "103-6-3",
         "hanzi": "云",
         "pinyin": "yún",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "103-6-4",
@@ -48524,7 +48524,7 @@
         "id": "103-6-15",
         "hanzi": "书",
         "pinyin": "shū",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -49020,8 +49020,8 @@
     "id": "liaofan-sentence-104-5",
     "section_id": "liaofan-section-104",
     "sentence_no": 5,
-    "text": "崔子曰：惠不在大，赴人之急可也。",
-    "pinyin": "cuī zi yuē： huì bù zài dà， fù rén zhī jí kě yě。",
+    "text": "崔子曰：“惠不在大，赴人之急可也。”",
+    "pinyin": "cuī zi yuē：“ huì bù zài dà， fù rén zhī jí kě yě。”",
     "tokens": [
       {
         "id": "104-5-1",
@@ -49037,7 +49037,7 @@
         "id": "104-5-3",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "104-5-4",
@@ -49089,7 +49089,7 @@
         "id": "104-5-13",
         "hanzi": "也",
         "pinyin": "yě",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -52583,8 +52583,8 @@
     "id": "liaofan-sentence-110-6",
     "section_id": "liaofan-section-110",
     "sentence_no": 6,
-    "text": "古诗云：爱鼠常留饭，怜蛾不点灯。",
-    "pinyin": "gǔ shī yún： ài shǔ cháng liú fàn， lián é bù diǎn dēng。",
+    "text": "古诗云：“爱鼠常留饭，怜蛾不点灯。”",
+    "pinyin": "gǔ shī yún：“ ài shǔ cháng liú fàn， lián é bù diǎn dēng。”",
     "tokens": [
       {
         "id": "110-6-1",
@@ -52600,7 +52600,7 @@
         "id": "110-6-3",
         "hanzi": "云",
         "pinyin": "yún",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "110-6-4",
@@ -52652,7 +52652,7 @@
         "id": "110-6-13",
         "hanzi": "灯",
         "pinyin": "dēng",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -52837,8 +52837,8 @@
     "id": "liaofan-sentence-112-1",
     "section_id": "liaofan-section-112",
     "sentence_no": 1,
-    "text": "易曰：天道亏盈而益谦；地道变盈而流谦；鬼神害盈而福谦；人道恶盈而好谦。",
-    "pinyin": "yì yuē： tiān dào kuī yíng ér yì qiān； dì dào biàn yíng ér liú qiān； guǐ shén hài yíng ér fú qiān； rén dào wù yíng ér hào qiān。",
+    "text": "易曰：“天道亏盈而益谦；地道变盈而流谦；鬼神害盈而福谦；人道恶盈而好谦。”",
+    "pinyin": "yì yuē：“ tiān dào kuī yíng ér yì qiān； dì dào biàn yíng ér liú qiān； guǐ shén hài yíng ér fú qiān； rén dào wù yíng ér hào qiān。”",
     "tokens": [
       {
         "id": "112-1-1",
@@ -52849,7 +52849,7 @@
         "id": "112-1-2",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "112-1-3",
@@ -52993,7 +52993,7 @@
         "id": "112-1-30",
         "hanzi": "谦",
         "pinyin": "qiān",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -53078,8 +53078,8 @@
     "id": "liaofan-sentence-112-3",
     "section_id": "liaofan-section-112",
     "sentence_no": 3,
-    "text": "书曰：满招损，谦受益。",
-    "pinyin": "shū yuē： mǎn zhāo sǔn， qiān shòu yì。",
+    "text": "书曰：“满招损，谦受益。”",
+    "pinyin": "shū yuē：“ mǎn zhāo sǔn， qiān shòu yì。”",
     "tokens": [
       {
         "id": "112-3-1",
@@ -53090,7 +53090,7 @@
         "id": "112-3-2",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "112-3-3",
@@ -53122,7 +53122,7 @@
         "id": "112-3-8",
         "hanzi": "益",
         "pinyin": "yì",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -53405,8 +53405,8 @@
     "id": "liaofan-sentence-113-2",
     "section_id": "liaofan-section-113",
     "sentence_no": 2,
-    "text": "予告费锦坡曰：此兄今年必第。",
-    "pinyin": "yǔ gào fèi jǐn pō yuē： cǐ xiōng jīn nián bì dì。",
+    "text": "予告费锦坡曰：“此兄今年必第。”",
+    "pinyin": "yǔ gào fèi jǐn pō yuē：“ cǐ xiōng jīn nián bì dì。”",
     "tokens": [
       {
         "id": "113-2-1",
@@ -53437,7 +53437,7 @@
         "id": "113-2-6",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "113-2-7",
@@ -53468,7 +53468,7 @@
         "id": "113-2-12",
         "hanzi": "第",
         "pinyin": "dì",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -53484,8 +53484,8 @@
     "id": "liaofan-sentence-113-3",
     "section_id": "liaofan-section-113",
     "sentence_no": 3,
-    "text": "费曰：何以见之？",
-    "pinyin": "fèi yuē： hé yǐ jiàn zhī？",
+    "text": "费曰：“何以见之？”",
+    "pinyin": "fèi yuē：“ hé yǐ jiàn zhī？”",
     "tokens": [
       {
         "id": "113-3-1",
@@ -53496,7 +53496,7 @@
         "id": "113-3-2",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "113-3-3",
@@ -53517,7 +53517,7 @@
         "id": "113-3-6",
         "hanzi": "之",
         "pinyin": "zhī",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -53533,8 +53533,8 @@
     "id": "liaofan-sentence-113-4",
     "section_id": "liaofan-section-113",
     "sentence_no": 4,
-    "text": "予曰：惟谦受福。",
-    "pinyin": "yǔ yuē： wéi qiān shòu fú。",
+    "text": "予曰：“惟谦受福。",
+    "pinyin": "yǔ yuē：“ wéi qiān shòu fú。",
     "tokens": [
       {
         "id": "113-4-1",
@@ -53545,7 +53545,7 @@
         "id": "113-4-2",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "113-4-3",
@@ -53878,8 +53878,8 @@
     "id": "liaofan-sentence-113-8",
     "section_id": "liaofan-section-113",
     "sentence_no": 8,
-    "text": "人能如此，即天地鬼神，犹将佑之，岂有不发者？",
-    "pinyin": "rén néng rú cǐ， jí tiān dì guǐ shén， yóu jiāng yòu zhī， qǐ yǒu bù fā zhě？",
+    "text": "人能如此，即天地鬼神，犹将佑之，岂有不发者？”",
+    "pinyin": "rén néng rú cǐ， jí tiān dì guǐ shén， yóu jiāng yòu zhī， qǐ yǒu bù fā zhě？”",
     "tokens": [
       {
         "id": "113-8-1",
@@ -53973,7 +53973,7 @@
         "id": "113-8-18",
         "hanzi": "者",
         "pinyin": "zhě",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -54330,8 +54330,8 @@
     "id": "liaofan-sentence-114-3",
     "section_id": "liaofan-section-114",
     "sentence_no": 3,
-    "text": "予告之曰：福有福始，祸有祸先，此心果谦，天必相之，兄今年决第矣。",
-    "pinyin": "yǔ gào zhī yuē： fú yǒu fú shǐ， huò yǒu huò xiān， cǐ xīn guǒ qiān， tiān bì xiāng zhī， xiōng jīn nián jué dì yǐ。",
+    "text": "予告之曰：“福有福始，祸有祸先，此心果谦，天必相之，兄今年决第矣。”",
+    "pinyin": "yǔ gào zhī yuē：“ fú yǒu fú shǐ， huò yǒu huò xiān， cǐ xīn guǒ qiān， tiān bì xiāng zhī， xiōng jīn nián jué dì yǐ。”",
     "tokens": [
       {
         "id": "114-3-1",
@@ -54352,7 +54352,7 @@
         "id": "114-3-4",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "114-3-5",
@@ -54467,7 +54467,7 @@
         "id": "114-3-26",
         "hanzi": "矣",
         "pinyin": "yǐ",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -54904,8 +54904,8 @@
     "id": "liaofan-sentence-116-1",
     "section_id": "liaofan-section-116",
     "sentence_no": 1,
-    "text": "壬辰岁，予入觐，晤夏建所，见其人气虚意下，谦光逼人，归而告友人曰：凡天将发斯人也，未发其福，先发其慧；此慧一发，则浮者自实，肆者自敛；建所温良若此，天启之矣。",
-    "pinyin": "rén chén suì， yǔ rù jìn， wù xià jiàn suǒ， jiàn qí rén qì xū yì xià， qiān guāng bī rén， guī ér gào yǒu rén yuē： fán tiān jiāng fā sī rén yě， wèi fā qí fú， xiān fā qí huì； cǐ huì yī fā， zé fú zhě zì shí， sì zhě zì liǎn； jiàn suǒ wēn liáng ruò cǐ， tiān qǐ zhī yǐ。",
+    "text": "壬辰岁，予入觐，晤夏建所，见其人气虚意下，谦光逼人，归而告友人曰：“凡天将发斯人也，未发其福，先发其慧；此慧一发，则浮者自实，肆者自敛；建所温良若此，天启之矣。”",
+    "pinyin": "rén chén suì， yǔ rù jìn， wù xià jiàn suǒ， jiàn qí rén qì xū yì xià， qiān guāng bī rén， guī ér gào yǒu rén yuē：“ fán tiān jiāng fā sī rén yě， wèi fā qí fú， xiān fā qí huì； cǐ huì yī fā， zé fú zhě zì shí， sì zhě zì liǎn； jiàn suǒ wēn liáng ruò cǐ， tiān qǐ zhī yǐ。”",
     "tokens": [
       {
         "id": "116-1-1",
@@ -55046,7 +55046,7 @@
         "id": "116-1-27",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "116-1-28",
@@ -55244,7 +55244,7 @@
         "id": "116-1-65",
         "hanzi": "矣",
         "pinyin": "yǐ",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -55622,8 +55622,8 @@
     "id": "liaofan-sentence-117-4",
     "section_id": "liaofan-section-117",
     "sentence_no": 4,
-    "text": "道者曰：相公文必不佳。",
-    "pinyin": "dào zhě yuē： xiàng gōng wén bì bù jiā。",
+    "text": "道者曰：“相公文必不佳。”",
+    "pinyin": "dào zhě yuē：“ xiàng gōng wén bì bù jiā。”",
     "tokens": [
       {
         "id": "117-4-1",
@@ -55639,7 +55639,7 @@
         "id": "117-4-3",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "117-4-4",
@@ -55670,7 +55670,7 @@
         "id": "117-4-9",
         "hanzi": "佳",
         "pinyin": "jiā",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -55686,8 +55686,8 @@
     "id": "liaofan-sentence-117-5",
     "section_id": "liaofan-section-117",
     "sentence_no": 5,
-    "text": "张益怒曰：汝不见我文，乌知不佳？",
-    "pinyin": "zhāng yì nù yuē： rǔ bú jiàn wǒ wén， wū zhī bù jiā？",
+    "text": "张益怒曰：“汝不见我文，乌知不佳？”",
+    "pinyin": "zhāng yì nù yuē：“ rǔ bú jiàn wǒ wén， wū zhī bù jiā？”",
     "tokens": [
       {
         "id": "117-5-1",
@@ -55708,7 +55708,7 @@
         "id": "117-5-4",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "117-5-5",
@@ -55755,7 +55755,7 @@
         "id": "117-5-13",
         "hanzi": "佳",
         "pinyin": "jiā",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -55771,8 +55771,8 @@
     "id": "liaofan-sentence-117-6",
     "section_id": "liaofan-section-117",
     "sentence_no": 6,
-    "text": "道者曰：闻作文，贵心气和平，今听公骂詈，不平甚矣，文安得工？",
-    "pinyin": "dào zhě yuē： wén zuò wén， guì xīn qì hé píng， jīn tīng gōng mà lì， bù píng shèn yǐ， wén ān dé gōng？",
+    "text": "道者曰：“闻作文，贵心气和平，今听公骂詈，不平甚矣，文安得工？”",
+    "pinyin": "dào zhě yuē：“ wén zuò wén， guì xīn qì hé píng， jīn tīng gōng mà lì， bù píng shèn yǐ， wén ān dé gōng？”",
     "tokens": [
       {
         "id": "117-6-1",
@@ -55788,7 +55788,7 @@
         "id": "117-6-3",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "117-6-4",
@@ -55898,7 +55898,7 @@
         "id": "117-6-24",
         "hanzi": "工",
         "pinyin": "gōng",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -55988,8 +55988,8 @@
     "id": "liaofan-sentence-118-1",
     "section_id": "liaofan-section-118",
     "sentence_no": 1,
-    "text": "道者曰：中全要命；命不该中，文虽工，无益也。",
-    "pinyin": "dào zhě yuē： zhōng quán yào mìng； mìng bù gāi zhōng， wén suī gōng， wú yì yě。",
+    "text": "道者曰：“中全要命；命不该中，文虽工，无益也。",
+    "pinyin": "dào zhě yuē：“ zhōng quán yào mìng； mìng bù gāi zhōng， wén suī gōng， wú yì yě。",
     "tokens": [
       {
         "id": "118-1-1",
@@ -56005,7 +56005,7 @@
         "id": "118-1-3",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "118-1-4",
@@ -56095,8 +56095,8 @@
     "id": "liaofan-sentence-118-2",
     "section_id": "liaofan-section-118",
     "sentence_no": 2,
-    "text": "须自己做个转变。",
-    "pinyin": "xū zì jǐ zuò gè zhuǎn biàn。",
+    "text": "须自己做个转变。”",
+    "pinyin": "xū zì jǐ zuò gè zhuǎn biàn。”",
     "tokens": [
       {
         "id": "118-2-1",
@@ -56132,7 +56132,7 @@
         "id": "118-2-7",
         "hanzi": "变",
         "pinyin": "biàn",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -56148,8 +56148,8 @@
     "id": "liaofan-sentence-118-3",
     "section_id": "liaofan-section-118",
     "sentence_no": 3,
-    "text": "张曰：既是命，如何转变。",
-    "pinyin": "zhāng yuē： jì shì mìng， rú hé zhuǎn biàn。",
+    "text": "张曰：“既是命，如何转变。”",
+    "pinyin": "zhāng yuē：“ jì shì mìng， rú hé zhuǎn biàn。”",
     "tokens": [
       {
         "id": "118-3-1",
@@ -56160,7 +56160,7 @@
         "id": "118-3-2",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "118-3-3",
@@ -56197,7 +56197,7 @@
         "id": "118-3-9",
         "hanzi": "变",
         "pinyin": "biàn",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -56213,8 +56213,8 @@
     "id": "liaofan-sentence-118-4",
     "section_id": "liaofan-section-118",
     "sentence_no": 4,
-    "text": "道者曰：造命者天，立命者我；力行善事，广积阴德，何福不可求哉？",
-    "pinyin": "dào zhě yuē： zào mìng zhě tiān， lì mìng zhě wǒ； lì xíng shàn shì， guǎng jī yīn dé， hé fú bù kě qiú zāi？",
+    "text": "道者曰：“造命者天，立命者我；力行善事，广积阴德，何福不可求哉？”",
+    "pinyin": "dào zhě yuē：“ zào mìng zhě tiān， lì mìng zhě wǒ； lì xíng shàn shì， guǎng jī yīn dé， hé fú bù kě qiú zāi？”",
     "tokens": [
       {
         "id": "118-4-1",
@@ -56230,7 +56230,7 @@
         "id": "118-4-3",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "118-4-4",
@@ -56345,7 +56345,7 @@
         "id": "118-4-25",
         "hanzi": "哉",
         "pinyin": "zāi",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -56361,8 +56361,8 @@
     "id": "liaofan-sentence-118-5",
     "section_id": "liaofan-section-118",
     "sentence_no": 5,
-    "text": "张曰：我贫士，何能为？",
-    "pinyin": "zhāng yuē： wǒ pín shì， hé néng wèi？",
+    "text": "张曰：“我贫士，何能为？”",
+    "pinyin": "zhāng yuē：“ wǒ pín shì， hé néng wèi？”",
     "tokens": [
       {
         "id": "118-5-1",
@@ -56373,7 +56373,7 @@
         "id": "118-5-2",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "118-5-3",
@@ -56405,7 +56405,7 @@
         "id": "118-5-8",
         "hanzi": "为",
         "pinyin": "wèi",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -56421,8 +56421,8 @@
     "id": "liaofan-sentence-118-6",
     "section_id": "liaofan-section-118",
     "sentence_no": 6,
-    "text": "道者曰：善事阴功，皆由心造，常存此心，功德无量。",
-    "pinyin": "dào zhě yuē： shàn shì yīn gōng， jiē yóu xīn zào， cháng cún cǐ xīn， gōng dé wú liàng。",
+    "text": "道者曰：“善事阴功，皆由心造，常存此心，功德无量。",
+    "pinyin": "dào zhě yuē：“ shàn shì yīn gōng， jiē yóu xīn zào， cháng cún cǐ xīn， gōng dé wú liàng。",
     "tokens": [
       {
         "id": "118-6-1",
@@ -56438,7 +56438,7 @@
         "id": "118-6-3",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "118-6-4",
@@ -56538,8 +56538,8 @@
     "id": "liaofan-sentence-118-7",
     "section_id": "liaofan-section-118",
     "sentence_no": 7,
-    "text": "且如谦虚一节，并不费钱，你如何不自反而骂试官乎？",
-    "pinyin": "qiě rú qiān xū yī jié， bìng bù fèi qián， nǐ rú hé bù zì fǎn ér mà shì guān hū？",
+    "text": "且如谦虚一节，并不费钱，你如何不自反而骂试官乎？”",
+    "pinyin": "qiě rú qiān xū yī jié， bìng bù fèi qián， nǐ rú hé bù zì fǎn ér mà shì guān hū？”",
     "tokens": [
       {
         "id": "118-7-1",
@@ -56647,7 +56647,7 @@
         "id": "118-7-21",
         "hanzi": "乎",
         "pinyin": "hū",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -56859,8 +56859,8 @@
     "id": "liaofan-sentence-119-3",
     "section_id": "liaofan-section-119",
     "sentence_no": 3,
-    "text": "问旁人，曰：此今科试录。",
-    "pinyin": "wèn páng rén， yuē： cǐ jīn kē shì lù。",
+    "text": "问旁人，曰：“此今科试录。”",
+    "pinyin": "wèn páng rén， yuē：“ cǐ jīn kē shì lù。”",
     "tokens": [
       {
         "id": "119-3-1",
@@ -56882,7 +56882,7 @@
         "id": "119-3-4",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "119-3-5",
@@ -56908,7 +56908,7 @@
         "id": "119-3-9",
         "hanzi": "录",
         "pinyin": "lù",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -56924,14 +56924,14 @@
     "id": "liaofan-sentence-119-4",
     "section_id": "liaofan-section-119",
     "sentence_no": 4,
-    "text": "问：何多缺名？",
-    "pinyin": "wèn： hé duō quē míng？",
+    "text": "问：“何多缺名？”",
+    "pinyin": "wèn：“ hé duō quē míng？”",
     "tokens": [
       {
         "id": "119-4-1",
         "hanzi": "问",
         "pinyin": "wèn",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "119-4-2",
@@ -56952,7 +56952,7 @@
         "id": "119-4-5",
         "hanzi": "名",
         "pinyin": "míng",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
@@ -56968,14 +56968,14 @@
     "id": "liaofan-sentence-119-5",
     "section_id": "liaofan-section-119",
     "sentence_no": 5,
-    "text": "曰：科第阴间三年一考较，须积德无咎者，方有名。",
-    "pinyin": "yuē： kē dì yīn jiān sān nián yī kǎo jiào， xū jī dé wú jiù zhě， fāng yǒu míng。",
+    "text": "曰：“科第阴间三年一考较，须积德无咎者，方有名。",
+    "pinyin": "yuē：“ kē dì yīn jiān sān nián yī kǎo jiào， xū jī dé wú jiù zhě， fāng yǒu míng。",
     "tokens": [
       {
         "id": "119-5-1",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "119-5-2",
@@ -57084,8 +57084,8 @@
     "id": "liaofan-sentence-119-6",
     "section_id": "liaofan-section-119",
     "sentence_no": 6,
-    "text": "如前所缺，皆系旧该中式，因新有薄行而去之者也。",
-    "pinyin": "rú qián suǒ quē， jiē xì jiù gāi zhōng shì， yīn xīn yǒu báo xíng ér qù zhī zhě yě。",
+    "text": "如前所缺，皆系旧该中式，因新有薄行而去之者也。”",
+    "pinyin": "rú qián suǒ quē， jiē xì jiù gāi zhōng shì， yīn xīn yǒu báo xíng ér qù zhī zhě yě。”",
     "tokens": [
       {
         "id": "119-6-1",
@@ -57188,7 +57188,7 @@
         "id": "119-6-20",
         "hanzi": "也",
         "pinyin": "yě",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -57204,8 +57204,8 @@
     "id": "liaofan-sentence-119-7",
     "section_id": "liaofan-section-119",
     "sentence_no": 7,
-    "text": "后指一行云：汝三年来，持身颇慎，或当补此，幸自爱。",
-    "pinyin": "hòu zhǐ yī xíng yún： rǔ sān nián lái， chí shēn pǒ shèn， huò dāng bǔ cǐ， xìng zì ài。",
+    "text": "后指一行云：“汝三年来，持身颇慎，或当补此，幸自爱。”",
+    "pinyin": "hòu zhǐ yī xíng yún：“ rǔ sān nián lái， chí shēn pǒ shèn， huò dāng bǔ cǐ， xìng zì ài。”",
     "tokens": [
       {
         "id": "119-7-1",
@@ -57231,7 +57231,7 @@
         "id": "119-7-5",
         "hanzi": "云",
         "pinyin": "yún",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "119-7-6",
@@ -57310,7 +57310,7 @@
         "id": "119-7-20",
         "hanzi": "爱",
         "pinyin": "ài",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -58049,8 +58049,8 @@
     "id": "liaofan-sentence-121-1",
     "section_id": "liaofan-section-121",
     "sentence_no": 1,
-    "text": "古语云：有志于功名者，必得功名；有志于富贵者，必得富贵。",
-    "pinyin": "gǔ yǔ yún： yǒu zhì yú gōng míng zhě， bì děi gōng míng； yǒu zhì yú fù guì zhě， bì děi fù guì。",
+    "text": "古语云：“有志于功名者，必得功名；有志于富贵者，必得富贵。”",
+    "pinyin": "gǔ yǔ yún：“ yǒu zhì yú gōng míng zhě， bì děi gōng míng； yǒu zhì yú fù guì zhě， bì děi fù guì。”",
     "tokens": [
       {
         "id": "121-1-1",
@@ -58066,7 +58066,7 @@
         "id": "121-1-3",
         "hanzi": "云",
         "pinyin": "yún",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "121-1-4",
@@ -58170,7 +58170,7 @@
         "id": "121-1-23",
         "hanzi": "贵",
         "pinyin": "guì",
-        "punctuation": "。"
+        "punctuation": "。”"
       }
     ],
     "pinyin_verified": false,
@@ -58537,8 +58537,8 @@
     "id": "liaofan-sentence-121-4",
     "section_id": "liaofan-section-121",
     "sentence_no": 4,
-    "text": "孟子曰：王之好乐甚，齐其庶几乎？",
-    "pinyin": "mèng zi yuē： wáng zhī hào yuè shèn， qí qí shù jī hū？",
+    "text": "孟子曰：“王之好乐甚，齐其庶几乎？”",
+    "pinyin": "mèng zi yuē：“ wáng zhī hào yuè shèn， qí qí shù jī hū？”",
     "tokens": [
       {
         "id": "121-4-1",
@@ -58554,7 +58554,7 @@
         "id": "121-4-3",
         "hanzi": "曰",
         "pinyin": "yuē",
-        "punctuation": "："
+        "punctuation": "：“"
       },
       {
         "id": "121-4-4",
@@ -58606,7 +58606,7 @@
         "id": "121-4-13",
         "hanzi": "乎",
         "pinyin": "hū",
-        "punctuation": "？"
+        "punctuation": "？”"
       }
     ],
     "pinyin_verified": false,
