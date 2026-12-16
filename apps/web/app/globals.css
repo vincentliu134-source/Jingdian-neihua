@@ -118,3 +118,19 @@ button {
   max-width: 24rem;
   margin-inline: auto;
 }
+
+.journey [data-level="1"] { background: #e1ebe0; color: #314e3b; }
+.journey [data-level="2"] { background: #b7d0b9; color: #233d2b; }
+.journey [data-level="3"] { background: #597d64; color: white; }
+.journey [data-level="4"] { background: #31553f; color: white; }
+.dark-app .journey [data-level="1"] { background: #374f41; color: #ecf4eb; }
+.dark-app .journey [data-level="2"] { background: #4d7159; color: white; }
+.dark-app .journey [data-level="3"] { background: #8cb49a; color: #15251b; }
+.dark-app .journey [data-level="4"] { background: #bddcc1; color: #17281b; }
+
+.journey-day[aria-pressed="true"] span {
+  outline: 1.5px solid #617568;
+  outline-offset: 1px;
+}
+.dark-app .journey-day[aria-pressed="true"] span { outline-color: #c2d9bc; }
+.journey-day[aria-current="date"] span { font-weight: 700; }

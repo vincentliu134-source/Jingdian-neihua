@@ -36,6 +36,9 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { ReadingCalendar } from "../components/journey/ReadingCalendar";
+import { CompletionHistory } from "../components/journey/CompletionHistory";
+import { formatActiveDuration, getDateKey, type DailyReadingSession } from "../lib/reading-history";
 import { ReaderDialog } from "../components/reader/ReaderDialog";
 import { useReadingClock, useReminderChime } from "../components/reader/useReadingClock";
 import { PinyinText } from "../components/classic/PinyinText";
@@ -56,15 +59,6 @@ type Screen = "main" | "reader" | "cycle-complete" | "focus";
 type ImmersiveReadingMode = "SELF_READ" | "FOLLOW_READ" | "LISTEN";
 type RecordableReadingMode = "SELF_READ" | "FOLLOW_READ";
 type ReaderPanel = "text" | "toc" | "sound" | "record" | null;
-
-interface DailyReadingSession {
-  id: string;
-  classicId: string;
-  date: string;
-  startedAt: string;
-  endedAt: string;
-  durationSeconds: number;
-}
 
 interface SavedRecording {
   id: string;
@@ -97,7 +91,7 @@ interface LocalState {
   currentSentenceId: string;
   currentTokenIndex: number;
   currentCycleNo: number;
-  cycles: ReadingCycle[];
+  cycles: (ReadingCycle & { full_read_eligible?: boolean })[];
   focusPassages: FocusPassage[];
   focusProgressBySection: Record<string, SectionProgress>;
   fullReadCount: number;
@@ -132,8 +126,8 @@ const defaultPreferences: UserPreferences = {
 };
 
 const handChoices: Array<[UserPreferences["holding_hand"], string]> = [
-  ["left", "左手持机 · 点右翻"],
-  ["right", "右手持机 · 点左翻"]
+  ["left", "左手持机 · 点左侧"],
+  ["right", "右手持机 · 点右侧"]
 ];
 
 const goalChoices: Array<[string, string]> = [
@@ -179,13 +173,6 @@ const defaultDataset = getClassicDataset(defaultClassicId);
 const firstSentenceId = defaultDataset.sentences[0]?.id ?? `${defaultClassicId}-sentence-1-1`;
 const firstSectionId = defaultDataset.sections[0]?.id ?? `${defaultClassicId}-section-1`;
 
-function getDateKey(date = new Date()) {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
-
 function normalizeDailyActiveSeconds(value: unknown, fallbackTodaySeconds = 0): Record<string, number> {
   const records: Record<string, number> = {};
   if (value && typeof value === "object") {
@@ -217,7 +204,7 @@ function normalizeDailyActiveSecondsByClassic(
       if (Object.keys(normalized).length) records[classicId] = normalized;
     }
   }
-  if (!records[defaultClassicId] && Object.keys(legacyRecords).length) {
+  if (!Object.keys(records).length && Object.keys(legacyRecords).length) {
     records[defaultClassicId] = legacyRecords;
   }
   return records;
@@ -500,37 +487,6 @@ function readStoredState(): LocalState {
   }
 }
 
-function formatActiveDuration(totalSeconds: number) {
-  const hours = Math.floor(totalSeconds / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  if (totalSeconds < 60) return `${totalSeconds}秒`;
-  if (hours <= 0) return `${minutes}分钟`;
-  return `${hours}小时${minutes}分`;
-}
-
-function formatReadingMinutes(totalSeconds: number) {
-  if (totalSeconds <= 0) return "0分钟";
-  return `${Math.max(1, Math.round(totalSeconds / 60))}分钟`;
-}
-
-function formatDailyRecordDate(dateKey: string) {
-  const [, month = "", day = ""] = dateKey.split("-");
-  return `${Number(month)}月${Number(day)}日`;
-}
-
-function getDailyRecords(records: Record<string, number>) {
-  return Object.entries(records)
-    .filter(([, seconds]) => seconds > 0)
-    .sort(([a], [b]) => b.localeCompare(a))
-    .map(([date, seconds]) => ({ date, seconds }));
-}
-
-function formatTimeOfDay(iso: string) {
-  const date = new Date(iso);
-  if (Number.isNaN(date.getTime())) return "";
-  return date.toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" });
-}
-
 function recordingModeLabel(mode: RecordableReadingMode) {
   return mode === "SELF_READ" ? "自读" : "跟读";
 }
@@ -717,7 +673,8 @@ export default function HomePage() {
   const currentClassicTotalActiveSeconds = sumDailyActiveSeconds(currentClassicDailyActiveSeconds);
   const currentClassicStreakDays = calculateStreakDays(currentClassicDailyActiveSeconds);
   const currentClassicCompanionDays = calculateCompanionDays(currentClassicDailyActiveSeconds);
-  const currentClassicFullReadCount = currentClassicCycles.filter((cycle) => cycle.completed).length;
+  const completedCycles = currentClassicCycles.filter((cycle) => cycle.completed && cycle.full_read_eligible !== false);
+  const currentClassicFullReadCount = completedCycles.length;
   const currentClassicReadingSessions = state.dailyReadingSessions.filter((session) => session.classicId === state.currentClassicId);
   const currentClassicSavedRecordings = state.savedRecordings.filter((recording) => recording.classicId === state.currentClassicId);
   const hasCurrentCycleActivity = Boolean(
@@ -806,8 +763,14 @@ export default function HomePage() {
         currentSentenceId: targetSentenceId,
         currentTokenIndex: storedPosition?.tokenIndex ?? 0,
         currentCycleNo: targetOpenCycle.cycle_no,
-        currentCycleFullReadEligible: targetSentenceId === firstSentence.id,
-        cycles: hasTargetCycle ? current.cycles : [...current.cycles, targetOpenCycle],
+        currentCycleFullReadEligible: dataset.classic.id === current.currentClassicId
+          ? current.currentCycleFullReadEligible
+          : existingOpenCycle?.full_read_eligible ?? true,
+        cycles: (hasTargetCycle ? current.cycles : [...current.cycles, targetOpenCycle]).map((cycle) =>
+          cycle.classic_id === current.currentClassicId && cycle.cycle_no === current.currentCycleNo
+            ? { ...cycle, full_read_eligible: current.currentCycleFullReadEligible }
+            : cycle
+        ),
         focusProgressBySection: {
           ...current.focusProgressBySection,
           [firstSection.id]: current.focusProgressBySection[firstSection.id] ?? createEmptySectionProgress(firstSection.id)
@@ -977,7 +940,7 @@ export default function HomePage() {
       fullReadCount: current.fullReadCount + (current.currentCycleFullReadEligible ? 1 : 0),
       cycles: [
         ...current.cycles.filter((cycle) => !(cycle.classic_id === classicId && cycle.cycle_no === completedCycle.cycle_no)),
-        completedCycle,
+        { ...completedCycle, full_read_eligible: current.currentCycleFullReadEligible },
         nextCycle
       ],
       readingPositionsByClassic: {
@@ -1127,12 +1090,11 @@ export default function HomePage() {
                 chapters={currentDataset.chapters}
                 classic={currentDataset.classic}
                 currentChapterId={currentChapter.id}
-                cycles={currentClassicCycles}
+                completedCycles={completedCycles}
                 currentCycleNo={state.currentCycleNo}
                 dailyActiveSeconds={currentClassicDailyActiveSeconds}
                 dailyReadingSessions={currentClassicReadingSessions}
                 progressPercent={progressPercent}
-                fullReadCount={currentClassicFullReadCount}
                 savedRecordings={currentClassicSavedRecordings}
                 companionDays={currentClassicCompanionDays}
                 streakDays={currentClassicStreakDays}
@@ -1350,7 +1312,7 @@ function ContinuousReader({
   const activeSentenceIndex = activeReadingMode === "FOLLOW_READ" ? Math.max(0, selectedIndex) : selectedIndex;
   const chapterProgress = getChapterProgress(chapters, pages, currentPageIndex, progressPercent > 0);
   const displayMode = getDisplayMode(preferences);
-  const nextOnRight = preferences.holding_hand !== "right";
+  const nextPageSide = preferences.holding_hand;
   const goalSeconds = preferences.reminder_enabled && preferences.daily_goal_minutes !== "free"
     ? preferences.daily_goal_minutes * 60
     : null;
@@ -1465,7 +1427,8 @@ function ContinuousReader({
       setModePanelOpen(false);
       return;
     }
-    goToPage(currentPageIndex + ((ratio > 0.5) === nextOnRight ? 1 : -1));
+    const tappedSide = ratio < 0.5 ? "left" : "right";
+    goToPage(currentPageIndex + (tappedSide === nextPageSide ? 1 : -1));
   }
 
   function handleTouchStart(event: React.TouchEvent<HTMLElement>) {
@@ -1828,7 +1791,7 @@ function ContinuousReader({
   const closePanel = () => setPanel(null);
 
   function renderPageButton(side: "left" | "right") {
-    const forward = nextOnRight === (side === "right");
+    const forward = side === nextPageSide;
     return (
       <button
         aria-label={forward ? "下一页" : "上一页"}
@@ -1944,7 +1907,7 @@ function ContinuousReader({
         {modePanelOpen && (
           <div className="mt-2 flex items-center gap-1.5">
             {activeReadingMode === "SELF_READ" ? (
-              <span className="flex-1 pl-2">点{nextOnRight ? "右" : "左"}侧翻到下一页，点中间收起</span>
+              <span className="flex-1 pl-2">点{nextPageSide === "left" ? "左" : "右"}侧翻到下一页，点中间收起</span>
             ) : activeReadingMode === "FOLLOW_READ" ? (
               <>
                 <button
@@ -2301,12 +2264,11 @@ function JourneyView({
   chapters,
   classic,
   currentChapterId,
-  cycles,
+  completedCycles,
   currentCycleNo,
   dailyActiveSeconds,
   dailyReadingSessions,
   progressPercent,
-  fullReadCount,
   savedRecordings,
   companionDays,
   streakDays,
@@ -2316,135 +2278,101 @@ function JourneyView({
   chapters: Chapter[];
   classic: Classic;
   currentChapterId: string;
-  cycles: ReadingCycle[];
+  completedCycles: ReadingCycle[];
   currentCycleNo: number;
   dailyActiveSeconds: Record<string, number>;
   dailyReadingSessions: DailyReadingSession[];
   progressPercent: number;
-  fullReadCount: number;
   savedRecordings: SavedRecording[];
   companionDays: number;
   streakDays: number;
   totalActiveSeconds: number;
 }) {
-  const dailyRecords = getDailyRecords(dailyActiveSeconds);
-  const [expandedDate, setExpandedDate] = useState<string | null>(dailyRecords[0]?.date ?? null);
-  const sessionsForExpandedDate = dailyReadingSessions.filter((session) => session.date === expandedDate);
+  const [panel, setPanel] = useState<"chapters" | "recordings" | null>(null);
+  const chapterIndex = chapters.findIndex((chapter) => chapter.id === currentChapterId);
+  const latest = savedRecordings[0];
+  const metrics = [
+    ["累计相伴", formatActiveDuration(totalActiveSeconds)],
+    ["完整诵读", `${completedCycles.length}遍`],
+    ["连续诵读", `${streakDays}天`]
+  ];
 
   return (
-    <section className="space-y-4">
-      <div className="rounded-lg border border-line bg-card p-5">
-        <p className="text-sm text-muted">{classic.title} · 当前这一遍</p>
-        <p className="mt-2 text-3xl font-semibold">第 {currentCycleNo} 遍 · {progressPercent}%</p>
-        <div className="mt-4 h-1.5 rounded-full bg-[#e9e7df]">
-          <div className="h-1.5 rounded-full bg-moss" style={{ width: `${progressPercent}%` }} />
+    <section className="journey space-y-3">
+      <div className="rounded-xl border border-line bg-card px-4 py-4 sm:px-5">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="font-semibold">{classic.title}</h2>
+          <span className="text-sm text-moss">同行 {companionDays} 天</span>
         </div>
-      </div>
-
-      <div className="rounded-lg border border-line bg-card p-5">
-        <p className="text-sm text-muted">长期历程</p>
-        <p className="mt-2 text-3xl font-semibold">同行 {companionDays} 天</p>
-        <div className="mt-5 grid grid-cols-3 gap-3">
-          <Metric label="累计相伴" value={formatActiveDuration(totalActiveSeconds)} />
-          <Metric label="完整诵读" value={fullReadCount > 0 ? `${fullReadCount}遍` : "进行中"} />
-          <Metric label="连续" value={`${streakDays}天`} />
+        <div className="mt-3 flex items-baseline justify-between">
+          <span className="text-2xl font-semibold">第 {currentCycleNo} 遍</span>
+          <span className="text-sm font-medium text-moss">{progressPercent}%</span>
         </div>
-      </div>
-
-      <div className="rounded-lg border border-line bg-card p-5">
-        <h2 className="font-medium">每日相伴</h2>
-        {dailyRecords.length ? (
-          <div className="mt-4 space-y-2">
-            {dailyRecords.slice(0, 14).map((record) => (
-              <div className="rounded-lg border border-line bg-[#fffdf8]" key={record.date}>
-                <button
-                  className="flex min-h-11 w-full items-center justify-between px-4 text-left text-sm"
-                  onClick={() => setExpandedDate((current) => (current === record.date ? null : record.date))}
-                  type="button"
-                >
-                  <span>{formatDailyRecordDate(record.date)}</span>
-                  <span className="font-medium text-ink">共 {formatReadingMinutes(record.seconds)}</span>
-                </button>
-                {expandedDate === record.date ? (
-                  <div className="space-y-2 border-t border-line px-4 py-3 text-sm text-muted">
-                    {sessionsForExpandedDate.length ? (
-                      sessionsForExpandedDate.map((session) => (
-                        <div className="flex items-center justify-between" key={session.id}>
-                          <span>
-                            {formatTimeOfDay(session.startedAt)} - {formatTimeOfDay(session.endedAt)}
-                          </span>
-                          <span>{formatReadingMinutes(session.durationSeconds)}</span>
-                        </div>
-                      ))
-                    ) : (
-                      <p>暂无分段记录。</p>
-                    )}
-                  </div>
-                ) : null}
-              </div>
-            ))}
-          </div>
-        ) : (
-          <p className="mt-3 leading-7 text-muted">还没有每日记录。开始诵读后，这里会留下日期和相伴时间。</p>
-        )}
-      </div>
-
-      <div className="rounded-lg border border-line bg-card p-5">
-        <h2 className="font-medium">朗读录音</h2>
-        {savedRecordings.length ? (
-          <div className="mt-4 space-y-3">
-            {savedRecordings.slice(0, 10).map((recording) => (
-              <div className="rounded-lg border border-line bg-[#fffdf8] p-3" key={recording.id}>
-                <div className="mb-2 flex items-center justify-between text-sm">
-                  <span className="font-medium text-ink">{recordingModeLabel(recording.mode)} · {formatClock(recording.durationSeconds)}</span>
-                  <span className="text-muted">{formatDailyRecordDate(getDateKey(new Date(recording.createdAt)))}</span>
-                </div>
-                <p className="mb-2 text-xs text-muted">{recording.pageLabel}</p>
-                <audio className="w-full" controls src={recording.audioDataUrl} />
-              </div>
-            ))}
-          </div>
-        ) : (
-          <p className="mt-3 leading-7 text-muted">还没有保存的录音。自读或跟读时录完并点击保存后，会出现在这里。</p>
-        )}
-      </div>
-
-      <div className="rounded-lg border border-line bg-card p-5">
-        <h2 className="font-medium">章节进度</h2>
-        <div className="mt-4 space-y-4">
-          {chapters.map((chapter, index) => {
-            const displayProgress = chapter.id === currentChapterId ? progressPercent : (chapterProgress[index] ?? 0);
-            return (
-              <div key={chapter.id}>
-                <div className="mb-2 flex items-center justify-between text-sm">
-                  <span>{chapter.subtitle}</span>
-                  <span className="text-muted">{displayProgress}%</span>
-                </div>
-                <div className="h-2 rounded-full bg-[#e9e7df]">
-                  <div className="h-2 rounded-full bg-moss" style={{ width: `${displayProgress}%` }} />
-                </div>
-              </div>
-            );
-          })}
+        <div className="mb-4 mt-2 h-1.5 overflow-hidden rounded-full bg-[#e9e7df]">
+          <div className="h-full rounded-full bg-moss" style={{ width: `${progressPercent}%` }} />
         </div>
+        <dl className="grid grid-cols-3 text-center">
+          {metrics.map(([label, value], index) => (
+            <div className={clsx(index > 0 && "border-l border-line")} key={label}>
+              <dt className="text-xs text-muted">{label}</dt>
+              <dd className="mt-1 text-sm font-semibold min-[390px]:text-base">{value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
 
-      <div className="rounded-lg border border-line bg-card p-5">
-        <h2 className="font-medium">历次完整诵读</h2>
-        <div className="mt-4 space-y-2">
-          {cycles
-            .slice()
-            .sort((a, b) => a.cycle_no - b.cycle_no)
-            .map((cycle) => (
-              <div className="flex items-center justify-between rounded-lg border border-line bg-[#fffdf8] p-3 text-sm" key={cycle.id}>
-                <span>第 {cycle.cycle_no} 遍</span>
-                <span className="text-muted">
-                  {cycle.completed ? `${new Date(cycle.completed_at ?? "").toLocaleDateString("zh-CN")}完成` : `进行中 ${cycle.progress_percent}%`}
-                </span>
-              </div>
-            ))}
-        </div>
+      <ReadingCalendar records={dailyActiveSeconds} sessions={dailyReadingSessions} />
+      <CompletionHistory completedCycles={completedCycles} />
+
+      <div className="rounded-xl border border-line bg-card px-4 sm:px-5">
+        <button type="button" className="flex min-h-16 w-full items-center justify-between gap-2" onClick={() => setPanel("chapters")}>
+          <span className="shrink-0 font-semibold">章节进度</span>
+          <span className="flex min-w-0 items-center gap-1 text-sm text-moss">
+            <span className="truncate">{chapters[chapterIndex]?.subtitle}</span>
+            <span>{chapterProgress[chapterIndex] ?? 0}%</span>
+            <ChevronRight className="shrink-0" size={16} />
+          </span>
+        </button>
+        <button type="button" className="flex min-h-16 w-full items-center justify-between gap-2 border-t border-line"
+          onClick={() => setPanel("recordings")}>
+          <span className="shrink-0 font-semibold">朗读录音</span>
+          <span className="flex items-center gap-1 text-sm text-moss">
+            {latest ? `最近 ${formatClock(latest.durationSeconds)} · 共 ${savedRecordings.length} 条` : "尚无录音"}
+            <ChevronRight size={16} />
+          </span>
+        </button>
       </div>
+
+      {panel === "chapters" && (
+        <ReaderDialog title="章节进度" onClose={() => setPanel(null)}>
+          {chapters.map((chapter, index) => (
+            <div key={chapter.id} className="py-1 text-sm">
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <span>{chapter.subtitle}{chapter.id === currentChapterId && <span className="ml-2 text-xs text-moss">当前</span>}</span>
+                <span className="text-muted">{chapterProgress[index] ?? 0}%</span>
+              </div>
+              <div className="h-1.5 rounded-full bg-[#e9e7df]">
+                <div className="h-full rounded-full bg-moss" style={{ width: `${chapterProgress[index] ?? 0}%` }} />
+              </div>
+            </div>
+          ))}
+        </ReaderDialog>
+      )}
+
+      {panel === "recordings" && (
+        <ReaderDialog title="朗读录音" onClose={() => setPanel(null)}>
+          {savedRecordings.length ? savedRecordings.map((recording) => (
+            <div className="rounded-lg border border-line p-3 text-sm" key={recording.id}>
+              <div className="flex flex-wrap items-center justify-between gap-1">
+                <span>{recordingModeLabel(recording.mode)} · {formatClock(recording.durationSeconds)}</span>
+                <span className="text-muted">{getDateKey(new Date(recording.createdAt)).replaceAll("-", ".")}</span>
+              </div>
+              <p className="my-2 text-xs text-muted">{recording.pageLabel}</p>
+              <audio className="w-full" controls preload="none" src={recording.audioDataUrl} />
+            </div>
+          )) : <p className="pb-2 text-sm leading-6 text-muted">自读或跟读时录音，点击保存后就能在这里回听。</p>}
+        </ReaderDialog>
+      )}
     </section>
   );
 }
