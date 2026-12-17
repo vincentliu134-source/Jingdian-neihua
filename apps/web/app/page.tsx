@@ -26,9 +26,11 @@ import {
   Library,
   List,
   MessageCircle,
-  Mic,
+  MicOff,
   Play,
-  SlidersHorizontal,
+  Pause,
+  Speech,
+  X,
   Sparkles,
   Square,
   TrendingUp,
@@ -50,15 +52,15 @@ import {
   getSectionBundle,
   type ClassicDataset
 } from "../lib/classic-data";
-import { selectPreferredChineseVoice } from "../lib/speech-voice";
-import type { RecordingResult, RecordingSession } from "../services/recording/types";
-import { WebMediaRecorderProvider } from "../services/recording/web-media-recorder-provider";
+import { useNarration } from "../components/reader/useNarration";
+import { useFollowRecording } from "../components/reader/useFollowRecording";
+import { VoiceOptions } from "../components/reader/VoiceOptions";
 
 type MainTab = "today" | "classic" | "journey" | "mine";
 type Screen = "main" | "reader" | "cycle-complete" | "focus";
 type ImmersiveReadingMode = "SELF_READ" | "FOLLOW_READ" | "LISTEN";
 type RecordableReadingMode = "SELF_READ" | "FOLLOW_READ";
-type ReaderPanel = "text" | "toc" | "sound" | "record" | null;
+type ReaderPanel = "text" | "toc" | "record" | null;
 
 interface SavedRecording {
   id: string;
@@ -120,6 +122,8 @@ const defaultPreferences: UserPreferences = {
   daily_goal_minutes: 10,
   playback_speed: 1,
   voice_gender: "male",
+  follow_mode: "manual",
+  follow_gap: 1.5,
   theme: "light",
   holding_hand: "left",
   reminder_enabled: true
@@ -500,39 +504,6 @@ function blobToDataUrl(blob: Blob) {
   });
 }
 
-function publicAssetUrl(url: string | null | undefined) {
-  if (!url) return null;
-  if (/^(https?:|data:|blob:)/.test(url)) return url;
-  const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-  const normalized = url.startsWith("/") ? url : `/${url}`;
-  if (!basePath || normalized.startsWith(`${basePath}/`)) return normalized;
-  return `${basePath}${normalized}`;
-}
-
-function sentenceAudioUrl(sentence: Sentence, preferences: UserPreferences) {
-  const genderAudioUrl = preferences.voice_gender === "female" ? (sentence.audio_female_url ?? sentence.audio_url) : sentence.audio_male_url;
-  return publicAssetUrl(genderAudioUrl);
-}
-
-function getAudioPlaybackRate(speed: UserPreferences["playback_speed"]) {
-  if (speed === 0.8) return 0.75;
-  if (speed === 1.2) return 1.25;
-  return 1;
-}
-
-function applyAudioPlaybackRate(audio: HTMLAudioElement, speed: UserPreferences["playback_speed"]) {
-  audio.playbackRate = getAudioPlaybackRate(speed);
-  audio.defaultPlaybackRate = getAudioPlaybackRate(speed);
-  const pitchAwareAudio = audio as HTMLAudioElement & {
-    preservesPitch?: boolean;
-    mozPreservesPitch?: boolean;
-    webkitPreservesPitch?: boolean;
-  };
-  pitchAwareAudio.preservesPitch = true;
-  pitchAwareAudio.mozPreservesPitch = true;
-  pitchAwareAudio.webkitPreservesPitch = true;
-}
-
 function excerpt(text: string, maxLength = 12) {
   const compact = text.replace(/[\s“”‘’「」『』]/g, "");
   if (compact.length <= maxLength) return compact;
@@ -894,19 +865,16 @@ export default function HomePage() {
   }
 
   function saveRecording(recording: Omit<SavedRecording, "id" | "createdAt" | "classicId">) {
-    const createdAt = new Date().toISOString();
-    setState((current) => ({
-      ...current,
-      savedRecordings: [
-        {
-          ...recording,
-          classicId: current.currentClassicId,
-          id: `recording-${Date.now()}`,
-          createdAt
-        },
-        ...current.savedRecordings
-      ].slice(0, 30)
-    }));
+    const item: SavedRecording = {
+      ...recording,
+      classicId: state.currentClassicId,
+      id: `recording-${Date.now()}`,
+      createdAt: new Date().toISOString()
+    };
+    const savedRecordings = [item, ...state.savedRecordings].slice(0, 30);
+    // Keep the draft available for playback if the browser rejects a large file.
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...state, savedRecordings }));
+    setState((current) => ({ ...current, savedRecordings }));
   }
 
   function completeCycle() {
@@ -1021,7 +989,6 @@ export default function HomePage() {
             pages={pages}
             preferences={state.preferences}
             progressPercent={progressPercent}
-            todayActiveSeconds={state.todayActiveSeconds}
             updatePreferences={updatePreferences}
           />
         ) : screen === "cycle-complete" && cycleJustCompleted ? (
@@ -1258,7 +1225,6 @@ function ContinuousReader({
   pages,
   preferences,
   progressPercent,
-  todayActiveSeconds,
   updatePreferences
 }: {
   addActiveSeconds: (seconds: number) => void;
@@ -1276,40 +1242,36 @@ function ContinuousReader({
   pages: ReadingPage[];
   preferences: UserPreferences;
   progressPercent: number;
-  todayActiveSeconds: number;
   updatePreferences: (next: Partial<UserPreferences>) => void;
 }) {
-  const [activeSentenceId, setActiveSentenceId] = useState<string | null>(null);
   const [activeReadingMode, setActiveReadingMode] = useState<ImmersiveReadingMode>("SELF_READ");
-  const [modePanelOpen, setModePanelOpen] = useState(false);
+  const [immersive, setImmersive] = useState(false);
   const [panel, setPanel] = useState<ReaderPanel>(null);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [playbackMode, setPlaybackMode] = useState<"FOLLOW_READ" | "LISTEN" | null>(null);
   const [readerNotice, setReaderNotice] = useState<string | null>(null);
-  const [speechMessage, setSpeechMessage] = useState<string | null>(null);
-  const [recordingMessage, setRecordingMessage] = useState<string | null>(null);
-  const [recordingMode, setRecordingMode] = useState<RecordableReadingMode | null>(null);
-  const [recordPanelMode, setRecordPanelMode] = useState<RecordableReadingMode>("SELF_READ");
-  const [recordingDrafts, setRecordingDrafts] = useState<Partial<Record<RecordableReadingMode, RecordingResult>>>({});
-  const [recordingSeconds, setRecordingSeconds] = useState(0);
-  const [recordingStartedAt, setRecordingStartedAt] = useState<number | null>(null);
-  const [listenScope, setListenScope] = useState<"page" | "continuous" | null>(null);
+  const [saving, setSaving] = useState(false);
+  const afterRecording = useRef<(() => void) | null>(null);
   const articleRef = useRef<HTMLElement | null>(null);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   const ignoreTap = useRef(false);
   const noticeTimerRef = useRef<number | null>(null);
-  const recordingProviderRef = useRef(new WebMediaRecorderProvider());
-  const recordingSessionRef = useRef<RecordingSession | null>(null);
-  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
-  const playbackPreferences = useRef(preferences);
-  const localAudioRef = useRef<HTMLAudioElement | null>(null);
-  const localAudioUrlRef = useRef<string | null>(null);
-  const speechStartTimerRef = useRef<number | null>(null);
-  const speechRunIdRef = useRef(0);
+  const recording = useFollowRecording();
+  const narration = useNarration({
+    pages, preferences,
+    onPosition: onSavePosition,
+    onComplete: () => leaveReading(onCompleteCycle),
+    onTurn: recording.setTurn
+  });
+  const following = activeReadingMode === "FOLLOW_READ";
+  const auto = preferences.follow_mode === "auto";
+  const speaking = narration.phase === "demo";
+  const turn = narration.phase === "turn";
+  const paused = narration.phase === "paused";
   const currentPage = pages[currentPageIndex] ?? pages[0]!;
   const chapter = chapters.find((item) => item.id === currentPage.chapterId) ?? chapters[0]!;
-  const selectedIndex = currentPage.sentences.findIndex((sentence) => sentence.id === activeSentenceId);
-  const activeSentenceIndex = activeReadingMode === "FOLLOW_READ" ? Math.max(0, selectedIndex) : selectedIndex;
+  const selectedIndex = currentPage.sentences.findIndex((sentence) => sentence.id === narration.sentenceId);
+  const activeSentenceIndex = following ? Math.max(0, selectedIndex) : selectedIndex;
+  const cursor = { page: currentPageIndex, index: activeSentenceIndex };
+  const lastSentence = currentPageIndex === pages.length - 1 && activeSentenceIndex === currentPage.sentences.length - 1;
   const chapterProgress = getChapterProgress(chapters, pages, currentPageIndex, progressPercent > 0);
   const displayMode = getDisplayMode(preferences);
   const nextPageSide = preferences.holding_hand;
@@ -1318,8 +1280,8 @@ function ContinuousReader({
     : null;
   const clock = useReadingClock(initialSeconds, goalSeconds, addActiveSeconds, () => {
     setPanel(null);
-    stopSpeech(true);
-    if (recordingMode) return;
+    narration.stop(true);
+    if (recording.pending) return;
     onTimeReached();
     navigator.vibrate?.([160, 100, 160]);
   });
@@ -1338,71 +1300,74 @@ function ContinuousReader({
       const inset = Math.max(8, (area.height - rect.height) / 2);
       article.scrollTop += rect.top - area.top - inset;
     }
-  }, [activeSentenceIndex, currentPage.id, modePanelOpen, preferences, isPlaying]);
+  }, [activeSentenceIndex, currentPage.id, activeReadingMode, immersive, preferences, speaking]);
 
   useEffect(() => {
     return () => {
-      speechRunIdRef.current += 1;
-      clearLocalAudio();
-      window.speechSynthesis?.cancel();
-      utteranceRef.current = null;
-      if (speechStartTimerRef.current) window.clearTimeout(speechStartTimerRef.current);
       if (noticeTimerRef.current) window.clearTimeout(noticeTimerRef.current);
-      recordingSessionRef.current?.discard();
     };
   }, []);
 
   useEffect(() => {
-    playbackPreferences.current = preferences;
-    if (localAudioRef.current) applyAudioPlaybackRate(localAudioRef.current, preferences.playback_speed);
-  }, [preferences]);
+    const hintKey = STORAGE_KEY + "-reader-hint";
+    if (window.localStorage.getItem(hintKey)) return;
+    showReaderNotice(`点${nextPageSide === "left" ? "左" : "右"}侧翻到下一页，点中间隐藏或显示工具栏`, 4200);
+    window.localStorage.setItem(hintKey, "1");
+  }, [nextPageSide]);
 
-  useEffect(() => {
-    if (!recordingStartedAt) return;
-    const timer = window.setInterval(() => {
-      setRecordingSeconds(Math.max(1, Math.floor((Date.now() - recordingStartedAt) / 1000)));
-    }, 1000);
-    return () => window.clearInterval(timer);
-  }, [recordingStartedAt]);
-
-  useEffect(() => {
-    return () => {
-      Object.values(recordingDrafts).forEach((draft) => {
-        if (draft?.localUrl) URL.revokeObjectURL(draft.localUrl);
-      });
-    };
-  }, [recordingDrafts]);
-
-  function showReaderNotice(message: string) {
+  function showReaderNotice(message: string, delay = 1800) {
     setReaderNotice(message);
     if (noticeTimerRef.current) window.clearTimeout(noticeTimerRef.current);
-    noticeTimerRef.current = window.setTimeout(() => setReaderNotice(null), 1800);
+    noticeTimerRef.current = window.setTimeout(() => setReaderNotice(null), delay);
   }
 
-  function clearLocalAudio() {
-    localAudioRef.current?.pause();
-    localAudioRef.current = null;
-    if (localAudioUrlRef.current?.startsWith("blob:")) {
-      URL.revokeObjectURL(localAudioUrlRef.current);
-    }
-    localAudioUrlRef.current = null;
+  function leaveReading(action: () => void) {
+    narration.stop();
+    if (!recording.pending) return action();
+    afterRecording.current = action;
+    openRecordingPanel();
   }
 
-  function stopSpeech(keepSentence = false) {
-    speechRunIdRef.current += 1;
-    clearLocalAudio();
-    if (window.speechSynthesis?.speaking || window.speechSynthesis?.pending || utteranceRef.current) {
-      window.speechSynthesis.cancel();
+  function openRecordingPanel() {
+    narration.stop(true);
+    setImmersive(false);
+    setPanel("record");
+    if (recording.active) void recording.finish();
+  }
+
+  function closePanel() {
+    if (recording.busy || saving) return;
+    if (panel === "record") {
+      afterRecording.current = null;
+      recording.setMessage("");
     }
-    utteranceRef.current = null;
-    if (speechStartTimerRef.current) {
-      window.clearTimeout(speechStartTimerRef.current);
-      speechStartTimerRef.current = null;
+    setPanel(null);
+  }
+
+  async function finishDraft(save: boolean) {
+    if (save && recording.draft) {
+      setSaving(true);
+      try {
+        const audioDataUrl = await blobToDataUrl(recording.draft.blob);
+        onSaveRecording({
+          audioDataUrl,
+          durationSeconds: recording.draft.durationSeconds,
+          mode: "FOLLOW_READ",
+          pageLabel: `${chapter.subtitle} · 第 ${currentPageIndex + 1} 页`
+        });
+        showReaderNotice("录音已保存到历程");
+      } catch {
+        recording.setMessage("录音保存失败，请检查浏览器剩余空间。");
+        return;
+      } finally {
+        setSaving(false);
+      }
     }
-    setIsPlaying(false);
-    setPlaybackMode(null);
-    if (!keepSentence) setActiveSentenceId(null);
-    setListenScope(null);
+    recording.clear();
+    const action = afterRecording.current;
+    afterRecording.current = null;
+    setPanel(null);
+    action?.();
   }
 
   function goToPage(nextPageIndex: number) {
@@ -1410,10 +1375,9 @@ function ContinuousReader({
       showReaderNotice("已经是第一页");
       return;
     }
-    stopSpeech();
-    setSpeechMessage(null);
+    narration.stop();
     if (nextPageIndex >= pages.length) {
-      onCompleteCycle();
+      leaveReading(onCompleteCycle);
       return;
     }
     onSavePosition(nextPageIndex);
@@ -1424,7 +1388,8 @@ function ContinuousReader({
     const rect = event.currentTarget.getBoundingClientRect();
     const ratio = (event.clientX - rect.left) / rect.width;
     if (ratio >= 1 / 3 && ratio <= 2 / 3) {
-      setModePanelOpen(false);
+      setReaderNotice(null);
+      setImmersive((value) => !value);
       return;
     }
     const tappedSide = ratio < 0.5 ? "left" : "right";
@@ -1452,343 +1417,30 @@ function ContinuousReader({
     }
   }
 
-  function playFromPage(
-    follow = false,
-    singlePage = false,
-    startPageIndex = currentPageIndex,
-    startSentenceIndex = 0,
-    nextListenScope: "page" | "continuous" | null = null
-  ) {
-    if (typeof window === "undefined") {
-      setIsPlaying(false);
-      setPlaybackMode(null);
-      return;
-    }
-    const synthesis = "speechSynthesis" in window ? window.speechSynthesis : null;
-    const supportsBrowserSpeech = Boolean(synthesis && "SpeechSynthesisUtterance" in window);
-    const hadActiveSpeech = Boolean(synthesis?.speaking || synthesis?.pending || utteranceRef.current);
-    stopSpeech();
-    const speechRunId = speechRunIdRef.current;
-    setListenScope(nextListenScope);
-    setPlaybackMode(follow ? "FOLLOW_READ" : "LISTEN");
-    setSpeechMessage(null);
-    let pageIndex = startPageIndex;
-    let sentenceIndex = startSentenceIndex;
-
-    const selectVoice = () => {
-      return selectPreferredChineseVoice(window.speechSynthesis.getVoices(), playbackPreferences.current.voice_gender);
-    };
-
-    const speakUtterance = (utterance: SpeechSynthesisUtterance) => {
-      if (speechRunIdRef.current !== speechRunId || !synthesis) return;
-      synthesis.resume();
-      synthesis.speak(utterance);
-      window.setTimeout(() => {
-        if (speechRunIdRef.current === speechRunId) synthesis.resume();
-      }, 250);
-    };
-
-    const speakNext = (retryCount = 0) => {
-      if (speechRunIdRef.current !== speechRunId) return;
-      const page = pages[pageIndex];
-      const sentence = page?.sentences[sentenceIndex];
-      if (!page || !sentence) {
-        setIsPlaying(false);
-        setPlaybackMode(null);
-        setActiveSentenceId(null);
-        setListenScope(null);
-        return;
-      }
-      if (retryCount === 0) onSavePosition(pageIndex, sentenceIndex);
-      setActiveSentenceId(sentence.id);
-
-      const finishSentence = () => {
-        if (speechRunIdRef.current !== speechRunId) return;
-        if (speechStartTimerRef.current) {
-          window.clearTimeout(speechStartTimerRef.current);
-          speechStartTimerRef.current = null;
-        }
-        utteranceRef.current = null;
-        if (follow) {
-          setIsPlaying(false);
-          setPlaybackMode(null);
-          return;
-        }
-        sentenceIndex += 1;
-        if (sentenceIndex >= page.sentences.length) {
-          if (singlePage) {
-            setIsPlaying(false);
-            setPlaybackMode(null);
-            setActiveSentenceId(null);
-            setListenScope(null);
-            return;
-          }
-          pageIndex += 1;
-          sentenceIndex = 0;
-          if (pageIndex >= pages.length) {
-            setIsPlaying(false);
-            setPlaybackMode(null);
-            setListenScope(null);
-            onCompleteCycle();
-            return;
-          }
-        }
-        speakNext();
-      };
-
-      const staticAudioUrl = sentenceAudioUrl(sentence, playbackPreferences.current);
-      if (retryCount === 0 && staticAudioUrl) {
-        let handled = false;
-        const handleAudioFailure = () => {
-          if (handled) return;
-          handled = true;
-          if (speechRunIdRef.current !== speechRunId) return;
-          clearLocalAudio();
-          speakNext(1);
-        };
-        clearLocalAudio();
-        const audio = new Audio(staticAudioUrl);
-        localAudioRef.current = audio;
-        localAudioUrlRef.current = staticAudioUrl;
-        audio.preload = "auto";
-        applyAudioPlaybackRate(audio, playbackPreferences.current.playback_speed);
-        audio.onplaying = () => {
-          if (speechRunIdRef.current !== speechRunId) return;
-          setIsPlaying(true);
-          setSpeechMessage(null);
-        };
-        audio.onended = () => {
-          if (handled || speechRunIdRef.current !== speechRunId) return;
-          handled = true;
-          clearLocalAudio();
-          finishSentence();
-        };
-        audio.onerror = handleAudioFailure;
-        setIsPlaying(true);
-        setSpeechMessage(null);
-        audio.load();
-        void audio.play().catch(handleAudioFailure);
-        return;
-      }
-
-      if (!supportsBrowserSpeech) {
-        setIsPlaying(false);
-        setPlaybackMode(null);
-        setActiveSentenceId(null);
-        setListenScope(null);
-        setSpeechMessage("这句暂时没有可播放音频，当前浏览器也没有可用朗读。");
-        return;
-      }
-
-      const utterance = new SpeechSynthesisUtterance(sentence.text);
-      utteranceRef.current = utterance;
-      utterance.lang = "zh-CN";
-      utterance.rate = Math.max(0.78, Math.min(1.08, playbackPreferences.current.playback_speed * 0.92));
-      utterance.pitch = 1;
-      utterance.volume = 1;
-      const voice = retryCount === 0 ? selectVoice() : null;
-      if (voice) utterance.voice = voice;
-      utterance.onstart = () => {
-        if (speechRunIdRef.current !== speechRunId) return;
-        if (speechStartTimerRef.current) {
-          window.clearTimeout(speechStartTimerRef.current);
-          speechStartTimerRef.current = null;
-        }
-        setIsPlaying(true);
-        setSpeechMessage(null);
-      };
-      utterance.onend = () => {
-        finishSentence();
-      };
-      utterance.onerror = (event) => {
-        if (speechRunIdRef.current !== speechRunId) return;
-        if (speechStartTimerRef.current) {
-          window.clearTimeout(speechStartTimerRef.current);
-          speechStartTimerRef.current = null;
-        }
-        if (retryCount < 2) {
-          utteranceRef.current = null;
-          const retryDelay = event.error === "interrupted" || event.error === "canceled" ? 240 : 420;
-          window.setTimeout(() => speakNext(retryCount + 1), retryDelay);
-          return;
-        }
-        utteranceRef.current = null;
-        setIsPlaying(false);
-        setPlaybackMode(null);
-        setActiveSentenceId(null);
-        setListenScope(null);
-        setSpeechMessage("当前浏览器没有成功启动内置朗读。建议换 Safari/Chrome，或改用预生成标准朗读音频。");
-      };
-      setIsPlaying(true);
-      speakUtterance(utterance);
-    };
-
-    if (hadActiveSpeech) {
-      window.setTimeout(() => speakNext(), 260);
-    } else {
-      speakNext();
-    }
-  }
-
-  function advanceFollow() {
-    if (activeSentenceIndex + 1 < currentPage.sentences.length) {
-      playFromPage(true, true, currentPageIndex, activeSentenceIndex + 1);
-    } else if (currentPageIndex + 1 < pages.length) {
-      playFromPage(true, true, currentPageIndex + 1, 0);
-    } else {
-      showReaderNotice("已经读到这一遍末尾");
-    }
-  }
-
-  function handleReadingModeClick(mode: ImmersiveReadingMode) {
-    if (mode === activeReadingMode) {
-      setModePanelOpen((open) => !open);
-      return;
-    }
-    stopSpeech();
-    setSpeechMessage(null);
-    setActiveReadingMode(mode);
-    setModePanelOpen(mode !== "SELF_READ");
-  }
-
-  async function startRecording(mode: RecordableReadingMode) {
-    setRecordingMessage(null);
-    if (recordingMode && recordingMode !== mode) {
-      setRecordingMessage("请先结束当前记录。");
-      return;
-    }
-    if (!recordingProviderRef.current.isSupported()) {
-      setRecordingMessage("当前浏览器暂不支持录音。");
-      return;
-    }
-    try {
-      const existingDraft = recordingDrafts[mode];
-      if (existingDraft?.localUrl) URL.revokeObjectURL(existingDraft.localUrl);
-      setRecordingDrafts((current) => ({ ...current, [mode]: undefined }));
-      const session = await recordingProviderRef.current.start();
-      recordingSessionRef.current = session;
-      setPanel(null);
-      setRecordingMode(mode);
-      setRecordingStartedAt(session.startedAt);
-      setRecordingSeconds(1);
-    } catch {
-      setRecordingMessage("无法开启记录，请确认麦克风权限。");
-    }
-  }
-
-  async function stopRecording() {
-    const session = recordingSessionRef.current;
-    if (!session) return;
-    const mode = recordingMode;
-    recordingSessionRef.current = null;
-    setRecordingStartedAt(null);
-    setRecordingMode(null);
-    try {
-      const result = await session.stop();
-      if (mode) {
-        setRecordingDrafts((current) => ({ ...current, [mode]: result }));
-      }
-      setRecordingSeconds(result.durationSeconds);
-    } catch {
-      setRecordingMessage("这次记录没有保存成功。");
-    }
-  }
-
-  function deleteRecording(mode: RecordableReadingMode) {
-    const draft = recordingDrafts[mode];
-    if (draft?.localUrl) URL.revokeObjectURL(draft.localUrl);
-    setRecordingDrafts((current) => ({ ...current, [mode]: undefined }));
-    setRecordingMessage(null);
-  }
-
-  async function saveRecordingDraft(mode: RecordableReadingMode) {
-    const draft = recordingDrafts[mode];
-    if (!draft) return;
-    try {
-      const audioDataUrl = await blobToDataUrl(draft.blob);
-      onSaveRecording({
-        audioDataUrl,
-        durationSeconds: draft.durationSeconds,
-        mode,
-        pageLabel: `${chapter.subtitle} · 第 ${currentPageIndex + 1} 页`
-      });
-      setPanel(null);
-      showReaderNotice("录音已保存到历程");
-    } catch {
-      setRecordingMessage("录音保存失败，请稍后再试。");
-    }
-  }
-
-  function renderRecordingControls(mode: RecordableReadingMode) {
-    const isCurrentRecording = recordingMode === mode;
-    const isBlockedByOtherRecording = Boolean(recordingMode && recordingMode !== mode);
-    const draft = recordingDrafts[mode];
-    return (
-      <div className="rounded-lg border border-line bg-[#fffdf8] p-3">
-        <div className="flex min-h-11 items-center justify-between gap-3">
-          <div>
-            <p className="text-sm font-medium text-ink">记录声音</p>
-            <p className="mt-1 text-xs text-muted">只保存本次声音，不做评分。</p>
-          </div>
-          <button
-            className={clsx(
-              "h-11 min-w-[92px] rounded-full border px-4 text-sm transition disabled:opacity-50",
-              isCurrentRecording ? "border-moss bg-moss/90 text-white" : "border-line text-moss"
-            )}
-            disabled={isBlockedByOtherRecording}
-            onClick={() => {
-              if (isCurrentRecording) {
-                void stopRecording();
-              } else {
-                void startRecording(mode);
-              }
-            }}
-            type="button"
-          >
-            {isCurrentRecording ? "结束" : "开启"}
-          </button>
-        </div>
-        {isCurrentRecording ? (
-          <p className="mt-3 flex items-center gap-2 text-sm text-moss">
-            <span className="size-2 rounded-full bg-moss" />
-            记录中 {formatClock(recordingSeconds)}
-          </p>
-        ) : null}
-        {draft ? (
-          <div className="mt-3 space-y-3 rounded-lg bg-[#f5f2ea] p-3">
-            <audio className="w-full" controls src={draft.localUrl} />
-            <p className="text-xs text-muted">{recordingModeLabel(mode)}录音 · {formatClock(draft.durationSeconds)}</p>
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                className="h-10 rounded-lg border border-line text-sm text-moss"
-                onClick={() => void saveRecordingDraft(mode)}
-                type="button"
-              >
-                保存
-              </button>
-              <button className="h-10 rounded-lg border border-line text-sm text-muted" onClick={() => deleteRecording(mode)} type="button">
-                删除
-              </button>
-            </div>
-          </div>
-        ) : null}
-        {recordingMessage ? <p className="mt-2 text-sm leading-6 text-muted">{recordingMessage}</p> : null}
-      </div>
-    );
-  }
-
-  const readingModes: Array<{ icon: ReactNode; label: string; mode: ImmersiveReadingMode }> = [
-    { icon: <BookOpen size={17} />, label: "自读", mode: "SELF_READ" },
-    { icon: <Mic size={17} />, label: "跟读", mode: "FOLLOW_READ" },
-    { icon: <Headphones size={17} />, label: "听诵", mode: "LISTEN" }
-  ];
-  const followPlaying = playbackMode === "FOLLOW_READ" && isPlaying;
-  function openRecordingPanel() {
-    setRecordPanelMode(recordingMode ?? (activeReadingMode === "FOLLOW_READ" ? "FOLLOW_READ" : "SELF_READ"));
-    setPanel("record");
-  }
   const buttonClass = "flex h-11 min-w-0 items-center justify-center gap-1 rounded-xl border border-line bg-card px-2 text-sm text-moss";
-  const closePanel = () => setPanel(null);
+  const primaryClass = "flex h-11 flex-1 items-center justify-center gap-1 rounded-xl bg-moss text-sm text-white";
+  const followRunning = speaking || (auto && turn);
+  const playCurrent = () => narration.play("follow", cursor);
+  function toggleFollow() {
+    if (followRunning) {
+      if (auto) narration.pause();
+      else narration.stop(true);
+    } else if (paused) {
+      narration.resume(cursor);
+    } else {
+      void playCurrent();
+    }
+  }
+
+  function enterMode(mode: ImmersiveReadingMode) {
+    setReaderNotice(null);
+    setActiveReadingMode(mode);
+  }
+
+  function showPanel(next: "toc" | "text") {
+    narration.stop(true);
+    setPanel(next);
+  }
 
   function renderPageButton(side: "left" | "right") {
     const forward = side === nextPageSide;
@@ -1809,8 +1461,8 @@ function ContinuousReader({
 
   return (
     <section className="flex h-full min-h-0 flex-col bg-paper pb-[max(0.625rem,env(safe-area-inset-bottom))] pt-2">
-      <header className="grid shrink-0 grid-cols-[76px_1fr_88px] items-center gap-1 px-3 text-sm text-muted sm:px-6">
-        <button className="flex h-11 items-center gap-1" onClick={onBack} type="button">
+      {!immersive && <header className="grid shrink-0 grid-cols-[76px_1fr_88px] items-center gap-1 px-3 text-sm text-muted sm:px-6">
+        <button className="flex h-11 items-center gap-1" onClick={() => leaveReading(onBack)} type="button">
           <ChevronLeft size={18} />
           退出
         </button>
@@ -1822,7 +1474,7 @@ function ContinuousReader({
           <button
             aria-label="文字设置"
             className="grid size-11 place-items-center text-moss"
-            onClick={() => setPanel("text")}
+            onClick={() => showPanel("text")}
             type="button"
           >
             <span className="text-base font-semibold">Aa</span>
@@ -1830,13 +1482,13 @@ function ContinuousReader({
           <button
             aria-label="目录"
             className="grid size-11 place-items-center text-moss"
-            onClick={() => setPanel("toc")}
+            onClick={() => showPanel("toc")}
             type="button"
           >
             <List size={20} />
           </button>
         </div>
-      </header>
+      </header>}
 
       <article
         aria-label="诵读原文"
@@ -1861,109 +1513,95 @@ function ContinuousReader({
       </article>
 
       <footer className="shrink-0 px-3 text-xs text-muted sm:px-6">
-        <div className="h-px bg-line">
-          <div className="h-px bg-moss/60" style={{ minWidth: progressPercent > 0 ? 14 : 0, width: `${progressPercent}%` }} />
-        </div>
-        <div className="flex items-center justify-between gap-1 tabular-nums">
-          {renderPageButton("left")}
+        {!immersive && (
+          <div className="h-px bg-line">
+            <div className="h-px bg-moss/60" style={{ minWidth: progressPercent > 0 ? 14 : 0, width: `${progressPercent}%` }} />
+          </div>
+        )}
+        <div className={clsx("flex items-center tabular-nums", immersive ? "h-8 justify-center gap-4" : "justify-between gap-1")}>
+          {!immersive && renderPageButton("left")}
           <span>{currentPageIndex + 1} / {pages.length}</span>
+          {following && (turn || speaking || paused) && (
+            <span role="status" className="font-medium text-moss">{turn ? "请跟读" : paused ? "已暂停" : "示范中"}</span>
+          )}
           {goalSeconds !== null && clock.seconds < goalSeconds ? (
             <span className="flex items-center gap-1 text-moss" role="timer">
-              <Bell size={13} />剩余 {formatClock(goalSeconds - clock.seconds)}
+              {!immersive && <Bell size={13} />}剩余 {formatClock(goalSeconds - clock.seconds)}
             </span>
           ) : (
             <span role="timer">本次 {formatClock(clock.seconds)}</span>
           )}
-          <span className="hidden min-[375px]:inline">今日 {formatActiveDuration(todayActiveSeconds)}</span>
-          {renderPageButton("right")}
+          {immersive && recording.active && (
+            <button aria-label="结束跟读录音" onClick={openRecordingPanel} type="button" className="flex h-8 items-center gap-1">
+              <span className="size-2 rounded-full bg-red-500" />{formatClock(recording.seconds)}
+            </button>
+          )}
+          {!immersive && renderPageButton("right")}
         </div>
-        <div className="flex items-center gap-1">
-          <div className="grid flex-1 grid-cols-3 rounded-full border border-line bg-card p-1 shadow-sm">
-            {readingModes.map((item) => (
-              <button
-                aria-pressed={activeReadingMode === item.mode}
-                className={clsx(
-                  "flex h-10 min-w-0 items-center justify-center gap-1 rounded-full text-sm transition",
-                  activeReadingMode === item.mode ? "bg-moss/90 text-white" : "text-moss"
-                )}
-                key={item.mode}
-                onClick={() => handleReadingModeClick(item.mode)}
-                type="button"
-              >
-                {item.icon}
-                {item.label}
-              </button>
-            ))}
+        {!immersive && (activeReadingMode === "SELF_READ" ? (
+          <div className="mx-auto flex max-w-sm items-center rounded-full border border-line bg-card text-sm font-medium text-moss">
+            <button className="flex h-11 flex-1 items-center justify-center gap-2" onClick={() => enterMode("LISTEN")} type="button">
+              <Headphones size={18} /> 听诵
+            </button>
+            <span className="h-5 border-l border-line" />
+            <button className="flex h-11 flex-1 items-center justify-center gap-2" onClick={() => enterMode("FOLLOW_READ")} type="button">
+              <Speech size={18} /> 跟读
+            </button>
           </div>
-          <button
-            aria-expanded={modePanelOpen}
-            className="flex h-11 items-center gap-0.5 px-1 text-moss"
-            onClick={() => setModePanelOpen((open) => !open)}
-            type="button"
-          >
-            {modePanelOpen ? <>收起 <ChevronDown size={15} /></> : <>展开 <ChevronUp size={15} /></>}
-          </button>
-        </div>
-        {modePanelOpen && (
-          <div className="mt-2 flex items-center gap-1.5">
-            {activeReadingMode === "SELF_READ" ? (
-              <span className="flex-1 pl-2">点{nextPageSide === "left" ? "左" : "右"}侧翻到下一页，点中间收起</span>
-            ) : activeReadingMode === "FOLLOW_READ" ? (
-              <>
-                <button
-                  className={clsx(buttonClass, "flex-1")}
-                  onClick={() => {
-                    if (followPlaying) {
-                      stopSpeech(true);
-                    } else {
-                      playFromPage(true, true, currentPageIndex, activeSentenceIndex);
-                    }
-                  }}
-                  type="button"
-                >
-                  {followPlaying ? <Square size={14} /> : <Play size={16} />}
-                  {followPlaying ? "停止" : activeSentenceId ? "再听本句" : "开始跟读"}
-                </button>
-                <button className={clsx(buttonClass, "flex-1")} onClick={advanceFollow} type="button">
-                  下一句 <ChevronRight size={16} />
-                </button>
-              </>
-            ) : (
-              <>
-                {(["page", "continuous"] as const).map((scope) => {
-                  const playing = listenScope === scope;
+        ) : (
+          <section aria-label={following ? "跟读" : "听诵"} className="mx-auto max-w-md">
+            <div className="flex items-center justify-between gap-0.5 border-t border-line text-moss min-[375px]:text-sm">
+              <strong className="pl-1 font-medium">{following ? "跟读" : "听诵"}</strong>
+              <VoiceOptions follow={following} preferences={preferences} onChange={(next) => {
+                if (next.follow_mode) narration.stop(true);
+                updatePreferences(next);
+                if (speaking && !next.follow_mode) showReaderNotice("新设置从下一句生效");
+              }} />
+              <button aria-label={following ? "关闭跟读" : "关闭听诵"} className="grid size-10 place-items-center"
+                onClick={() => leaveReading(() => enterMode("SELF_READ"))} type="button"><X size={19} /></button>
+            </div>
+            <div className="flex items-center gap-2">
+              {following ? (
+                <>
+                  <button className={primaryClass} onClick={toggleFollow} type="button">
+                    {followRunning ? (auto ? <Pause size={15} /> : <Square size={14} />) : <Play size={15} />}
+                    {followRunning ? (auto ? "暂停跟读" : "停止") : paused ? "继续跟读"
+                      : !auto && narration.sentenceId ? "再听本句" : "开始跟读"}
+                  </button>
+                  {auto ? (
+                    <button className={clsx(buttonClass, "flex-1 disabled:opacity-50")} disabled={!narration.sentenceId}
+                      onClick={playCurrent} type="button">重听本句</button>
+                  ) : (
+                    <button className={clsx(buttonClass, "flex-1 disabled:opacity-50")} disabled={!turn}
+                      onClick={() => narration.next(cursor, "follow")} type="button">
+                      {lastSentence ? "完成本遍" : "下一句"} <ChevronRight size={15} />
+                    </button>
+                  )}
+                  <button aria-label={recording.active ? "结束跟读录音" : recording.draft ? "查看录音" : "跟读录音"}
+                    className={clsx(buttonClass, "tabular-nums")} onClick={openRecordingPanel} type="button">
+                    {recording.active ? <><span className="size-2 rounded-full bg-red-500" />{formatClock(recording.seconds)} 结束</>
+                      : <>{!recording.draft && <MicOff size={15} />}{recording.draft ? "待保存" : "录音"}</>}
+                  </button>
+                </>
+              ) : (
+                (["page", "continuous"] as const).map((scope) => {
+                  const playing = narration.scope === scope;
                   return (
-                    <button
-                      className={clsx(buttonClass, "flex-1")}
-                      key={scope}
-                      onClick={() => playing ? stopSpeech() : playFromPage(false, scope === "page", currentPageIndex, 0, scope)}
-                      type="button"
-                    >
+                    <button className={playing || (!narration.scope && scope === "page") ? primaryClass : clsx(buttonClass, "flex-1")}
+                      key={scope} onClick={() => playing ? narration.stop() : narration.play(scope, { page: currentPageIndex, index: 0 })}
+                      type="button">
                       {playing ? <Square size={14} /> : <Play size={16} />}
-                      {playing ? "停止播放" : scope === "page" ? "只听当前页" : "连续听"}
+                      {playing ? "停止播放" : scope === "page" ? "本页播放" : "连续播放"}
                     </button>
                   );
-                })}
-              </>
-            )}
-            {activeReadingMode !== "LISTEN" && !recordingMode && (
-              <button aria-label="记录声音" className={clsx(buttonClass, "min-w-11")} onClick={openRecordingPanel} type="button">
-                <Mic size={17} />{activeReadingMode === "SELF_READ" && "录音"}
-              </button>
-            )}
-            {activeReadingMode !== "SELF_READ" && (
-              <button aria-label="语速和声音设置" className={clsx(buttonClass, "w-11")} onClick={() => setPanel("sound")} type="button">
-                <SlidersHorizontal size={17} />
-              </button>
-            )}
-          </div>
+                })
+              )}
+            </div>
+          </section>
+        ))}
+        {(narration.message || (recording.message && !panel)) && (
+          <p className="mt-1 leading-5" role="status">{narration.message || recording.message}</p>
         )}
-        {recordingMode && (
-          <button className="mt-1 flex h-9 w-full items-center justify-center gap-2 text-moss" onClick={openRecordingPanel} type="button">
-            <span className="size-2 rounded-full bg-red-500" /> 录音中 {formatClock(recordingSeconds)} · 管理录音
-          </button>
-        )}
-        {speechMessage && <p className="mt-1 leading-5" role="status">{speechMessage}</p>}
       </footer>
 
       {readerNotice && (
@@ -2013,7 +1651,7 @@ function ContinuousReader({
                 className="flex h-12 w-full items-center justify-between rounded-lg border border-line px-4 text-left text-sm"
                 key={item.id}
                 onClick={() => {
-                  stopSpeech();
+                  narration.stop();
                   if (targetPageIndex >= 0) onJumpToPage(targetPageIndex);
                   closePanel();
                 }}
@@ -2026,41 +1664,44 @@ function ContinuousReader({
           })}
         </ReaderDialog>
       )}
-      {panel === "sound" && (
-        <ReaderDialog title="语速和声音" onClose={closePanel}>
-          <ReaderOptionGrid
-            label="语速"
-            onChange={(value) => updatePreferences({ playback_speed: Number(value) as UserPreferences["playback_speed"] })}
-            options={[["0.8", "0.8x"], ["1", "1.0x"], ["1.2", "1.2x"]]}
-            value={String(preferences.playback_speed)}
-          />
-          <ReaderOptionGrid
-            label="声音"
-            onChange={(value) => updatePreferences({ voice_gender: value as UserPreferences["voice_gender"] })}
-            options={[["male", "男声"], ["female", "女声"]]}
-            value={preferences.voice_gender}
-          />
-          <button className="h-11 w-full rounded-xl bg-moss/90 text-sm text-white" onClick={closePanel} type="button">
-            完成
-          </button>
-        </ReaderDialog>
-      )}
       {panel === "record" && (
-        <ReaderDialog title={`${recordingModeLabel(recordPanelMode)}录音`} onClose={closePanel}>
-          {renderRecordingControls(recordPanelMode)}
+        <ReaderDialog title="跟读录音" onClose={closePanel}>
+          {recording.busy ? <p className="text-sm text-muted">正在处理录音…</p> : recording.draft ? (
+            <>
+              <p className="text-sm text-muted">本次跟读 {formatClock(recording.draft.durationSeconds)} · 试听后可保存到历程</p>
+              <audio className="w-full" controls src={recording.draft.localUrl} />
+              <div className="flex gap-2">
+                <button className={clsx(buttonClass, "flex-1")} disabled={saving} onClick={() => finishDraft(false)} type="button">放弃录音</button>
+                <button className={primaryClass} disabled={saving} onClick={() => finishDraft(true)} type="button">保存到历程</button>
+              </div>
+            </>
+          ) : afterRecording.current ? (
+            <button className={clsx(primaryClass, "w-full")} onClick={() => finishDraft(false)} type="button">继续</button>
+          ) : (
+            <>
+              <p className="text-sm leading-6 text-muted">仅本次跟读开启麦克风。示范时暂停收音，出现「请跟读」时开始录音。结束后可试听并保存到本机。</p>
+              <button className={clsx(primaryClass, "w-full")} onClick={async () => {
+                if (await recording.start()) {
+                  setPanel(null);
+                  void playCurrent();
+                }
+              }} type="button">开启录音并跟读</button>
+            </>
+          )}
+          {recording.message && <p role="status" className="text-sm text-muted">{recording.message}</p>}
         </ReaderDialog>
       )}
       {clock.noticeOpen && (
         <ReaderDialog title="本次时间到了" onClose={clock.dismiss} reminder>
           <p className="text-sm leading-6 text-muted">
-            本次已诵读 {preferences.daily_goal_minutes} 分钟。{recordingMode ? "录音仍在继续，请先结束并保存录音。" : "可以继续读，也可以停在这里。"}
+            本次已诵读 {preferences.daily_goal_minutes} 分钟。{recording.pending ? "请先处理本次跟读录音。" : "可以继续读，也可以停在这里。"}
           </p>
           <div className="grid grid-cols-2 gap-2">
             <button className={buttonClass} onClick={clock.dismiss} type="button">继续诵读</button>
             <button
               className="h-11 rounded-xl bg-moss/90 text-sm text-white"
               onClick={() => {
-                if (recordingMode) {
+                if (recording.pending) {
                   clock.dismiss();
                   openRecordingPanel();
                 } else {
@@ -2069,7 +1710,7 @@ function ContinuousReader({
               }}
               type="button"
             >
-              {recordingMode ? "管理录音" : "结束本次"}
+              {recording.pending ? "管理录音" : "结束本次"}
             </button>
           </div>
         </ReaderDialog>
@@ -2370,7 +2011,7 @@ function JourneyView({
               <p className="my-2 text-xs text-muted">{recording.pageLabel}</p>
               <audio className="w-full" controls preload="none" src={recording.audioDataUrl} />
             </div>
-          )) : <p className="pb-2 text-sm leading-6 text-muted">自读或跟读时录音，点击保存后就能在这里回听。</p>}
+          )) : <p className="pb-2 text-sm leading-6 text-muted">在跟读中开启录音，保存后可以在这里回听。</p>}
         </ReaderDialog>
       )}
     </section>

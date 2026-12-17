@@ -106,6 +106,8 @@ export interface UserPreferences {
   daily_goal_minutes: number | "free";
   playback_speed: 0.8 | 1 | 1.2;
   voice_gender: "male" | "female";
+  follow_mode?: "manual" | "auto";
+  follow_gap?: 1 | 1.5 | 2;
   holding_hand: "left" | "right";
   theme: "light" | "dark";
   reminder_enabled: boolean;

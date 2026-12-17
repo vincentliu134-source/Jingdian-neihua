@@ -11,6 +11,8 @@ export interface RecordingResult {
 export interface RecordingSession {
   id: string;
   startedAt: number;
+  setCapturing: (enabled: boolean) => void;
+  elapsedMs: () => number;
   stop: () => Promise<RecordingResult>;
   discard: () => void;
 }
